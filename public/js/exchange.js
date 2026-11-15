@@ -8,6 +8,7 @@
   const wallet = root.dataset.wallet;
   const loginLink = get("exchange-login");
   const showMidPrice = get("show-mid-price");
+  const weekInterval = root.querySelector('[data-interval="1w"]');
   const walletQuery = wallet ? "?wallet=exchange" : "";
   const price = get("order-price");
   const quantity = get("order-quantity");
@@ -217,6 +218,7 @@
     const market = selectedMarket();
     const isWeekly = market?.type === "weekly";
     const historical = market?.historicalBootstrap === true;
+    if (weekInterval) weekInterval.hidden = filter === "weekly";
     const weeklyOverview = historical || market?.liveWeeklyBots === true;
     const candles = market ? state.candles || [] : [];
     const hasReplay = !historical && (market?.replayVolume > 0 || candles.some((row) => row.source === "REPLAY"));
@@ -326,6 +328,10 @@
 
   for (const button of document.querySelectorAll("[data-filter]")) button.addEventListener("click", () => {
     filter = button.dataset.filter;
+    if (filter === "weekly" && chart.interval === "1w") {
+      intervalChosen = false;
+      chart.setInterval("2h");
+    }
     chart.reset();
     marketId = state.markets.find((row) => row.type === filter && row.status === "open")?.id
       || state.markets.find((row) => row.type === filter)?.id;

@@ -88,7 +88,7 @@ async function testHttp() {
     assert.doesNotMatch(mpiHtml, /시연|더미|공식 표본|mpi-demo-panel/);
     assert.match(mpiHtml, /회차가 공개되면 집계가 시작됩니다/);
     assert.doesNotMatch(mpiHtml, /30분 지연|최근 지수 변경 표본|최근 표본 데이터 기준|데이터 반영 기준/);
-    assert.match(mpiHtml, /data-interval="1m"[^>]+aria-pressed="true"/);
+    assert.match(mpiHtml, /data-interval="1h"[^>]+aria-pressed="true"/);
     assert.match(mpiHtml, /id="exchange-theme-toggle"/);
     assert.match(mpiHtml, /id="exchange-login" href="[^"]*\/login\?next=%2Fexchange%2Fmpi"/);
     assert.doesNotMatch(mpiHtml, /data-mpi-source/);
@@ -99,8 +99,12 @@ async function testHttp() {
     assert.equal((await fetch(`${origin}/api/exchange/markets/${objectId()}/scenario`)).status, 404);
     assert.deepEqual(OPTIONS.slice(0, 5).map((item) => item.code), ["1s", "15m", "1h", "4h", "3d"]);
     for (const { code } of OPTIONS) {
-      assert.ok(mpiHtml.includes(`data-interval="${code}"`));
+      assert.equal(mpiHtml.includes(`data-interval="${code}"`), code !== "1w");
       assert.ok(html.includes(`data-interval="${code}"`));
+    }
+    assert.match(html, /data-interval="1w"[^>]* hidden>/);
+    for (const page of [mpiHtml, html]) {
+      assert.match(page, /class="chart-menu"[^>]*>[\s\S]*data-interval="1d"/);
     }
     assert.match(mpiHtml, /aria-label="차트 확대"/);
     assert.match(mpiHtml, /aria-label="가격축 자동 스케일"/);
@@ -198,6 +202,14 @@ async function testHttp() {
     assert.equal(+grade1Schedule.closeAt, +grade2Schedule.closeAt);
     assert.equal(grade1Schedule.settlementSource, "고1 성적");
     assert.equal(grade2Schedule.settlementSource, "고2 성적");
+    for (const path of [`/api/exchange/markets/${grade1Schedule.id}/chart`, `/api/exchange/markets/${grade1Schedule.id}/candles`]) {
+      const options = await fetch(`${origin}${path}?interval=1w`);
+      assert.equal(options.status, 200);
+      assert.equal((await options.json()).interval, "1w");
+    }
+    const mockHtml = await (await fetch(`${origin}/exchange/markets/${grade1Schedule.id}?interval=1w`)).text();
+    assert.match(mockHtml, /data-interval="1w"[^>]*aria-pressed="true"/);
+    assert.doesNotMatch(mockHtml, /data-interval="1w"[^>]* hidden>/);
     const combinedPage = await fetch(`${origin}/admin/exchange?year=${nextYear}&grade=2`, { headers: { Cookie: admin } });
     assert.equal(combinedPage.status, 200);
     const combinedHtml = await combinedPage.text();
@@ -422,7 +434,7 @@ async function main() {
     assert.equal(unpublished.bids.length, 0);
     assert.equal(unpublished.asks.length, 0);
     assert.equal(unpublished.market.internalMpi, undefined);
-    const published = await mpiState({ marketId: weekly._id, now: publicAt });
+    const published = await mpiState({ marketId: weekly._id, now: publicAt, interval: "1m" });
     assert.equal(published.source, "official");
     assert.equal(published.latest.mpi, 700);
     assert.equal(published.latest.populationCount, 5);

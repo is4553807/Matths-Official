@@ -87,6 +87,7 @@ async function main() {
   assert.equal(scheduled.market?.liveWeeklyBots, true);
   assert.equal(scheduled.market?.historicalBootstrap, false);
   assert.equal(scheduled.interval, "2h");
+  assert.equal((await terminalState({ marketId: String(marketId), now: at(-1), interval: "1w" })).interval, "2h");
   assert.equal((await terminalState({ marketId: String(marketId), now: at(-1), interval: "5m" })).interval, "5m");
 
   // Keep random-looking bot answers reproducible without substituting orders or submissions.
@@ -126,6 +127,12 @@ async function main() {
   assert.deepEqual(openingTick.contributions.sort(), opening.map(({ botId, score }) => `${botId}:${score}`).sort());
   const botScoreSum = opening.reduce((sum, bot) => sum + bot.score, 0);
   const first = await mpiState({ marketId: String(marketId), now: at(30), publicOnly: true });
+  assert.equal(first.interval, "1h");
+  for (const [requested, expected] of [["1w", "1h"], ["1d", "1d"], ["1m", "1m"]]) {
+    const state = await mpiState({ marketId: String(marketId), now: at(30), interval: requested, publicOnly: true });
+    assert.equal(state.interval, expected);
+    assert.equal(state.latest.mpi, first.latest.mpi);
+  }
   assert.equal(first.latest.populationCount, 5);
   assert.equal(first.latest.humanPopulationCount, 0);
   assert.equal(first.latest.botPopulationCount, 5);

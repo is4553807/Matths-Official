@@ -11,7 +11,7 @@ const { EXCHANGE_WALLET_ID, INITIAL_TP } = require("../services/exchangeFees");
 const { placeOrder, cancelOrder, registerResult, voidMarket, saveMarketMakerBudgets, setPaused, setMarketMakerEnabled, setTradingBotsEnabled, scheduleMarketLiquidity, stopMarketLiquidity } = require("../services/exchangeTradingService");
 const { terminalState, futuresChartInterval, futuresChartHistory, orderView, adminState, leaderboard } = require("../services/exchangeService");
 
-const { OPTIONS, intervalFor } = require("../services/exchangeChartService");
+const { OPTIONS, WEEKLY_INTERVALS, intervalFor } = require("../services/exchangeChartService");
 const { dashboardState, operatorBotsState } = require("../services/exchangeDashboardService");
 const { mpiState } = require("../services/exchangeMpiService");
 const { operatorOnlyExchange, publicMarketFilter } = require("../services/exchangeAccessService");
@@ -112,7 +112,7 @@ router.get("/exchange/mpi", privateResponse, async (req, res) => {
   if (selection.marketId && publicOnly(req)) requireMarket(initial.market);
   res.render("exchange-mpi", {
     ...exchangeNavigation(req), initial,
-    intervals: OPTIONS,
+    intervals: WEEKLY_INTERVALS,
     disablePageAnalytics: true,
   });
 });

@@ -17,9 +17,9 @@
   <%- include("partials/exchange-header", { exchangePage: "futures", exchangeWalletMode }) %>
   <main class="terminal" id="exchange" data-state="<%= JSON.stringify(initial) %>" data-activity-start="<%= activity %>" data-wallet="<%= exchangeWalletMode ? 'exchange' : '' %>">
     <nav class="market-tabs" aria-label="시장 종류">
-      <button type="button" data-filter="weekly" aria-pressed="true">주간 모의고사</button>
-      <button type="button" data-filter="mock" aria-pressed="false">실제 모의고사</button>
-      <button type="button" data-filter="csat" aria-pressed="false">수능</button>
+      <button type="button" data-filter="weekly" aria-pressed="<%= !initial.market || initial.market.type === 'weekly' %>">주간 모의고사</button>
+      <button type="button" data-filter="mock" aria-pressed="<%= initial.market?.type === 'mock' %>">실제 모의고사</button>
+      <button type="button" data-filter="csat" aria-pressed="<%= initial.market?.type === 'csat' %>">수능</button>
     </nav>
     <section class="market-bar" aria-labelledby="market-title">
       <div class="market-identity">
@@ -47,7 +47,7 @@
           <label id="mid-legend" hidden><input type="checkbox" id="show-mid-price" /> 호가 중간값</label>
         </div>
         <p class="chart-replay-note" id="chart-replay-note" <%= hasReplay ? "" : "hidden" %>>복원 봉은 과거 구간을 재구성한 값입니다. 거래량과 정산에는 포함되지 않습니다.</p>
-        <%- include("partials/exchange-chart-controls", { intervals, activeInterval: chartInterval }) %>
+        <%- include("partials/exchange-chart-controls", { intervals, activeInterval: chartInterval, hideWeekInterval: (initial.market?.type ?? "weekly") === "weekly" }) %>
         <output class="candle-summary" data-candle-summary aria-label="체결 캔들의 시가·고가·저가·종가·거래량"></output>
         <div class="chart-area">
           <canvas id="exchange-chart" role="img" aria-labelledby="chart-heading" <%- hasReplay ? 'aria-describedby="chart-replay-note"' : '' %>></canvas>

@@ -18,7 +18,7 @@ const { operatorOnlyExchange, publicMarketFilter } = require("./exchangeAccessSe
 
 const STAGES = { scheduled: "개장 예정", waiting: "개장 조건 대기", open: "거래 중", paused: "일시 중지",
   verifying: "성적 검증 중", "awaiting-result": "성적 발표 대기", settling: "정산 중", settled: "정산 완료", void: "시장 취소" };
-const { intervalFor, bucketStart, candleWindow, aggregateCandles } = require("./exchangeChartService");
+const { OPTIONS, WEEKLY_INTERVALS, intervalFor, bucketStart, candleWindow, aggregateCandles } = require("./exchangeChartService");
 
 function marketView(market, now) {
   const status = publicState(market, now);
@@ -58,8 +58,8 @@ async function marketList(now, { publicOnly = false } = {}) {
 
 function futuresChartInterval(requested, market, now = new Date()) {
   const hasReplay = market?.replayVolume > 0 && market.replayRecordedAt <= now;
-  if (isHistoricalBootstrap(market) || isLiveWeeklyBootstrap(market)) return intervalFor(requested, "2h");
-  return intervalFor(requested, hasReplay ? "1h" : "1m");
+  const fallback = isHistoricalBootstrap(market) || isLiveWeeklyBootstrap(market) ? "2h" : hasReplay ? "1h" : "1m";
+  return intervalFor(requested, fallback, !market || market.type === "weekly" ? WEEKLY_INTERVALS : OPTIONS);
 }
 
 async function futuresChartHistory(marketId, interval, before, now = new Date(), market) {

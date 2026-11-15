@@ -3,12 +3,13 @@ const OPTIONS = [
   ["1m", "1분", 60], ["3m", "3분", 180], ["5m", "5분", 300], ["30m", "30분", 1800], ["2h", "2시간", 7200],
   ["6h", "6시간", 21600], ["8h", "8시간", 28800], ["12h", "12시간", 43200], ["1d", "1일", 86400], ["1w", "1주", 604800],
 ].map(([code, label, seconds]) => ({ code, label, ms: seconds * 1000 }));
+const WEEKLY_INTERVALS = OPTIONS.filter(({ code }) => code !== "1w");
 const DEFAULT_INTERVAL = "1s";
 const MAX_CANDLES = 120;
 const KST = 9 * 3600 * 1000;
 
-function intervalFor(code, fallback = DEFAULT_INTERVAL) {
-  return OPTIONS.find((item) => item.code === code) || OPTIONS.find((item) => item.code === fallback);
+function intervalFor(code, fallback = DEFAULT_INTERVAL, intervals = OPTIONS) {
+  return intervals.find((item) => item.code === code) || intervals.find((item) => item.code === fallback);
 }
 
 function bucketStart(time, ms) {
@@ -43,4 +44,4 @@ async function aggregateCandles(model, { match, dateField, priceField, ms, volum
   ]);
 }
 
-module.exports = { OPTIONS, DEFAULT_INTERVAL, MAX_CANDLES, intervalFor, bucketStart, candleWindow, aggregateCandles };
+module.exports = { OPTIONS, WEEKLY_INTERVALS, DEFAULT_INTERVAL, MAX_CANDLES, intervalFor, bucketStart, candleWindow, aggregateCandles };

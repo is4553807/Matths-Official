@@ -2,7 +2,7 @@ const { ExchangeTick, ExchangeBotReplayMpi } = require("../models/exchangeModel"
 const { readMpiMinimum, publishedMpiFilter, mpiDataCutoff } = require("./exchangeMarketService");
 const { marketList, marketView } = require("./exchangeService");
 const { isHistoricalBootstrap } = require("./exchangeBootstrapService");
-const { intervalFor, bucketStart, candleWindow } = require("./exchangeChartService");
+const { WEEKLY_INTERVALS, intervalFor, bucketStart, candleWindow } = require("./exchangeChartService");
 
 const chartCache = new Map();
 const dataTime = (row) => row.dataCutoffAt ?? row.sampledAt;
@@ -68,7 +68,7 @@ async function mpiState({ marketId, interval: requestedInterval, before, now = n
     : choices.find((market) => market.opensAt <= now && now < market.closeAt && market.phase === "scheduled")
       || choices.find((market) => market.opensAt > now);
   const historical = isHistoricalBootstrap(selected);
-  const interval = intervalFor(requestedInterval, historical ? "2h" : selected?.replayMpiCount ? "1h" : "1m");
+  const interval = intervalFor(requestedInterval, "1h", WEEKLY_INTERVALS);
   const markets = choices.map((market) => marketView(market, now));
   const dataThroughAt = mpiDataCutoff(now);
   const base = { market: selected ? marketView(selected, now) : null, markets, interval: interval.code,

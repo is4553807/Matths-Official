@@ -92,7 +92,7 @@ async function main() {
   assert.ok(await ExchangeReference.exists({ ...filter, "asks.0": { $exists: true } }));
 
   const [futures, mpi] = await Promise.all([
-    terminalState({ marketId: String(marketId), now: friday }), mpiState({ marketId: String(marketId), now: friday }),
+    terminalState({ marketId: String(marketId), now: friday }), mpiState({ marketId: String(marketId), now: friday, interval: "2h" }),
   ]);
   assert.equal(futures.interval, "2h");
   assert.equal(futures.market.volume, trades.reduce((sum, row) => sum + row.quantity, 0));
