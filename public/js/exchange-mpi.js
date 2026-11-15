@@ -41,7 +41,6 @@
     const latest = state.latest;
     const candles = state.candles || [];
     const historical = state.market?.historicalBootstrap === true;
-    const explainBots = state.market?.botParticipation && !historical;
     get("mpi-replay-key").hidden = historical || !(state.market?.replayMpiCount || candles.some((row) => row.source === "REPLAY"));
     const marketKey = JSON.stringify(state.markets.map(({ id, title }) => [id, title]));
     if (marketKey !== select.dataset.options) {
@@ -55,13 +54,10 @@
     text("mpi-market-name", state.market?.title || "맵쓰 주간 모의고사");
     text("mpi-value", latest?.mpi != null ? number.format(latest.mpi) : "—");
     text("mpi-score", latest?.mpi != null ? `${number.format(latest.mpi / 10)}점` : "—");
-    const botCount = latest?.botWeight === 0 ? 0 : latest?.botPopulationCount ?? 0;
-    text("mpi-value-label", explainBots && state.market?.bootstrap ? "잠정 MPI" : "공개 MPI");
-    const humanCount = latest?.humanPopulationCount ?? ((latest?.populationCount ?? 0) - botCount);
-    text("mpi-count", !latest ? "—" : explainBots && botCount
-      ? `학생 ${number.format(humanCount)}명 · 봇 ${number.format(botCount)}명` : `${number.format(latest.populationCount)}명`);
+    text("mpi-value-label", state.market?.bootstrap && !historical ? "잠정 MPI" : "공개 MPI");
+    text("mpi-count", latest?.populationCount == null ? "—" : `${number.format(latest.populationCount)}건`);
     text("mpi-waiting", latest?.unavailable ? "현재 공개 요건을 충족한 성적이 없습니다." : state.market
-      ? `${explainBots && latest?.botWeight !== 0 ? "학생과 운영 봇 합계" : "유효 응시"} ${number.format(state.minimumMpiAttempts)}명부터 집계합니다.`
+      ? `유효 표본 ${number.format(state.minimumMpiAttempts)}건부터 집계합니다.`
       : "주간 모의고사 회차가 공개되면 집계가 시작됩니다.");
     get("mpi-empty").hidden = Boolean(candles.length);
     chart.update(candles, seriesKey(state), [], {

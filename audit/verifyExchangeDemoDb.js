@@ -69,7 +69,7 @@ async function testHttp() {
     assert.match(html, /matths-exchange-header-light\.svg/);
     assert.match(html, /id="exchange-login" href="[^"]*\/login\?next=%2Fexchange"/);
     assert.match(html, /맵쓰로 돌아가기/);
-    const marketRules = /id="order-market-rules">거래소의 자동화 계정이 거래 상대방이 될 수 있습니다\. 공식 MPI와 만기 정산 지수는 실제 유효 응시 성적으로 계산합니다\./;
+    const marketRules = /id="order-market-rules">지정가로 주문하며, 만기에는 정산 MPI를 적용합니다\./;
     assert.match(html, marketRules);
     assert.match(html, /<fieldset class="order-fields" disabled>/);
     const studentFutures = await fetch(`${origin}/exchange/futures`, { headers: { Cookie: student } });

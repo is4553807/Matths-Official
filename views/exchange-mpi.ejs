@@ -24,7 +24,7 @@
       <dl class="market-metrics">
         <div><dt id="mpi-value-label"><%= initial.market?.bootstrap && !historical ? "잠정 MPI" : "공개 MPI" %></dt><dd id="mpi-value">—</dd></div>
         <div><dt>평균 원점수</dt><dd id="mpi-score">—</dd></div>
-        <div><dt>유효 응시 인원</dt><dd id="mpi-count">—</dd></div>
+        <div><dt>MPI 표본</dt><dd id="mpi-count">—</dd></div>
       </dl>
     </section>
     <section class="panel mpi-panel" aria-labelledby="mpi-chart-heading">
@@ -32,7 +32,7 @@
         <h2 id="mpi-chart-heading">MPI 캔들</h2>
       </header>
       <div class="chart-legend" id="mpi-replay-key" <%= initial.market?.replayMpiCount && !historical ? "" : "hidden" %>>
-        <span class="legend-price">공개 MPI</span><span class="legend-replay">복원 MPI · 과거 Exam Bot 점수로 재계산</span>
+        <span class="legend-price">공개 MPI</span><span class="legend-replay">복원 MPI</span>
       </div>
       <%- include("partials/exchange-chart-controls", { intervals, activeInterval: initial.interval }) %>
       <output class="candle-summary" data-candle-summary aria-label="MPI 시가·고가·저가·종가"></output>
@@ -41,7 +41,7 @@
         <div class="chart-empty" id="mpi-empty" <%= initial.candles.length ? "hidden" : "" %>>
           <strong>MPI 공개 대기</strong>
           <p id="mpi-waiting"><%= initial.market
-            ? `${initial.market.botParticipation && !historical ? "학생과 운영 봇 합계" : "유효 응시"} ${initial.minimumMpiAttempts.toLocaleString("ko-KR")}명부터 집계합니다.`
+            ? `유효 표본 ${initial.minimumMpiAttempts.toLocaleString("ko-KR")}건부터 집계합니다.`
             : "주간 모의고사 회차가 공개되면 집계가 시작됩니다." %></p>
         </div>
       </div>

@@ -42,11 +42,11 @@
         </header>
         <div class="chart-legend">
           <span class="legend-price">체결가</span>
-          <span class="legend-replay" id="futures-replay-key" <%= hasReplay ? "" : "hidden" %>>복원 봇 거래</span>
+          <span class="legend-replay" id="futures-replay-key" <%= hasReplay ? "" : "hidden" %>>복원 구간</span>
           <span class="legend-ma">차트 기준 MA 5 · 10</span>
           <label id="mid-legend" hidden><input type="checkbox" id="show-mid-price" /> 호가 중간값</label>
         </div>
-        <p class="chart-replay-note" id="chart-replay-note" <%= hasReplay ? "" : "hidden" %>>복원 봉은 Exam Bot 점수로 나중에 재생한 거래입니다. 거래량과 정산은 실제 체결을 기준으로 합니다.</p>
+        <p class="chart-replay-note" id="chart-replay-note" <%= hasReplay ? "" : "hidden" %>>복원 봉은 과거 구간을 재구성한 값입니다. 거래량과 정산에는 포함되지 않습니다.</p>
         <%- include("partials/exchange-chart-controls", { intervals, activeInterval: chartInterval }) %>
         <output class="candle-summary" data-candle-summary aria-label="체결 캔들의 시가·고가·저가·종가·거래량"></output>
         <div class="chart-area">
@@ -71,11 +71,7 @@
       <section class="panel order-panel" aria-labelledby="order-heading">
         <header class="panel-heading"><h2 id="order-heading">지정가 주문</h2></header>
         <form id="order-form" aria-describedby="order-market-rules">
-          <p class="order-market-rules" id="order-market-rules"><%= initial.market?.bootstrap
-            ? "지정가로 주문하며, 만기에는 정산 MPI를 적용합니다."
-            : initial.market?.botParticipation
-            ? "거래소의 운영 봇이 거래 상대방이 될 수 있습니다. 이 회차의 공식 MPI와 만기 정산에는 학생 성적과 운영 봇의 생성 점수를 같은 비중으로 반영합니다."
-            : "거래소의 자동화 계정이 거래 상대방이 될 수 있습니다. 공식 MPI와 만기 정산 지수는 실제 유효 응시 성적으로 계산합니다." %></p>
+          <p class="order-market-rules" id="order-market-rules">지정가로 주문하며, 만기에는 정산 MPI를 적용합니다.</p>
           <fieldset class="order-fields" <%= signedIn ? "" : "disabled" %>>
             <div class="order-modes" aria-label="주문 구분">
               <button type="button" data-action="open" aria-pressed="true">신규</button>

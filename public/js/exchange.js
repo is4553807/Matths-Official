@@ -34,7 +34,7 @@
       intervalChosen = true;
       if (changed || wasAutomatic) void refresh();
     },
-    sourceLabels: { REPLAY: "복원 봇 거래" },
+    sourceLabels: { REPLAY: "복원 구간" },
     async onHistory({ before, interval, seriesKey }) {
       const [market] = seriesKey.split("|");
       if (!market) return null;
@@ -83,7 +83,7 @@
 
   function renderBook(id, entries, empty) {
     const book = get(id);
-    const key = JSON.stringify(entries.map(({ price, quantity, operatorQuantity }) => [price, quantity, operatorQuantity]));
+    const key = JSON.stringify(entries.map(({ price, quantity, operatorQuantity }) => [price, quantity, wallet ? operatorQuantity : null]));
     if (book.dataset.levels === key) return;
     const scrollTop = book.scrollTop;
     const ask = id === "asks";
@@ -97,7 +97,7 @@
       button.dataset.price = row.price;
       button.style.setProperty("--depth", `${total / sum * 100}%`);
       const priceLabel = el("span", number(row.price));
-      if (row.operatorQuantity) priceLabel.append(el("small", ` MM ${number(row.operatorQuantity)}`, "book-maker"));
+      if (wallet && row.operatorQuantity) priceLabel.append(el("small", ` MM ${number(row.operatorQuantity)}`, "book-maker"));
       button.append(priceLabel, el("span", number(row.quantity)), el("span", number(total)));
       return button;
     });
@@ -137,10 +137,11 @@
       rows = (own?.positions || []).map((row) => [row.direction.toUpperCase(), number(row.price), row.remaining, number(row.realized)]);
     } else if (activity === "trades") {
       headers = ["체결 시각 (KST)", "체결가", "수량"];
-      if (market?.bootstrap) headers.push("참여");
+      const showMarketMaker = Boolean(wallet && market?.bootstrap);
+      if (showMarketMaker) headers.push("참여");
       rows = (market ? state.trades || [] : []).map((row) => {
         const cells = [tradeTime.format(new Date(row.tradedAt)), number(row.price), row.quantity];
-        if (market.bootstrap) {
+        if (showMarketMaker) {
           cells.push(row.source === "mm" || row.makerSource === "MM" || row.takerSource === "MM" ? "MM" : "—");
         }
         return cells;
@@ -217,11 +218,6 @@
     const isWeekly = market?.type === "weekly";
     const historical = market?.historicalBootstrap === true;
     const weeklyOverview = historical || market?.liveWeeklyBots === true;
-    text("order-market-rules", market?.bootstrap
-      ? "지정가로 주문하며, 만기에는 정산 MPI를 적용합니다."
-      : market?.botParticipation
-      ? "거래소의 운영 봇이 거래 상대방이 될 수 있습니다. 이 회차의 공식 MPI와 만기 정산에는 학생 성적과 운영 봇의 생성 점수를 같은 비중으로 반영합니다."
-      : "거래소의 자동화 계정이 거래 상대방이 될 수 있습니다. 공식 MPI와 만기 정산 지수는 실제 유효 응시 성적으로 계산합니다.");
     const candles = market ? state.candles || [] : [];
     const hasReplay = !historical && (market?.replayVolume > 0 || candles.some((row) => row.source === "REPLAY"));
     const references = isWeekly && showMidPrice.checked ? state.references || [] : [];
