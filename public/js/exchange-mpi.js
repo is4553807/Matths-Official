@@ -54,8 +54,6 @@
     text("mpi-market-name", state.market?.title || "맵쓰 주간 모의고사");
     text("mpi-value", latest?.mpi != null ? number.format(latest.mpi) : "—");
     text("mpi-score", latest?.mpi != null ? `${number.format(latest.mpi / 10)}점` : "—");
-    text("mpi-value-label", state.market?.bootstrap && !historical ? "잠정 MPI" : "공개 MPI");
-    text("mpi-count", latest?.populationCount == null ? "—" : `${number.format(latest.populationCount)}건`);
     text("mpi-waiting", latest?.unavailable ? "현재 공개 요건을 충족한 성적이 없습니다." : state.market
       ? `유효 표본 ${number.format(state.minimumMpiAttempts)}건부터 집계합니다.`
       : "주간 모의고사 회차가 공개되면 집계가 시작됩니다.");
