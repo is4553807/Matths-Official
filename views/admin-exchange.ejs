@@ -4,27 +4,64 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Exchange 선물시장 운영 | Matths</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/brand/matths-exchange-x-32.png" />
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/images/brand/matths-exchange-x.svg" />
   <link rel="stylesheet" href="/css/main.css" />
   <link rel="stylesheet" href="/css/admin-exchange.css" />
   <script src="/js/admin-exchange.js" defer></script>
 </head>
 <body class="admin-page">
+  <% const makerModes = { B: "B안 · CVaR", baseline: "기본 호가", halted: "호가 중지" };
+    const decisionReasons = {
+      "insufficient-history": "복원 가능한 정산 이력 또는 유효 시나리오 부족",
+      "flow-unvalidated": "주문 흐름 모형 검증 대기",
+      "weighted-settlement-unvalidated": "봇 가중 정산의 B안 예측 모형 검증 대기",
+      "risk-policy-unavailable": "기대 손실·CVaR 한도 설정 대기",
+      selected: "위험 한도를 충족한 호가 선택",
+      "no-quote": "현재 주문장과 위험 한도에서 호가 보류",
+      "close-only": "보유분을 줄이는 청산 호가만 허용",
+      "risk-limit": "위험 한도로 호가 보류",
+      "forecast-unavailable": "예상 정산 MPI 계산 대기",
+      "market-unavailable": "호가를 등록할 수 없는 시장 상태",
+      "pipeline-stale": "호가 입력 갱신 대기",
+      "ledger-inconsistent": "MM 잔액·미체결 주문 확인 필요",
+      "baseline-selected": "기본 호가 정책 선택",
+    };
+  %>
   <%- include("partials/admin-navigation", { activePage: "exchange" }) %>
   <main class="admin-main exchange-admin">
     <header class="admin-heading">
-      <div><p>Matths Exchange</p><h1>선물시장 운영</h1><span>주간 시험 연결, 실제 시험 일정, 거래 마감과 TP 정산을 관리합니다.</span></div>
-      <a class="exchange-admin-link" href="<%= exchangeHref %>">Exchange 화면 ↗</a>
+      <div><img src="/images/brand/matths-exchange-light.svg" alt="Matths Exchange" width="157" height="50" /><h1>선물시장 운영</h1><span>주간 시험 연결, 실제 시험 일정, 거래 마감과 TP 정산을 관리합니다.</span></div>
+      <div class="exchange-admin-heading-actions">
+        <a class="exchange-admin-link" href="<%= exchangeWalletHref %>">Matths Exchange 월렛 ↗</a>
+        <a class="exchange-admin-link" href="<%= exchangeHref %>">Exchange 화면 ↗</a>
+      </div>
     </header>
     <% if (saved) { %><p class="exchange-admin-notice" role="status">운영 설정을 저장했습니다.</p><% } %>
+    <% if (typeof makerSetting !== "undefined" && makerSetting?.marketMakerPolicy === "B") { %>
+      <section class="exchange-admin-section" aria-labelledby="maker-policy-title">
+        <div class="section-top"><div><h2 id="maker-policy-title">Market Maker B · CVaR</h2>
+          <p>복원 가능한 유효 정산 시나리오 8개, 실제 주문 흐름, 운영 위험 한도가 준비되면 B안으로 호가를 평가합니다.</p></div></div>
+        <form class="exchange-admin-form inline" method="post" action="/admin/exchange/market-maker-budget">
+          <label>기대 손실 한도 (TP) <input type="number" min="0" max="1000" step="0.01" name="expectedLossTp" value="<%= makerSetting.marketMakerExpectedLossLimitTp ?? '' %>" required /></label>
+          <label>CVaR 95% 한도 (TP) <input type="number" min="0" max="1000" step="0.01" name="tailLossTp" value="<%= makerSetting.marketMakerTailLossLimitTp ?? '' %>" required /></label>
+          <label>설정 사유 <input name="reason" maxlength="300" required /></label>
+          <button type="submit">위험 한도 저장</button>
+        </form>
+      </section>
+    <% } %>
 
     <section class="exchange-admin-section" aria-labelledby="weekly-title">
       <div class="section-top"><div><h2 id="weekly-title">맵쓰 주간 모의고사</h2><p>공개된 정규 시험, 등록된 문제지와 채점 데이터가 모두 있어야 시장이 열립니다.</p></div>
         <a class="exchange-admin-link" href="/admin/private-mock-exams">주간 모의고사 등록</a>
       </div>
       <form class="exchange-admin-form inline" method="post" action="/admin/exchange/minimum">
-        <label>기본 최소 유효 응시자 <input type="number" min="0" max="1000000" name="minimumAttempts" value="<%= settings %>" required /></label>
+        <label>개장 기본 최소 인원 <input type="number" min="0" max="1000000" name="minimumAttempts" value="<%= settings %>" required /></label>
         <button type="submit">기본값 저장</button>
+      </form>
+      <form class="exchange-admin-form inline" method="post" action="/admin/exchange/mpi-minimum">
+        <label>공식 MPI 공개 기본 최소 인원 <input type="number" min="5" max="1000000" name="minimumMpiAttempts" value="<%= minimumMpiAttempts %>" required /></label>
+        <button type="submit">공개 기본값 저장</button>
       </form>
       <% if (!exams.length) { %><p class="exchange-admin-empty">등록된 정규 시험이 없습니다. 이번 주 선물시장은 미개설 상태입니다.</p><% } %>
       <% for (const exam of exams) { %>
@@ -36,37 +73,75 @@
     </section>
 
     <section class="exchange-admin-section" aria-labelledby="schedule-title">
+      <% const combined = scheduleGrades.length === 2;
+        const scheduleNow = Date.now();
+        const canChangeDate = (row) => !row || (!row.openedAt && +row.opensAt > scheduleNow);
+        const isClosed = (row) => row && (row.phase !== "scheduled" || +row.closeAt <= scheduleNow);
+        const commonValue = (values) => new Set(values).size === 1 ? values[0] : "";
+      %>
       <div class="section-top">
-        <div><h2 id="schedule-title">실제 모의고사와 수능 일정</h2><p>고1–고3 모의고사 시험일 12:10, 수능일 16:00 KST에 자동 개장합니다. 종료 일시는 회차별로 입력하세요.</p></div>
+        <div><h2 id="schedule-title">실제 모의고사와 수능 일정</h2><p>모의고사는 시험일 12:10, 수능은 16:00 KST에 자동 개장합니다. 고1·고2는 회차별 시험일과 거래 종료 시각을 함께 저장합니다.</p></div>
       </div>
       <form class="exchange-admin-form inline" method="get" action="/admin/exchange" data-grade-filter>
         <label>시행 연도 <input type="number" min="2000" max="2100" name="year" value="<%= year %>" required /></label>
-        <label>학년 <select name="grade"><% for (const level of [1, 2, 3]) { %><option value="<%= level %>" <%= grade === level ? "selected" : "" %>>고<%= level %></option><% } %></select></label>
+        <label>학년 <select name="grade">
+          <option value="1" <%= combined ? "selected" : "" %>>고1·고2</option>
+          <option value="3" <%= combined ? "" : "selected" %>>고3</option>
+        </select></label>
         <button type="submit">회차 조회</button>
       </form>
       <% for (const round of rounds) {
-        const schedule = schedules.find((row) => row.round === round);
+        const entries = scheduleGrades.map((level) => ({
+          level, record: schedules.find((row) => row.grade === level && row.round === round),
+        }));
+        const records = entries.map(({ record }) => record).filter(Boolean);
+        const locked = records.filter((record) => !canChangeDate(record));
+        const lockedDate = commonValue(locked.map((record) => record.examDate));
+        const examDate = locked.length ? lockedDate : commonValue(records.map((record) => record.examDate));
+        const closeAt = commonValue(records.map((record) => seoulInput(record.closeAt)));
+        const closed = records.some(isClosed);
+        const lockedDatesDiffer = locked.length > 1 && !lockedDate;
+        const disabled = closed || lockedDatesDiffer;
+        const showExisting = combined && records.length && (records.length < entries.length || !examDate || !closeAt || disabled
+          || new Set(records.map((record) => record.examDate)).size > 1);
         const roundName = round === "csat" ? "수능" : `${round}모`;
-        const opens = round === "csat" ? "16:00" : "12:10";
-        const closed = schedule && (schedule.phase !== "scheduled" || +schedule.closeAt <= Date.now());
-        const canChangeDate = !schedule || +schedule.opensAt > Date.now();
+        const opens = actualExamOpenTime(round);
       %>
         <details class="exchange-admin-round">
-          <summary><strong><%= roundName %></strong><span><%= schedule ? `${schedule.examDate} · ${opens} KST` : "시험일 미등록" %></span></summary>
+          <summary><strong><%= roundName %></strong><span><%= !records.length ? "시험일 미등록" : showExisting ? "학년별 등록 일정 확인" : `${examDate} · ${opens} KST` %></span></summary>
           <form method="post" action="/admin/exchange/schedules" class="exchange-admin-form" data-schedule-form data-open-time="<%= opens %>">
-            <input type="hidden" name="year" value="<%= year %>" />
             <input type="hidden" name="grade" value="<%= grade %>" />
             <input type="hidden" name="round" value="<%= round %>" />
-            <fieldset <%= closed ? "disabled" : "" %>>
-              <label>시험일 <input type="date" name="examDate" min="<%= year %>-01-01" max="<%= year %>-12-31" value="<%= schedule?.examDate || '' %>" <%= canChangeDate ? "" : "readonly" %> required /></label>
-              <label>자동 개장 · KST <output data-opening><%= schedule ? `${schedule.examDate} ${opens}` : opens %></output></label>
-              <label>거래 종료 · KST <input type="datetime-local" name="closeAt" value="<%= seoulInput(schedule?.closeAt) %>" required /></label>
-              <label>평균 점수 출처 <input type="text" name="settlementSource" maxlength="200" value="<%= schedule?.settlementSource || '' %>" <%= canChangeDate ? "" : "readonly" %> /></label>
-              <label>집계 모집단 <input type="text" name="population" maxlength="200" value="<%= schedule?.population || '' %>" <%= canChangeDate ? "" : "readonly" %> /></label>
-              <% for (const [index, point] of [2, 3, 4].entries()) { %>
-                <label><%= point %>점 문항 수 <input type="number" min="0" max="50" name="count<%= point %>" value="<%= schedule?.questionCounts?.[index] ?? '' %>" /></label>
+            <% if (combined) { %><input type="hidden" name="combined" value="1" /><% } %>
+            <% for (const { level, record } of entries) { %>
+              <input type="hidden" name="<%= combined ? 'scheduleId' + level : 'scheduleId' %>" value="<%= record?._id ?? '' %>" />
+            <% } %>
+            <% if (showExisting) { %>
+              <ul class="exchange-admin-schedule-existing">
+                <% for (const { level, record } of entries) { %>
+                  <li>고<%= level %> · <%= record ? `시험 ${record.examDate} · 마감 ${seoulInput(record.closeAt).replace("T", " ")} KST` : "일정 미등록" %></li>
+                <% } %>
+              </ul>
+            <% } %>
+            <% if (combined && disabled) { %>
+              <p><%= closed ? "종료된 시장이 있어 두 일정을 함께 변경할 수 없습니다." : "이미 개장한 두 시장의 시험일이 달라 함께 변경할 수 없습니다." %></p>
+            <% } %>
+            <fieldset <%= disabled ? "disabled" : "" %>>
+              <label><%= combined ? "공통 시험일" : "시험일" %> <input type="date" name="examDate" min="2000-01-01" max="2100-12-31" value="<%= examDate %>" <%= locked.length ? "readonly" : "" %> required /></label>
+              <label>자동 개장 · KST <output><%= opens %></output></label>
+              <label><%= combined ? "공통 거래 종료" : "거래 종료" %> · KST <input type="datetime-local" name="closeAt" value="<%= closeAt %>" required /></label>
+              <% for (const { level, record } of entries) { %>
+                <% if (combined) { %>
+                  <fieldset class="exchange-admin-schedule-grade"><legend>고<%= level %> 정산 정보</legend>
+                <% } %>
+                <label>평균 점수 출처 <input type="text" name="settlementSource<%= combined ? level : '' %>" maxlength="200" value="<%= record?.settlementSource || '' %>" <%= canChangeDate(record) ? "" : "readonly" %> /></label>
+                <label>집계 모집단 <input type="text" name="population<%= combined ? level : '' %>" maxlength="200" value="<%= record?.population || '' %>" <%= canChangeDate(record) ? "" : "readonly" %> /></label>
+                <% for (const [index, point] of [2, 3, 4].entries()) { %>
+                  <label><%= point %>점 문항 수 <input type="number" min="0" max="50" name="count<%= point %><%= combined ? 'Grade' + level : '' %>" value="<%= record?.questionCounts?.[index] ?? '' %>" /></label>
+                <% } %>
+                <% if (combined) { %></fieldset><% } %>
               <% } %>
-              <button type="submit">일정 저장</button>
+              <button type="submit"><%= combined ? "고1·고2 일정 저장" : "일정 저장" %></button>
             </fieldset>
           </form>
         </details>
@@ -76,8 +151,12 @@
     <section class="exchange-admin-section" aria-labelledby="market-ops-title">
       <h2 id="market-ops-title">시장 상태와 정산</h2>
       <% if (!markets.length) { %><p class="exchange-admin-empty">예약 또는 개장된 선물시장이 없습니다.</p><% } %>
+      <% const riskNumber = new Intl.NumberFormat("ko-KR", { maximumFractionDigits: 2 });
+        const formatRisk = (value, unit = "") => Number.isFinite(value) ? riskNumber.format(value) + unit : "—";
+      %>
       <% for (const market of markets) {
         const terminal = ["settled", "settling", "void"].includes(market.status);
+        const decision = market.marketMakerDecision;
       %>
         <details class="exchange-admin-round">
           <summary><strong><%= market.title %></strong><span><%= market.statusLabel %> · 미체결 <%= market.openOrders %>건</span></summary>
@@ -90,13 +169,85 @@
               <div><dt>최종 정산 MPI</dt><dd><%= market.settlement ?? "—" %></dd></div>
               <% if (market.type === "weekly") { %>
                 <div><dt>개장 최소 인원</dt><dd><%= market.appliedMinimum ?? market.minimumAttempts %>명</dd></div>
-                <div><dt>내부 MPI · 유효 응시</dt><dd><%= market.internalMpi?.toFixed(2) ?? "—" %> · <%= market.internalMpiCount ?? 0 %>명</dd></div>
-                <div><dt>최근 MPI 공개 시각 · KST</dt><dd><%= seoulInput(market.latestTick?.publishAt).replace("T", " ") || "—" %></dd></div>
-                <div><dt>운영자 MM</dt><dd><%= market.marketMakerEnabled ? "활성" : "중지" %></dd></div>
+                <div><dt>공식 MPI 공개 최소 인원</dt><dd><%= market.minimumMpiAttempts %>명<%= market.mpiMinimumOverride == null ? " (기본값)" : "" %></dd></div>
+                <div><dt>유효 학생 응시</dt><dd><%= market.internalMpiCount ?? 0 %>명</dd></div>
+                <% if (market.bootstrap) { %>
+                  <div><dt>Exam Bot 응시</dt><dd><%= market.internalBotCount ?? 0 %>명</dd></div>
+                  <div><dt>Exam Bot 가중치</dt><dd><%= ((market.botWeight ?? 1) * 100).toLocaleString("ko-KR") %>%</dd></div>
+                  <div><dt>Trading Bots</dt><dd><%= market.tradingBotsWindowEnded ? "운영 시간 종료" : market.tradingBotsEnabled ? "활성" : "중단" %></dd></div>
+                  <div><dt>Trading Bots 종료 · KST</dt><dd><%= seoulInput(market.tradingBotsStopAt).replace("T", " ") %></dd></div>
+                  <% if (market.mpiFade?.startedAt) { %><div><dt>가중치 종료 예정 · KST</dt><dd><%= seoulInput(new Date(+market.mpiFade.startedAt + market.bootstrapPolicy.fadeMinutes * 60000)).replace("T", " ") %></dd></div><% } %>
+                <% } else if (market.botParticipation) { %><div><dt>공식 MPI 운영 봇</dt><dd>학생과 같은 비중 · 공개</dd></div><% } %>
+                <div><dt>MPI 집계 · KST</dt><dd><%= seoulInput(market.latestTick?.sampledAt).replace("T", " ") || "—" %></dd></div>
+                <div><dt>공개 시각 · KST</dt><dd><%= seoulInput(market.latestTick?.publishAt).replace("T", " ") || "—" %></dd></div>
+                <% if (market.marketMakerPolicy) { %>
+                  <div><dt>운영자 호가 정책</dt><dd><%= makerModes[market.marketMakerPolicy] || market.marketMakerPolicy %> · <%= market.marketMakerEnabled ? "활성" : "중지" %></dd></div>
+                <% } %>
               <% } %>
             </dl>
+            <% if (market.type === "weekly" && market.marketMakerPolicy === "B") { %>
+              <section class="exchange-admin-liquidity" aria-label="Market Maker B 최근 호가 판단">
+                <h3>Market Maker B 최근 호가 판단</h3>
+                <% if (!decision) { %>
+                  <p>호가 판단 기록이 없습니다.</p>
+                <% } else { %>
+                  <dl>
+                    <div><dt>판단 · KST</dt><dd><%= seoulInput(decision.at).replace("T", " ") || "—" %></dd></div>
+                    <div><dt>적용 모드</dt><dd><%= makerModes[decision.mode] || "—" %></dd></div>
+                    <div><dt>판단 사유</dt><dd><%= decisionReasons[decision.reason] || decision.reason || "—" %></dd></div>
+                    <div><dt>복원 가능한 정산 회차</dt><dd><%= formatRisk(decision.restorableRoundCount, "개") %></dd></div>
+                    <div><dt>유효 정산 시나리오</dt><dd><%= formatRisk(decision.scenarioCount, "개") %></dd></div>
+                    <div><dt>실제 주문 흐름 확인 회차</dt><dd><%= formatRisk(decision.calibratedRoundCount, "개") %></dd></div>
+                    <div><dt>예상 정산 MPI (Mark)</dt><dd><%= formatRisk(decision.mark) %></dd></div>
+                    <div><dt>예상 범위 (P10–P90)</dt><dd><%= Number.isFinite(decision.p10) && Number.isFinite(decision.p90) ? `${formatRisk(decision.p10)}–${formatRisk(decision.p90)}` : "—" %></dd></div>
+                    <div><dt>기대 손실</dt><dd><%= formatRisk(decision.expectedLossTp, " TP") %></dd></div>
+                    <div><dt>CVaR 95%</dt><dd><%= formatRisk(decision.cvarTp, " TP") %></dd></div>
+                    <div><dt>최악 손실</dt><dd><%= formatRisk(decision.hardLossTp, " TP") %></dd></div>
+                  </dl>
+                <% } %>
+              </section>
+            <% } %>
+            <% if (market.type === "weekly" && !terminal && market.status !== "verifying") { %>
+              <form class="exchange-admin-form inline" method="post" action="/admin/exchange/markets/<%= market.id %>/action">
+                <label>변경 사유 <input type="text" name="reason" maxlength="300" required /></label>
+                <button type="submit" name="action" value="<%= market.marketMakerEnabled ? 'mm-disable' : 'mm-enable' %>"><%= market.marketMakerEnabled ? 'MM 호가 중지' : 'MM 호가 활성화' %></button>
+              </form>
+            <% } %>
+            <% if (market.bootstrap && ["scheduled", "waiting", "paused", "open"].includes(market.status)) { %>
+              <% if (!market.tradingBotsWindowEnded) { %><form class="exchange-admin-form inline" method="post" action="/admin/exchange/markets/<%= market.id %>/action">
+                <label>변경 사유 <input name="reason" maxlength="300" required /></label>
+                <button name="action" value="<%= market.tradingBotsEnabled ? 'trading-bots-disable' : 'trading-bots-enable' %>"><%= market.tradingBotsEnabled ? "Trading Bots 중단" : "Trading Bots 활성화" %></button>
+              </form><% } %>
+              <% if (market.status === "open" && !market.mpiFade?.startedAt) { %>
+                <form class="exchange-admin-form inline" method="post" action="/admin/exchange/markets/<%= market.id %>/action">
+                  <label>전환 사유 <input name="reason" maxlength="300" required /></label>
+                  <button name="action" value="mpi-bot-fade">MPI 봇 기여도 단계적 종료</button>
+                  <p>실제 유효 응시 <%= market.bootstrapPolicy.minimumHumans %>명부터 시작할 수 있습니다. <%= market.bootstrapPolicy.stepMinutes %>분마다 줄여 <%= market.bootstrapPolicy.fadeMinutes %>분 뒤 0%가 됩니다.<% if (market.liveWeeklyBots) { %> 만기 정산에는 마감 시점의 가중치를 적용합니다.<% } %></p>
+                </form>
+              <% } %>
+            <% } %>
+            <% if (market.type === "weekly" && (!market.botParticipation || market.bootstrap) && ["scheduled", "waiting", "paused", "open"].includes(market.status)) { %>
+              <div class="exchange-admin-liquidity">
+                <h3>운영자 호가 일정</h3>
+                <form class="exchange-admin-form liquidity-form" method="post" action="/admin/exchange/markets/<%= market.id %>/action">
+                  <label>운영자 호가 시작 · KST <input name="startsAt" type="datetime-local" value="<%= seoulInput(market.liquidityPlan?.startsAt) %>" required /></label>
+                  <label>운영자 호가 종료 · KST <input name="endsAt" type="datetime-local" value="<%= seoulInput(market.liquidityPlan?.endsAt) %>" required /></label>
+                  <label>운영자 기준가 · MPI <input name="referencePrice" type="number" min="1" max="999" step="1" value="<%= market.liquidityPlan?.referencePrice ?? '' %>" required /></label>
+                  <label>설정 사유 <input name="reason" type="text" maxlength="300" required /></label>
+                  <div class="liquidity-actions"><button type="submit" name="action" value="liquidity-schedule">시작 일정 저장</button></div>
+                </form>
+                <% if (market.liquidityPlanPending) { %>
+                  <form class="exchange-admin-form liquidity-stop" method="post" action="/admin/exchange/markets/<%= market.id %>/action">
+                    <button type="submit" name="action" value="liquidity-stop">예약 MM 호가 단계적 중단</button>
+                    <p>신규 호가를 닫고, 보유분을 줄이는 호가를 최대 5분간 유지합니다.</p>
+                  </form>
+                <% } else if (market.liquidityPlan?.stoppingAt) { %>
+                  <p>예약 호가 종료 · <%= seoulInput(market.liquidityPlan.endsAt).replace("T", " ") %> KST</p>
+                <% } %>
+              </div>
+            <% } %>
+            <% if (market.pendingVerification) { %><p>마감 전 제출의 채점 또는 무결성 검토가 끝나면 정산합니다.</p><% } %>
             <% if (market.reason) { %><p><%= market.reason %></p><% } %>
-            <% if (market.pendingVerification) { %><p>마감 전 제출에 미결 검증이 남아 있습니다. 주간 모의고사에서 검증을 완료하면 정산을 재개합니다.</p><% } %>
             <% if (market.type === "weekly" && market.appliedMinimum === undefined && ["scheduled", "waiting", "paused"].includes(market.status)) { %>
               <form class="exchange-admin-form inline" method="post" action="/admin/exchange/minimum">
                 <input type="hidden" name="marketId" value="<%= market.id %>" />
@@ -104,14 +255,19 @@
                 <button type="submit">회차 설정 저장</button>
               </form>
             <% } %>
+            <% if (market.type === "weekly" && ["scheduled", "waiting", "paused", "open"].includes(market.status)) { %>
+              <form class="exchange-admin-form inline" method="post" action="/admin/exchange/mpi-minimum">
+                <input type="hidden" name="marketId" value="<%= market.id %>" />
+                <label>이 회차 공식 MPI 공개 최소 인원 <input type="number" min="1" max="1000000" name="minimumMpiAttempts" value="<%= market.mpiMinimumOverride ?? "" %>" placeholder="<%= minimumMpiAttempts %> (기본값)" /></label>
+                <button type="submit">회차 공개 기준 저장</button>
+                <p>비워서 저장하면 공개 기본값을 사용합니다.</p>
+              </form>
+            <% } %>
             <% if (!terminal) { %>
               <form method="post" action="/admin/exchange/markets/<%= market.id %>/action" class="exchange-admin-form inline">
                 <label>변경 사유 <input type="text" maxlength="300" name="reason" required /></label>
                 <% if (["scheduled", "waiting", "paused", "open"].includes(market.status)) { %>
                   <button type="submit" name="action" value="<%= market.status === 'paused' ? 'resume' : 'pause' %>"><%= market.status === 'paused' ? '거래 재개' : '거래 중지' %></button>
-                  <% if (market.type === "weekly") { %>
-                    <button type="submit" name="action" value="<%= market.marketMakerEnabled ? 'mm-disable' : 'mm-enable' %>"><%= market.marketMakerEnabled ? '운영자 호가 중지' : '운영자 호가 활성화' %></button>
-                  <% } %>
                 <% } %>
                 <button type="submit" name="action" value="void" data-confirm-void>시장 무효·TP 반환</button>
               </form>
@@ -136,12 +292,22 @@
 
     <section class="exchange-admin-section" aria-labelledby="event-title">
       <h2 id="event-title">최근 운영 이력</h2>
-      <% const actions = { schedule: "일정 저장", minimum: "최소 인원 변경", pause: "거래 중지", resume: "거래 재개", normal: "정산 등록", void: "시장 무효", "mm-enable": "운영자 호가 활성화", "mm-disable": "운영자 호가 중지" }; %>
+      <% const actions = { "weekly-opening-check": "주간 시장 개장 점검", "exam-bots-backfill": "Exam Bot 과거 점수 복원", "exam-bots-start": "Exam Bot 점수 공급 시작", "mpi-bot-fade-start": "MPI 봇 기여도 단계적 종료 시작", "mpi-bot-weight": "Exam Bot 가중치 변경", "trading-bots-disable": "Trading Bots 중단", "trading-bots-enable": "Trading Bots 활성화", "bot-initial-funding": "운영 봇 초기 TP 지급", schedule: "일정 저장", minimum: "개장 최소 인원 변경", "mpi-minimum": "공식 MPI 공개 기준 변경", "liquidity-scheduled": "운영자 호가 예약", "liquidity-stop": "운영자 호가 단계적 중단", pause: "거래 중지", resume: "거래 재개", normal: "정산 등록", void: "시장 무효" }; %>
       <% if (!events.length) { %><p class="exchange-admin-empty">저장된 운영 이력이 없습니다.</p><% } %>
-      <% for (const event of events) { %>
+      <% for (const event of events) {
+        const minimum = event.detail?.minimumMpiAttempts ?? event.detail?.minimumAttempts;
+        const makerDecision = event.action === "market-maker-decision";
+        const description = makerDecision
+          ? [makerModes[event.detail?.mode], decisionReasons[event.detail?.reason] || event.detail?.reason].filter(Boolean).join(" · ")
+          : event.action === "mpi-bot-weight"
+          ? `${event.detail.before * 100}% → ${event.detail.after * 100}% · MPI ${event.detail.previousMpi ?? "—"} → ${event.detail.nextMpi ?? "—"}`
+          : event.detail?.reason || (minimum != null ? `최소 ${minimum}명` :
+          event.action === "mpi-minimum" ? "공개 기본값 사용" : event.action === "bot-initial-funding"
+            ? `${event.detail.amountTp.toLocaleString("ko-KR")} TP` : event.marketId || "기본 설정");
+      %>
         <article class="exchange-admin-row">
-          <div><strong><%= actions[event.action] || event.action %></strong><p><%= event.detail?.reason || (event.detail?.minimumAttempts !== undefined ? `최소 ${event.detail.minimumAttempts}명` : (event.marketId || '기본 설정')) %></p></div>
-          <span><%= seoulInput(event.createdAt).replace("T", " ") %> KST</span>
+          <div><strong><%= makerDecision ? "MM 호가 판단" : actions[event.action] || event.action %></strong><p><%= description %></p></div>
+          <span><%= seoulInput(makerDecision || event.action === "weekly-opening-check" ? event.at ?? event.createdAt : event.createdAt).replace("T", " ") %> KST</span>
         </article>
       <% } %>
     </section>

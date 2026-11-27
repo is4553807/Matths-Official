@@ -5,16 +5,20 @@
   const canvas = get("exchange-chart");
   const select = get("market-select");
   const form = get("order-form");
+  const wallet = root.dataset.wallet;
+  const loginLink = get("exchange-login");
+  const showMidPrice = get("show-mid-price");
+  const weekInterval = root.querySelector('[data-interval="1w"]');
+  const walletQuery = wallet ? "?wallet=exchange" : "";
   const price = get("order-price");
   const quantity = get("order-quantity");
   const format = new Intl.NumberFormat("ko-KR", { maximumFractionDigits: 2 });
   const seoul = new Intl.DateTimeFormat("ko-KR", {
     timeZone: "Asia/Seoul", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
   });
+  const tradeTime = new Intl.DateTimeFormat("ko-KR", { ...seoul.resolvedOptions(), second: "2-digit" });
   const time = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" });
   const labels = { weekly: "맵쓰 주간 모의고사", mock: "실제 모의고사", csat: "수능" };
-  const referenceLabels = { operator: "운영자 호가", mixed: "학생·운영자 호가", students: "학생 호가" };
-  const intervalMs = { "1m": 60000, "5m": 300000, "1h": 3600000 };
   const activityEmpty = {
     positions: "표시할 포지션이 없습니다.", working: "미체결 주문이 없습니다.", history: "주문 내역이 없습니다.",
     trades: "체결 내역이 없습니다.", ranking: "공개에 동의한 정산 기록이 없습니다.",
@@ -23,7 +27,23 @@
   let state = JSON.parse(root.dataset.state);
   let filter = state.market?.type || "weekly";
   let marketId = state.market?.id;
-  let interval = "1m";
+  let intervalChosen = new URLSearchParams(location.search).has("interval");
+  const chart = window.MatthsExchangeChart.create(canvas, {
+    volume: true, averages: true,
+    onInterval(_code, changed) {
+      const wasAutomatic = !intervalChosen;
+      intervalChosen = true;
+      if (changed || wasAutomatic) void refresh();
+    },
+    sourceLabels: { REPLAY: "복원 구간" },
+    async onHistory({ before, interval, seriesKey }) {
+      const [market] = seriesKey.split("|");
+      if (!market) return null;
+      const query = new URLSearchParams({ before: String(before), interval });
+      const data = await fetchJson(`/api/exchange/markets/${market}/candles?${query}`);
+      return data.candles;
+    },
+  });
   let action = "open";
   let activity = root.dataset.activityStart;
   let ranking = [];
@@ -63,6 +83,12 @@
   }
 
   function renderBook(id, entries, empty) {
+    const book = get(id);
+    const key = JSON.stringify(entries.map(({ price, quantity, operatorQuantity }) => [price, quantity, wallet ? operatorQuantity : null]));
+    if (book.dataset.levels === key) return;
+    const scrollTop = book.scrollTop;
+    const ask = id === "asks";
+    const pinned = ask && book.scrollHeight - book.clientHeight - scrollTop <= 1;
     let total = 0;
     const sum = entries.reduce((acc, row) => acc + row.quantity, 0);
     const nodes = entries.map((row) => {
@@ -71,17 +97,15 @@
       button.type = "button";
       button.dataset.price = row.price;
       button.style.setProperty("--depth", `${total / sum * 100}%`);
-      const level = el("span", number(row.price));
-      if (row.operatorQuantity) {
-        const label = el("small", "MM", "operator-tag");
-        label.title = `운영자 호가 ${row.operatorQuantity}계약`;
-        level.append(label);
-      }
-      button.append(level, el("span", number(row.quantity)), el("span", number(total)));
+      const priceLabel = el("span", number(row.price));
+      if (wallet && row.operatorQuantity) priceLabel.append(el("small", ` MM ${number(row.operatorQuantity)}`, "book-maker"));
+      button.append(priceLabel, el("span", number(row.quantity)), el("span", number(total)));
       return button;
     });
-    if (id === "asks") nodes.reverse();
-    get(id).replaceChildren(...(nodes.length ? nodes : [el("p", empty)]));
+    if (ask) nodes.reverse();
+    book.replaceChildren(...(nodes.length ? nodes : [el("p", empty)]));
+    book.dataset.levels = key;
+    book.scrollTop = pinned ? book.scrollHeight - book.clientHeight : scrollTop;
   }
 
   function table(headers, rows) {
@@ -107,128 +131,36 @@
     let rows;
     get("ranking-controls").hidden = activity !== "ranking";
     if (activity === "ranking") {
-      headers = ["순위", "닉네임", "확정 손익 (TP)"];
+      headers = ["순위", "닉네임", "거래 손익 (TP)"];
       rows = ranking.map((row, index) => [index + 1, row.name, number(row.profit)]);
     } else if (activity === "positions") {
-      headers = ["방향", "진입가", "보유 수량", "실현 손익 (TP)"];
+      headers = ["방향", "진입가", "보유 수량", "거래 손익 (TP)"];
       rows = (own?.positions || []).map((row) => [row.direction.toUpperCase(), number(row.price), row.remaining, number(row.realized)]);
     } else if (activity === "trades") {
-      headers = ["체결 시각 (KST)", "체결가", "수량", "참여"];
-      rows = (market ? state.trades || [] : []).map((row) => [
-        time.format(new Date(row.tradedAt)), number(row.price), row.quantity,
-        row.liquidityProvider === "matths" ? "운영자 MM" : "학생",
-      ]);
+      headers = ["체결 시각 (KST)", "체결가", "수량"];
+      const showMarketMaker = Boolean(wallet && market?.bootstrap);
+      if (showMarketMaker) headers.push("참여");
+      rows = (market ? state.trades || [] : []).map((row) => {
+        const cells = [tradeTime.format(new Date(row.tradedAt)), number(row.price), row.quantity];
+        if (showMarketMaker) {
+          cells.push(row.source === "mm" || row.makerSource === "MM" || row.takerSource === "MM" ? "MM" : "—");
+        }
+        return cells;
+      });
     } else {
-      headers = ["접수 시각 (KST)", "방향", "지정가", "주문 수량", "미체결", "상태"];
+      headers = ["접수 시각 (KST)", "방향", "지정가", "주문 수량", "미체결", "지불 수수료 (TP)", "상태"];
       rows = (own?.orders || []).filter((row) => activity !== "working" || row.status === "working").map((row) => {
         const cancel = el("button", "취소");
         cancel.type = "button";
         cancel.dataset.cancel = row.id;
         const status = row.status === "working" ? cancel : row.status === "filled" ? "체결 완료" : "취소됨";
         return [time.format(new Date(row.acceptedAt)), `${row.direction.toUpperCase()} ${row.action === "close" ? "청산" : "신규"}`,
-          number(row.price), row.quantity, row.status === "working" ? row.remaining : 0, status];
+          number(row.price), row.quantity, row.status === "working" ? row.remaining : 0, number(row.feesPaid ?? 0), status];
       });
     }
     const destination = get("activity-content");
     const rendered = rows.length ? table(headers, rows) : el("p", activityEmpty[activity]);
     if (destination.firstElementChild?.outerHTML !== rendered.outerHTML) destination.replaceChildren(rendered);
-  }
-
-  function draw() {
-    const width = canvas.clientWidth;
-    const height = canvas.clientHeight;
-    if (!width || !height) return;
-    const ratio = window.devicePixelRatio || 1;
-    canvas.width = width * ratio;
-    canvas.height = height * ratio;
-    const ctx = canvas.getContext("2d");
-    ctx.scale(ratio, ratio);
-    const market = selectedMarket();
-    const candles = market ? state.candles || [] : [];
-    const ticks = market ? (state.ticks || []).filter((row) => row.mpi !== null) : [];
-    const references = market?.type === "weekly" ? state.references || [] : [];
-    const left = 12, right = width - 49, top = 13, bottom = height - 57;
-    const prices = candles.flatMap((row) => [row.low, row.high]).concat(
-      ticks.map((row) => row.mpi), references.filter((row) => row.price !== null).map((row) => row.price)
-    );
-    const low = prices.length ? Math.max(0, Math.min(...prices) - 12) : 0;
-    const high = prices.length ? Math.min(1000, Math.max(...prices) + 12) : 1000;
-    const hasData = prices.length > 0;
-    ctx.font = "10px system-ui";
-    ctx.fillStyle = "#8996a9";
-    ctx.strokeStyle = "#252d3b";
-    for (let i = 0; i <= 5; i += 1) {
-      const y = top + (bottom - top) * i / 5;
-      ctx.beginPath();
-      ctx.moveTo(left, y);
-      ctx.lineTo(right, y);
-      ctx.stroke();
-      ctx.fillText(number(high - (high - low) * i / 5), right + 6, y + 3);
-    }
-    for (let i = 0; i <= 6; i += 1) {
-      const x = left + (right - left) * i / 6;
-      ctx.beginPath();
-      ctx.moveTo(x, top);
-      ctx.lineTo(x, bottom + 33);
-      ctx.stroke();
-    }
-    if (!hasData) return;
-
-    const values = candles.map((row) => row._id).concat(
-      ticks.map((row) => Date.parse(row.publishAt)), references.map((row) => Date.parse(row.at))
-    );
-    const end = Math.max(...values) + intervalMs[interval];
-    const start = Math.min(Math.min(...values), end - 7 * intervalMs[interval]);
-    const x = (value) => left + (right - left) * (value - start) / (end - start);
-    const y = (value) => bottom - (bottom - top) * (value - low) / (high - low);
-    const barWidth = Math.max(2, Math.min(10, (right - left) * intervalMs[interval] / (end - start) * .7));
-    const maxVolume = Math.max(1, ...candles.map((row) => row.volume));
-    for (const row of candles) {
-      const xx = x(row._id);
-      const color = row.close >= row.open ? "#4cd2ac" : "#f580a0";
-      ctx.strokeStyle = color;
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.moveTo(xx, y(row.high));
-      ctx.lineTo(xx, y(row.low));
-      ctx.stroke();
-      ctx.fillRect(xx - barWidth / 2, Math.min(y(row.open), y(row.close)), barWidth, Math.max(1, Math.abs(y(row.open) - y(row.close))));
-      ctx.globalAlpha = .35;
-      ctx.fillRect(xx - barWidth / 2, bottom + 32 - row.volume / maxVolume * 29, barWidth, row.volume / maxVolume * 29);
-      ctx.globalAlpha = 1;
-    }
-
-    function plot(points, color, steps = true) {
-      if (!points.length) return;
-      ctx.strokeStyle = color;
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      let previous = null;
-      for (const [at, value] of points) {
-        if (steps && previous !== null) ctx.lineTo(x(at), y(previous));
-        if (value !== null) {
-          if (previous === null) ctx.moveTo(x(at), y(value));
-          else ctx.lineTo(x(at), y(value));
-          ctx.fillRect(x(at) - 1, y(value) - 1, 2, 2);
-        }
-        previous = value;
-      }
-      ctx.stroke();
-    }
-    plot(ticks.map((row) => [Date.parse(row.publishAt), row.mpi]), "#80a9ff");
-    plot(references.map((row) => [Date.parse(row.at), row.price]), "#f6c557");
-    if (market?.type !== "weekly") {
-      for (const [size, color] of [[5, "#f6c557"], [10, "#c08ff6"]]) {
-        plot(candles.slice(size - 1).map((row, index) => [
-          row._id, candles.slice(index, index + size).reduce((sum, point) => sum + point.close, 0) / size,
-        ]), color, false);
-      }
-    }
-    ctx.fillStyle = "#8996a9";
-    for (let i = 0; i < 5; i += 1) {
-      const at = start + (end - start) * i / 4;
-      ctx.fillText(time.format(new Date(at)).slice(0, 5), Math.min(right - 23, x(at)), height - 5);
-    }
   }
 
   function countdown() {
@@ -255,6 +187,12 @@
       button.textContent = `${button.value.toUpperCase()}${action === "close" ? " 청산" : ""}`;
     }
     text("available-tp", number(own?.available));
+    get("fee-balance").hidden = Boolean(wallet) || own?.feeAvailable == null || own.feeAvailable === own.available;
+    text("available-fee-tp", number(own?.feeAvailable));
+    const rates = own?.feeRates || (wallet ? { maker: 0, taker: 0 } : { maker: 2, taker: 5 });
+    const estimate = (rate) => number(Math.round(value * rate / 100) * qty / 100);
+    text("order-fee-rates", `메이커 ${number(rates.maker / 100)}% / 테이커 ${number(rates.taker / 100)}%`);
+    text("order-fee", valid ? `${estimate(rates.maker)} / ${estimate(rates.taker)} TP` : "—");
     text("order-margin", action === "open" && valid ? `${number(value * qty)} / ${number((1000 - value) * qty)} TP` : "—");
     text("order-status", Date.now() < noticeUntil ? message : own?.reason || (enabled ? "" : "개장 후 주문할 수 있습니다."));
   }
@@ -278,25 +216,39 @@
 
   function render() {
     const market = selectedMarket();
-    const sample = market ? state.ticks?.at(-1) : null;
-    const reference = market?.type === "weekly" ? state.reference : null;
-    const hasChart = market && (state.candles?.length || state.ticks?.length || state.references?.some((row) => row.price !== null));
+    const isWeekly = market?.type === "weekly";
+    const historical = market?.historicalBootstrap === true;
+    if (weekInterval) weekInterval.hidden = filter === "weekly";
+    const weeklyOverview = historical || market?.liveWeeklyBots === true;
+    const candles = market ? state.candles || [] : [];
+    const hasReplay = !historical && (market?.replayVolume > 0 || candles.some((row) => row.source === "REPLAY"));
+    const references = isWeekly && showMidPrice.checked ? state.references || [] : [];
+    const hasChart = market && (candles.length || references.some((row) => row.price !== null));
+    get("mid-legend").hidden = !isWeekly;
+    get("futures-replay-key").hidden = get("chart-replay-note").hidden = !hasReplay;
+    if (hasReplay) canvas.setAttribute("aria-describedby", "chart-replay-note");
+    else canvas.removeAttribute("aria-describedby");
+    const mpiLink = get("market-mpi-link");
+    mpiLink.hidden = !isWeekly;
+    if (isWeekly) mpiLink.href = `/exchange/mpi?${new URLSearchParams({ market: market.id })}`;
+    const botsLink = get("market-bots-link");
+    if (botsLink) {
+      botsLink.hidden = !market?.botParticipation;
+      if (market) botsLink.href = `/exchange/dashboard/bots?${new URLSearchParams({ wallet: "exchange", market: market.id })}`;
+    }
+    text("chart-heading", hasReplay ? "선물 가격 캔들" : "선물 체결가 캔들");
     selectOptions();
     for (const button of document.querySelectorAll("[data-filter]")) button.setAttribute("aria-pressed", button.dataset.filter === filter);
     text("market-title", market?.title || labels[filter]);
     text("market-status", market?.statusLabel || "시장 미개설");
     get("market-status").dataset.status = market?.status || "empty";
-    text("market-price", number(market?.lastPrice));
-    text("book-price", number(market?.type === "weekly" ? reference?.price : market?.lastPrice));
-    text("book-price-label", market?.type === "weekly"
-      ? (reference?.source ? `중간값 · ${referenceLabels[reference.source]}` : "호가 중간값")
-      : "최근 체결");
-    text("market-volume", market ? number(market.volume) : "—");
-    text("sample-price", number(sample?.mpi));
-    for (const id of ["published-metric", "mpi-legend", "mid-legend", "sample-time"]) {
-      get(id).hidden = filter !== "weekly";
-    }
-    get("ma-legend").hidden = filter === "weekly";
+    const latestTrade = market ? state.trades?.[0] : null;
+    const lastPrice = latestTrade?.price ?? market?.lastPrice;
+    text("market-price", number(lastPrice));
+    text("book-price", number(isWeekly ? state.reference?.price : lastPrice));
+    text("book-price-label", market?.type === "weekly" ? "호가 중간값" : "최근 체결");
+    const volume = (market?.volume ?? 0) + (historical ? 0 : market?.botOnlyVolume ?? 0);
+    text("market-volume", market ? number(volume) : "—");
     text("settlement-price", number(market?.settlement));
     const resultLink = get("result-link");
     resultLink.hidden = !market?.resultUrl;
@@ -305,13 +257,11 @@
       resultLink.title = market.settlementSource || "성적 출처";
     }
     text("market-close", when(market?.closeAt));
-    text("sample-time", sample ? `성적 기준 ${when(sample.sampledAt)} · ${sample.populationCount}명 · 30분 지연` : "공개 MPI 대기");
+    text("quote-time", latestTrade ? `최근 체결 ${when(latestTrade.tradedAt)} KST` : "체결 없음");
     get("chart-empty").hidden = Boolean(hasChart);
-    text("chart-empty-title", market ? (market.status === "open"
-      ? (market.type === "weekly" ? "공개 MPI 및 호가 대기" : "체결을 기다리는 중") : market.statusLabel)
+    text("chart-empty-title", market ? (market.status === "open" ? "체결을 기다리는 중" : market.statusLabel)
       : filter === "weekly" ? "이번 주 시장이 아직 열리지 않았습니다" : "등록된 시장이 없습니다");
     text("chart-empty-copy", market ? (market.status === "scheduled" ? `${when(market.opensAt)} KST 개장`
-      : market.status === "open" && market.type === "weekly" ? "유효 응시 5명부터 MPI를 집계하고 30분 뒤 공개합니다."
       : market.status === "open" ? "첫 체결이 발생하면 캔들이 표시됩니다." : "현재 표시할 체결 데이터가 없습니다.")
       : filter === "weekly" ? "정규 주간 모의고사가 공개되면 시장이 자동으로 열립니다." : "시험 일정이 등록되면 개장 시간을 표시합니다.");
     const exam = get("exam-link");
@@ -326,7 +276,11 @@
     countdown();
     updateOrder();
     calculate();
-    draw();
+    chart.update(candles, market ? [market.id, weeklyOverview].join("|") : "", references, {
+      showSources: hasReplay,
+      opensAt: weeklyOverview ? market.opensAt : null,
+      throughAt: weeklyOverview ? Math.min(Date.parse(state.serverNow), Date.parse(market.closeAt)) : null,
+    });
   }
 
   async function fetchJson(url, body) {
@@ -342,11 +296,14 @@
   async function refresh() {
     const sequence = ++request;
     try {
-      const params = new URLSearchParams({ interval });
+      const params = new URLSearchParams();
+      if (intervalChosen) params.set("interval", chart.interval);
       if (marketId) params.set("market", marketId);
+      if (wallet) params.set("wallet", wallet);
       const updated = await fetchJson(`/api/exchange/markets?${params}`);
       if (sequence !== request) return;
       state = updated;
+      if (!intervalChosen) chart.setInterval(state.interval);
       offset = Date.parse(state.serverNow) - Date.now();
       if (!marketId) {
         const next = state.markets.find((row) => row.type === filter && row.status === "open")
@@ -359,7 +316,7 @@
       }
       render();
     } catch {
-      if (sequence === request) text("sample-time", "연결을 다시 시도하는 중");
+      if (sequence === request) text("quote-time", "연결을 다시 시도하는 중");
     }
   }
 
@@ -371,24 +328,25 @@
 
   for (const button of document.querySelectorAll("[data-filter]")) button.addEventListener("click", () => {
     filter = button.dataset.filter;
+    if (filter === "weekly" && chart.interval === "1w") {
+      intervalChosen = false;
+      chart.setInterval("2h");
+    }
+    chart.reset();
     marketId = state.markets.find((row) => row.type === filter && row.status === "open")?.id
       || state.markets.find((row) => row.type === filter)?.id;
     noticeUntil = 0;
     render();
     void refresh();
   });
-  select.addEventListener("change", () => { marketId = select.value; noticeUntil = 0; void refresh(); });
-  for (const button of root.querySelectorAll("[data-interval]")) button.addEventListener("click", () => {
-    interval = button.dataset.interval;
-    for (const item of root.querySelectorAll("[data-interval]")) item.setAttribute("aria-pressed", item === button);
-    void refresh();
-  });
+  select.addEventListener("change", () => { marketId = select.value; chart.reset(); noticeUntil = 0; void refresh(); });
   for (const button of form.querySelectorAll("[data-action]")) button.addEventListener("click", () => {
     action = button.dataset.action;
     for (const item of form.querySelectorAll("[data-action]")) item.setAttribute("aria-pressed", item === button);
     updateOrder();
   });
   form.addEventListener("input", updateOrder);
+  showMidPrice.addEventListener("change", render);
   get("calculator-fields").addEventListener("input", calculate);
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -399,7 +357,7 @@
     const key = [marketId, action, direction, price.value, quantity.value].join(":");
     if (pendingOrder?.key !== key) pendingOrder = { key, commandId: crypto.randomUUID() };
     try {
-      const result = await fetchJson(`/api/exchange/markets/${marketId}/orders`, {
+      const result = await fetchJson(`/api/exchange/markets/${marketId}/orders${walletQuery}`, {
         action, direction, price: price.value, quantity: quantity.value, commandId: pendingOrder.commandId,
       });
       pendingOrder = undefined;
@@ -413,7 +371,10 @@
   });
   for (const id of ["asks", "bids"]) get(id).addEventListener("click", (event) => {
     const button = event.target.closest("[data-price]");
-    if (button) { price.value = button.dataset.price; updateOrder(); }
+    if (!button) return;
+    if (loginLink) return void loginLink.focus();
+    price.value = button.dataset.price;
+    updateOrder();
   });
   for (const button of root.querySelectorAll("[data-activity]")) button.addEventListener("click", async () => {
     activity = button.dataset.activity;
@@ -428,7 +389,7 @@
     const button = event.target.closest("[data-cancel]");
     if (!button || button.disabled) return;
     button.disabled = true;
-    try { await fetchJson(`/api/exchange/orders/${button.dataset.cancel}/cancel`, {}); await refresh(); }
+    try { await fetchJson(`/api/exchange/orders/${button.dataset.cancel}/cancel${walletQuery}`, {}); await refresh(); }
     catch (cause) { report(cause.message); button.disabled = false; }
   });
   get("ranking-visible")?.addEventListener("change", async (event) => {
@@ -441,7 +402,6 @@
     } catch (cause) { box.checked = !box.checked; report(cause.message); }
     finally { box.disabled = false; }
   });
-  new ResizeObserver(draw).observe(canvas);
   render();
   if (activity === "ranking") root.querySelector('[data-activity="ranking"]').click();
   setInterval(() => {

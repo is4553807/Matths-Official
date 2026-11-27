@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MPI 지수 | Matths Exchange</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/brand/matths-exchange-x-32.png" />
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/images/brand/matths-exchange-x.svg" />
+  <script src="/js/exchange-theme.js"></script>
+  <link rel="stylesheet" href="/css/exchange.css" />
+  <script src="/js/exchange-chart.js" defer></script>
+  <script src="/js/exchange-mpi.js" defer></script>
+</head>
+<body>
+  <% const historical = initial.market?.historicalBootstrap === true; %>
+  <%- include("partials/exchange-header", { exchangePage: "mpi" }) %>
+  <main id="exchange-mpi" class="terminal" data-state="<%= JSON.stringify(initial) %>">
+    <section class="market-bar mpi-summary" aria-labelledby="mpi-title">
+      <div class="market-identity">
+        <h1 id="mpi-title">MPI 지수</h1>
+        <p id="mpi-market-name"><%= initial.market?.title || "맵쓰 주간 모의고사" %></p>
+        <label class="market-select" id="mpi-select-wrap" hidden>회차 <select id="mpi-select" aria-label="회차 선택"></select></label>
+      </div>
+      <dl class="market-metrics">
+        <div><dt>MPI</dt><dd id="mpi-value">—</dd></div>
+        <div><dt>평균 원점수</dt><dd id="mpi-score">—</dd></div>
+      </dl>
+    </section>
+    <section class="panel mpi-panel" aria-labelledby="mpi-chart-heading">
+      <header class="panel-heading">
+        <h2 id="mpi-chart-heading">MPI 캔들</h2>
+      </header>
+      <div class="chart-legend" id="mpi-replay-key" <%= initial.market?.replayMpiCount && !historical ? "" : "hidden" %>>
+        <span class="legend-price">공개 MPI</span><span class="legend-replay">복원 MPI</span>
+      </div>
+      <%- include("partials/exchange-chart-controls", { intervals, activeInterval: initial.interval }) %>
+      <output class="candle-summary" data-candle-summary aria-label="MPI 시가·고가·저가·종가"></output>
+      <div class="chart-area">
+        <canvas id="mpi-chart" role="img" aria-label="MPI 캔들"></canvas>
+        <div class="chart-empty" id="mpi-empty" <%= initial.candles.length ? "hidden" : "" %>>
+          <strong>MPI 공개 대기</strong>
+          <p id="mpi-waiting"><%= initial.market
+            ? `유효 표본 ${initial.minimumMpiAttempts.toLocaleString("ko-KR")}건부터 집계합니다.`
+            : "주간 모의고사 회차가 공개되면 집계가 시작됩니다." %></p>
+        </div>
+      </div>
+      <footer class="chart-foot"><span id="mpi-connection" role="status"></span></footer>
+    </section>
+    <%- include("partials/exchange-footer") %>
+  </main>
+</body>
+</html>

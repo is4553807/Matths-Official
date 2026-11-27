@@ -4,21 +4,23 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Matths Exchange</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/brand/matths-exchange-x-32.png" />
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/images/brand/matths-exchange-x.svg" />
+  <script src="/js/exchange-theme.js"></script>
   <link rel="stylesheet" href="/css/exchange.css" />
+  <script src="/js/exchange-chart.js" defer></script>
   <script src="/js/exchange.js" defer></script>
 </head>
 <body>
-  <header class="exchange-header">
-    <a class="exchange-brand" href="<%= brandHref %>"><img src="/images/brand/matths-logo-light.svg" alt="Matths" width="94" height="29" /><strong>Exchange</strong></a>
+  <% const historical = initial.market?.historicalBootstrap === true; %>
+  <% const hasReplay = !historical && initial.market?.replayVolume > 0; %>
+  <%- include("partials/exchange-header", { exchangePage: "futures", exchangeWalletMode }) %>
+  <main class="terminal" id="exchange" data-state="<%= JSON.stringify(initial) %>" data-activity-start="<%= activity %>" data-wallet="<%= exchangeWalletMode ? 'exchange' : '' %>">
     <nav class="market-tabs" aria-label="시장 종류">
-      <button type="button" data-filter="weekly" aria-pressed="true">주간 모의고사</button>
-      <button type="button" data-filter="mock" aria-pressed="false">실제 모의고사</button>
-      <button type="button" data-filter="csat" aria-pressed="false">수능</button>
+      <button type="button" data-filter="weekly" aria-pressed="<%= !initial.market || initial.market.type === 'weekly' %>">주간 모의고사</button>
+      <button type="button" data-filter="mock" aria-pressed="<%= initial.market?.type === 'mock' %>">실제 모의고사</button>
+      <button type="button" data-filter="csat" aria-pressed="<%= initial.market?.type === 'csat' %>">수능</button>
     </nav>
-    <a class="header-link" href="<%= signedIn ? dashboardHref : loginHref %>"><%= signedIn ? '대시보드' : '로그인' %><span aria-hidden="true">↗</span></a>
-  </header>
-  <main class="terminal" id="exchange" data-state="<%= JSON.stringify(initial) %>" data-activity-start="<%= activity %>">
     <section class="market-bar" aria-labelledby="market-title">
       <div class="market-identity">
         <div class="market-label"><span id="market-status" class="market-status"><%= initial.market?.statusLabel || '시장 미개설' %></span><span>수학 평균 점수 선물</span></div>
@@ -27,7 +29,6 @@
       </div>
       <dl class="market-metrics">
         <div><dt>최근 체결가</dt><dd id="market-price">—</dd></div>
-        <div id="published-metric"><dt>공개 MPI <small>30분 지연</small></dt><dd id="sample-price">—</dd></div>
         <div><dt>정산 MPI</dt><dd id="settlement-price">—</dd><a id="result-link" class="small-link" hidden>성적 출처 ↗</a></div>
         <div><dt>거래량</dt><dd id="market-volume">—</dd></div>
         <div><dt>거래 종료 · KST</dt><dd id="market-close">—</dd></div>
@@ -36,27 +37,31 @@
     <div class="terminal-grid">
       <section class="panel chart-panel" aria-labelledby="chart-heading">
         <header class="panel-heading">
-          <h2 id="chart-heading">가격 차트</h2>
-          <div class="chart-periods" aria-label="차트 간격">
-            <button type="button" data-interval="1m" aria-pressed="true">1분</button>
-            <button type="button" data-interval="5m" aria-pressed="false">5분</button>
-            <button type="button" data-interval="1h" aria-pressed="false">1시간</button>
-          </div>
+          <h2 id="chart-heading"><%= hasReplay ? "선물 가격 캔들" : "선물 체결가 캔들" %></h2>
+          <a id="market-mpi-link" class="small-link" href="/exchange/mpi<%= initial.market?.type === "weekly" ? "?market=" + initial.market.id : "" %>" <%= initial.market?.type === "weekly" ? "" : "hidden" %>>이 회차 MPI ↗</a>
         </header>
-        <div class="chart-legend"><span class="legend-mid" id="mid-legend">호가 중간값</span><span class="legend-sample" id="mpi-legend">공개 MPI</span><span class="legend-price">실제 체결가</span><span class="legend-mid" id="ma-legend" hidden>MA 5 · 10</span></div>
+        <div class="chart-legend">
+          <span class="legend-price">체결가</span>
+          <span class="legend-replay" id="futures-replay-key" <%= hasReplay ? "" : "hidden" %>>복원 구간</span>
+          <span class="legend-ma">차트 기준 MA 5 · 10</span>
+          <label id="mid-legend" hidden><input type="checkbox" id="show-mid-price" /> 호가 중간값</label>
+        </div>
+        <p class="chart-replay-note" id="chart-replay-note" <%= hasReplay ? "" : "hidden" %>>복원 봉은 과거 구간을 재구성한 값입니다. 거래량과 정산에는 포함되지 않습니다.</p>
+        <%- include("partials/exchange-chart-controls", { intervals, activeInterval: chartInterval, hideWeekInterval: (initial.market?.type ?? "weekly") === "weekly" }) %>
+        <output class="candle-summary" data-candle-summary aria-label="체결 캔들의 시가·고가·저가·종가·거래량"></output>
         <div class="chart-area">
-          <canvas id="exchange-chart" role="img" aria-label="호가 중간값, 공개 MPI, 실제 체결가와 거래량 차트"></canvas>
+          <canvas id="exchange-chart" role="img" aria-labelledby="chart-heading" <%- hasReplay ? 'aria-describedby="chart-replay-note"' : '' %>></canvas>
           <div class="chart-empty" id="chart-empty">
             <div class="chart-symbol" aria-hidden="true"><i></i><i></i><i></i></div>
-            <strong id="chart-empty-title"><%= initial.market?.type === 'weekly' ? '공개 MPI 및 호가 대기' : initial.market ? '체결을 기다리는 중' : '이번 주 시장이 아직 열리지 않았습니다' %></strong>
-            <p id="chart-empty-copy"><%= initial.market?.type === 'weekly' ? '유효 응시 5명부터 MPI를 집계하고 30분 뒤 공개합니다.' : initial.market ? '첫 체결이 발생하면 차트가 표시됩니다.' : '정규 주간 모의고사가 공개되면 시장이 자동으로 열립니다.' %></p>
+            <strong id="chart-empty-title"><%= initial.market ? '체결을 기다리는 중' : '이번 주 시장이 아직 열리지 않았습니다' %></strong>
+            <p id="chart-empty-copy"><%= initial.market ? '첫 체결이 발생하면 차트가 표시됩니다.' : '정규 주간 모의고사가 공개되면 시장이 자동으로 열립니다.' %></p>
             <a id="exam-link" href="<%= initial.market?.examHref || '/private-mock-exams' %>">주간 모의고사 보기 <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <footer class="chart-foot"><span id="sample-time">공개 MPI 대기</span><span id="market-countdown">KST · 개장 대기</span></footer>
+        <footer class="chart-foot"><span id="quote-time">체결 없음</span><span id="market-countdown">KST · 개장 대기</span></footer>
       </section>
       <section class="panel book-panel" aria-labelledby="book-heading">
-        <header class="panel-heading"><h2 id="book-heading">호가창</h2><span>MPI</span></header>
+        <header class="panel-heading"><h2 id="book-heading">호가창</h2><span>선물가</span></header>
         <div class="book-labels"><span>가격</span><span>계약</span><span>누적</span></div>
         <div class="book-side ask" id="asks"><p>매도 호가 없음</p></div>
         <div class="book-mid"><strong id="book-price">—</strong><span id="book-price-label">호가 중간값</span></div>
@@ -64,21 +69,27 @@
         <footer class="book-foot"><span class="bid">매수</span><span class="ask">매도</span></footer>
       </section>
       <section class="panel order-panel" aria-labelledby="order-heading">
-        <header class="panel-heading"><h2 id="order-heading">지정가 주문</h2><span>Trading Points</span></header>
-        <form id="order-form">
-          <div class="order-modes" aria-label="주문 구분">
-            <button type="button" data-action="open" aria-pressed="true">신규</button>
-            <button type="button" data-action="close" aria-pressed="false">청산</button>
-          </div>
-          <div class="available"><span>가용 TP</span><strong id="available-tp">—</strong></div>
-          <label>지정가 <span class="order-input"><input id="order-price" type="number" min="0" max="1000" step="1" required placeholder="0–1,000" /><span>MPI</span></span></label>
-          <label>수량 <span class="order-input"><input id="order-quantity" type="number" min="1" max="5" step="1" value="1" required /><span>계약</span></span></label>
-          <div class="margin"><span>최대 손실 <small>LONG / SHORT</small></span><strong id="order-margin">—</strong></div>
-          <div class="order-buttons">
-            <button class="long" type="submit" value="long" disabled>LONG</button>
-            <button class="short" type="submit" value="short" disabled>SHORT</button>
-          </div>
+        <header class="panel-heading"><h2 id="order-heading">지정가 주문</h2></header>
+        <form id="order-form" aria-describedby="order-market-rules">
+          <p class="order-market-rules" id="order-market-rules">지정가로 주문하며, 만기에는 정산 MPI를 적용합니다.</p>
+          <fieldset class="order-fields" <%= signedIn ? "" : "disabled" %>>
+            <div class="order-modes" aria-label="주문 구분">
+              <button type="button" data-action="open" aria-pressed="true">신규</button>
+              <button type="button" data-action="close" aria-pressed="false">청산</button>
+            </div>
+            <div class="available"><span><%= exchangeWalletMode ? "Matths Exchange · 가용 TP" : "가용 TP" %></span><strong id="available-tp">—</strong></div>
+            <div class="available" id="fee-balance" hidden><span>수수료 가용 TP</span><strong id="available-fee-tp">—</strong></div>
+            <label>지정가 <span class="order-input"><input id="order-price" type="number" min="0" max="1000" step="1" required placeholder="0–1,000" /><span>선물가</span></span></label>
+            <label>수량 <span class="order-input"><input id="order-quantity" type="number" min="1" max="5" step="1" value="1" required /><span>계약</span></span></label>
+            <div class="margin"><span>최대 손실 <small>LONG / SHORT</small></span><strong id="order-margin">—</strong></div>
+            <div class="margin order-fee"><span>예상 체결 수수료 <small id="order-fee-rates"><%= exchangeWalletMode ? "메이커 0% / 테이커 0%" : "메이커 0.02% / 테이커 0.05%" %></small></span><strong id="order-fee">—</strong></div>
+            <div class="order-buttons">
+              <button class="long" type="submit" value="long" disabled>LONG</button>
+              <button class="short" type="submit" value="short" disabled>SHORT</button>
+            </div>
+          </fieldset>
           <p id="order-status" class="order-status" role="status"><%= initial.own?.reason || '개장 후 주문할 수 있습니다.' %></p>
+          <% if (!signedIn) { %><a class="small-link" href="<%= loginHref %>">로그인하고 주문하기</a><% } %>
           <a id="order-exam-link" class="small-link" hidden>해당 회차 모의고사 ↗</a>
         </form>
         <details class="calculator">
@@ -100,6 +111,9 @@
           <button type="button" data-activity="history" aria-pressed="false">주문 내역</button>
           <button type="button" data-activity="trades" aria-pressed="false">체결 내역</button>
           <button type="button" data-activity="ranking" aria-pressed="false">랭킹</button>
+          <% if (exchangeWalletMode || (typeof isAdmin !== "undefined" && isAdmin)) { %>
+            <a id="market-bots-link" href="/exchange/dashboard/bots?wallet=exchange<%= initial.market ? "&market=" + initial.market.id : "" %>" <%= initial.market?.botParticipation ? "" : "hidden" %>>운영 포지션 ↗</a>
+          <% } %>
         </nav>
         <div id="ranking-controls" hidden>
           <% if (signedIn) { %><label><input id="ranking-visible" type="checkbox" <%= rankingVisible ? "checked" : "" %> /> 내 닉네임과 확정 손익 공개</label><% } %>
@@ -107,7 +121,7 @@
         <div class="activity-table" id="activity-content"><p>표시할 포지션이 없습니다.</p></div>
       </section>
     </div>
-    <footer class="terminal-footer"><span>Matths Exchange</span><span>무료 모의거래 · TP는 현금으로 전환할 수 없습니다.</span></footer>
+    <%- include("partials/exchange-footer") %>
   </main>
 </body>
 </html>

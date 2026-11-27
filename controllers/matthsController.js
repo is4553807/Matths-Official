@@ -12,6 +12,7 @@ const {
   AcademyAccount,
 } = require("../models/academyModel");
 const {
+  exchangeUrl,
   serviceUrl,
 } = require("../services/serviceUrlService");
 const { accountLinkMismatch } = require("../services/accountLinkAccessService");
@@ -140,11 +141,6 @@ const {
   getContactPageData,
 } = require("../services/supportInquiryService");
 const {
-  getProductCatalog,
-  getPricingProductAccess,
-  isPaidCheckoutAllowedForEmail,
-} = require("../services/checkoutService");
-const {
   createArchiveFolder,
   createArchiveItems,
   deleteArchiveFolder,
@@ -165,9 +161,6 @@ const {
 const {
   ERROR_HELP_ITEMS,
 } = require("../services/errorHelpService");
-const {
-  getPaidPackageAccess,
-} = require("../services/paidFeatureAccessService");
 const {
   updateAdminPackageAccess,
 } = require("../services/adminPackageAccessService");
@@ -201,6 +194,7 @@ const {
   getAdminUserActivityData,
   getAdminUserDetail,
   getAdminUsersData,
+  ensureOperationsTestAccounts,
   markNotificationRead,
   replyToInquiry,
   sendDirectUserEmail,
@@ -432,19 +426,7 @@ exports.pricingPage = async (req, res, next) => {
       occurredAt: viewedAt,
       metadata: { path: "/pricing" },
     });
-    const [products, productAccess] = await Promise.all([
-      getProductCatalog(),
-      pricingUser?.id
-        ? getPricingProductAccess(pricingUser.id, viewedAt)
-        : Promise.resolve(null),
-    ]);
-    return res.render("pricing", {
-      user: pricingUser,
-      activePage: "pricing",
-      products,
-      productAccess,
-      checkoutEnabled: isPaidCheckoutAllowedForEmail(pricingUser?.email),
-    });
+    return res.render("pricing", { user: pricingUser, activePage: "pricing" });
   } catch (error) {
     return next(error);
   }
@@ -3247,6 +3229,7 @@ exports.adminUpdateInquiryStatus =
 exports.adminUsersPage =
   async (req, res, next) => {
     try {
+      const showTests = req.query.tab === "test" || req.query.role === "test";
       res.set(
         "Cache-Control",
         "no-store"
@@ -3256,6 +3239,8 @@ exports.adminUsersPage =
         {
           user:
             req.session.user,
+          showTests,
+          exchangeBotsHref: showTests ? exchangeUrl("/exchange/dashboard/bots?wallet=exchange") : null,
           usersData:
             await getAdminUsersData({
               query:
@@ -3270,19 +3255,29 @@ exports.adminUsersPage =
                 req.query.role,
               page:
                 req.query.page,
-              sort:
-                req.query.sort,
+              testAccounts: showTests,
             }),
           feedback:
-            req.query.deleted === "1"
-              ? "계정과 연결된 모든 학습·시험·Arena·게시판 데이터를 삭제했습니다."
-              : null,
+            showTests && req.query.prepared === "1"
+              ? "Exchange 운영 테스트 계정 30개를 준비했습니다."
+              : req.query.deleted === "1"
+                ? "계정과 연결된 모든 학습·시험·Arena·게시판 데이터를 삭제했습니다."
+                : null,
         }
       );
     } catch (error) {
       return next(error);
     }
   };
+
+exports.adminPrepareOperationsTestAccounts = async (req, res, next) => {
+  try {
+    await ensureOperationsTestAccounts(req.session.user.id);
+    return res.redirect(303, "/admin/users?tab=test&prepared=1");
+  } catch (error) {
+    return next(error);
+  }
+};
 
 exports.adminUserSanctionsPage = async (req, res, next) => {
   try {
@@ -4697,7 +4692,6 @@ exports.warOfMastersPage = async (
     const [
       user,
       placement,
-      paidPackageAccess,
     ] = await Promise.all([
       req.authenticatedUser
         ? Promise.resolve(
@@ -4709,9 +4703,6 @@ exports.warOfMastersPage = async (
             req.session.user.id
           ).lean(),
       getPlacementDashboardData(
-        req.session.user.id
-      ),
-      getPaidPackageAccess(
         req.session.user.id
       ),
     ]);
@@ -4772,7 +4763,6 @@ exports.warOfMastersPage = async (
           displayMode: "닉네임",
         },
         placement,
-        paidPackageAccess,
         privateMockEligibility,
         onboardingTutorial: getRequestDashboardTutorial(req),
       }
@@ -6307,15 +6297,9 @@ exports.login = async (req, res, next) => {
   }
 };
 
-exports.logout = (req, res, next) => {
-    const loginPath = req.session?.user?.role === "admin"
-        ? "/admin/login"
-        : "/student/login";
-    const loginSurface = req.session?.user?.role === "admin" ? "admin" : "public";
+function destroyWebSession(req, res, next, redirectTo) {
     req.session.destroy((error) => {
-        if (error) {
-            return next(error);
-        }
+        if (error) return next(error);
 
         res.clearCookie("connect.sid", {
             path: "/",
@@ -6323,9 +6307,18 @@ exports.logout = (req, res, next) => {
                 ? { domain: process.env.SESSION_COOKIE_DOMAIN }
                 : {}),
         });
-        return res.redirect(serviceUrl(loginSurface, loginPath));
+        return res.redirect(redirectTo);
     });
+}
+
+exports.logout = (req, res, next) => {
+    const isAdmin = req.session?.user?.role === "admin";
+    const redirectTo = isAdmin ? serviceUrl("admin", "/admin/login") : serviceUrl("public", "/student/login");
+    return destroyWebSession(req, res, next, redirectTo);
 };
+
+exports.exchangeLogout = (req, res, next) =>
+    destroyWebSession(req, res, next, "/exchange/futures");
 
 function createNotFoundError(message) {
     const error = new Error(message);
