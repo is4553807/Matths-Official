@@ -5,6 +5,7 @@ const mongoose =
   require("mongoose");
 
 const NOTIFICATIONS_PER_PAGE = 20;
+const { decorateBaselineNotifications } = require("./arenaBaselineDisplayIdentityService");
 
 function safePage(value) {
   return Math.max(
@@ -64,7 +65,7 @@ async function getNotificationInbox({
       currentPage,
       totalPages
     );
-  const notifications =
+  const notifications = await decorateBaselineNotifications(
     await UserNotification.find(
       filter
     )
@@ -76,7 +77,7 @@ async function getNotificationInbox({
       .limit(
         NOTIFICATIONS_PER_PAGE
       )
-      .lean();
+      .lean());
 
   return {
     notifications:
@@ -140,7 +141,7 @@ async function getNotificationDetail({
         { $set: { readAt: new Date(), dashboardDismissedAt: new Date() } },
         { returnDocument: "after" }
       );
-  const notification = await query.lean();
+  const [notification] = await decorateBaselineNotifications([await query.lean()].filter(Boolean));
 
   if (!notification) {
     const error =

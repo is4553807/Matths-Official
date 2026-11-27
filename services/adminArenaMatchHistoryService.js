@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+const { baselineDisplayIdentity } = require("./arenaBaselineDisplayIdentityService");
 const {
   ArenaMatch,
   ArenaMatchAttempt,
@@ -171,6 +172,7 @@ function participantSummary({
   winnerRole,
 }) {
   const participant = role === "CHALLENGER" ? match.challenger : match.defender;
+  const baselineIdentity = role === "DEFENDER" ? baselineDisplayIdentity(match) : null;
   const resultSnapshot =
     role === "CHALLENGER"
       ? match.resultSnapshot?.challenger
@@ -183,7 +185,9 @@ function participantSummary({
     String(match.status || "")
   );
   return {
-    ...userSummary(user, participant?.userId),
+    ...(baselineIdentity
+      ? { id: "", nickname: baselineIdentity.displayName, realName: "", email: "", isBaseline: true }
+      : userSummary(user, participant?.userId)),
     role,
     attemptStatus: cleanSingleLine(attempt?.status, 30) || "NOT_CREATED",
     score,
@@ -220,9 +224,9 @@ function buildMatchSummary({ match, attemptsByRole, usersById, focusUserId = "" 
     winnerRole,
   });
   const focusedRole =
-    focusUserId && challenger.id === id(focusUserId)
+    focusUserId && id(match.challenger?.userId) === id(focusUserId)
       ? "CHALLENGER"
-      : focusUserId && defender.id === id(focusUserId)
+      : focusUserId && id(match.defender?.userId) === id(focusUserId)
         ? "DEFENDER"
         : "";
   const focusedParticipant =

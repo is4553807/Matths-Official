@@ -1,5 +1,5 @@
 const DEFAULT_BASE_URL = "https://www.matths.kr";
-const DEFAULT_CONTACT_EMAIL = "matths-support@matths.kr";
+const DEFAULT_CONTACT_EMAIL = "support@matths.kr";
 const DEFAULT_FORBIDDEN_EMAILS = [
   "admin@lsbproduction.com",
   "dltnqls7297@matths.kr",

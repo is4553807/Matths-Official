@@ -37,6 +37,7 @@ const {
 const { ARENA_PROFILE_AVATARS } = require("../constants/arenaProfileAvatars");
 const { resolveArenaProfileAvatar } = require("../services/arenaProfileAvatarService");
 const { GOAT_ARENA_V2_CONFIG } = require("../services/goatArenaV2Config");
+const { baselineDisplayIdentity } = require("../services/arenaBaselineDisplayIdentityService");
 
 function userId(req) {
   return req.session.user.id;
@@ -70,7 +71,8 @@ async function activeMatchForUser(id) {
           ? "친선전"
           : "일반전",
     status: match.status,
-    opponentName: String(opponent?.name || "상대"),
+    opponentName: baselineDisplayIdentity(match)?.displayName || String(opponent?.name || "상대"),
+    opponentIsBaseline: Boolean(baselineDisplayIdentity(match)),
   };
 }
 

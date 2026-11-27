@@ -1,5 +1,6 @@
 const { publicCompetitivePointChange } = require("./arenaPublicResponseService");
 const mongoose = require("mongoose");
+const { baselineDisplayIdentity } = require("./arenaBaselineDisplayIdentityService");
 
 const {
   ArenaMatch,
@@ -168,6 +169,7 @@ function serializeParticipantMatch(source, userId, participantAttempt = null) {
     role,
     arenaVersion: match.arenaVersion,
     mode: match.gameMode || null,
+    opponentDisplayIdentity: baselineDisplayIdentity(match),
     activeRanking: match.gameMode,
     matchType: match.matchType,
     outcome: outcomeFor(match, role),

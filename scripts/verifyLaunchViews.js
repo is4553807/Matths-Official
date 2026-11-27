@@ -24,7 +24,7 @@ async function render(name, locals) {
 
 async function main() {
   const serverSource = fs.readFileSync(path.join(root, "server.js"), "utf8");
-  assert.equal(PUBLIC_CONTACT_EMAIL, "matths-support@matths.kr");
+  assert.equal(PUBLIC_CONTACT_EMAIL, "support@matths.kr");
   assert.match(serverSource, /res\.locals\.publicContactEmail = PUBLIC_CONTACT_EMAIL;/);
   assert.doesNotMatch(serverSource, /process\.env\.PUBLIC_CONTACT_EMAIL/);
 
@@ -171,7 +171,7 @@ async function main() {
     assert.doesNotMatch(html, /dltkddbs4553@matths\.kr/);
     assert.doesNotMatch(html, /dltnqls7297@matths\.kr/);
     assert.doesNotMatch(html, /admin@lsbproduction\.com/);
-    assert.doesNotMatch(html, /(?:mailto:|>)support@matths\.kr|운영 전 확인 사항/);
+    assert.doesNotMatch(html, /(?:mailto:|>)matths-support@matths\.kr|운영 전 확인 사항/);
   }
 
   const privacy = await render("privacy.ejs", { user: null });

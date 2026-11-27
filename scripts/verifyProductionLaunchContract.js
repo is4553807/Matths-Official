@@ -5,7 +5,7 @@ const {
   runProductionChecks,
 } = require("./verifyProductionLaunch");
 
-const expectedContact = "matths-support@matths.kr";
+const expectedContact = "support@matths.kr";
 
 function createFixtureServer(mode = "valid") {
   return http.createServer((request, response) => {

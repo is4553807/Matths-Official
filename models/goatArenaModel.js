@@ -2249,6 +2249,15 @@ const arenaAsyncNormalSnapshotSchema = new Schema(
     },
     baselineBatchKey: { type: String, trim: true, default: "", immutable: true },
     baselineCombinationHash: { type: String, trim: true, default: "", immutable: true },
+    baselineOpponentIdentity: {
+      type: new Schema({
+        schemaVersion: { type: String, enum: ["NORMAL_BASELINE_DISPLAY_V1"], required: true },
+        key: { type: String, match: /^[a-f0-9]{64}$/, required: true },
+        nickname: { type: String, trim: true, minlength: 2, maxlength: 30, required: true },
+      }, { _id: false }),
+      default: null,
+      immutable: true,
+    },
     baselineRatingSnapshot: { type: Schema.Types.Mixed, default: null, immutable: true },
     baselinePerformance: { type: Schema.Types.Mixed, default: null, immutable: true },
     firstRecord: { type: Boolean, default: false, immutable: true },

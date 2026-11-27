@@ -27,7 +27,7 @@ async function main() {
     emailServiceSource,
     /sendSupportInquiryNotification[\s\S]*?to: PUBLIC_CONTACT_EMAIL,[\s\S]*?replyTo: template\.replyTo,[\s\S]*?sendSupportMailboxEmail/
   );
-  assert.equal(PUBLIC_CONTACT_EMAIL, "matths-support@matths.kr");
+  assert.equal(PUBLIC_CONTACT_EMAIL, "support@matths.kr");
   assert.match(emailServiceSource, /replyTo: replyTo \? normalizeEmail\(replyTo\) : PUBLIC_CONTACT_EMAIL/);
   assert.match(
     emailServiceSource,

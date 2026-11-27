@@ -152,7 +152,7 @@
         <article>
           <small>상대</small>
           <strong><%= matchData.opponentName %></strong>
-          <span>매치가 성립한 뒤 확인되는 서비스 닉네임입니다.</span>
+          <span><%= matchData.opponentIsBaseline ? "별칭을 사용하는 합성 기준 풀이입니다." : "매치가 성립한 뒤 확인되는 서비스 닉네임입니다." %></span>
         </article>
       </section>
 
@@ -167,7 +167,7 @@
         <section class="arena-match-result-scoreboard" aria-label="경기 결과 비교">
           <% displayedCompetitors.forEach((competitor) => { %>
             <article>
-              <small><%= competitor.isViewer ? "나" : "상대" %> · <%= competitor.user.name %></small>
+              <small><%= competitor.isViewer ? "나" : "상대" %> · <%= competitor.user.name %><%= competitor.isBaseline ? " · 기준 풀이" : "" %></small>
               <strong>정답 <%= competitor.totalCorrect %>/5</strong>
               <span><%= competitor.completionTimeEstimated ? "추정 풀이 시간" : "풀이 시간" %> <%= formatDuration(competitor.completionTimeMs) %></span>
               <span>난이도 보정 성취지표 <%= formatAdjustedScore(competitor.difficultyAdjustedScore) %></span>
@@ -182,7 +182,7 @@
         <% displayedCompetitors.forEach((competitor) => { %>
           <section class="arena-match-wait-card" id="arena-result-panel-<%= competitor.side %>" role="tabpanel" aria-labelledby="arena-result-tab-<%= competitor.side %>" <%= competitor.isViewer ? "" : "hidden" %> data-arena-result-panel="<%= competitor.side %>">
             <small><%= competitor.isViewer ? "내 출제 세트" : competitor.isBaseline ? "검수된 기준 문항" : "상대 출제 세트" %></small>
-            <h2><%= competitor.user.name %> · 정답 <%= competitor.totalCorrect %>/5</h2>
+            <h2><%= competitor.user.name %><%= competitor.isBaseline ? " · 기준 풀이" : "" %> · 정답 <%= competitor.totalCorrect %>/5</h2>
             <div class="arena-match-question-list">
               <% competitor.questions.forEach((question) => { %>
                 <article class="arena-match-question arena-match-problem-paper">

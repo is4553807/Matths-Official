@@ -51,6 +51,7 @@ const {
 } = require("./arenaNormalBaselineQuestionService");
 const { ensureArenaV2Profile, tierForRating } = require("./arenaV2ProfileService");
 const { memberEvidenceWithSavedBoards } = require("./arenaSolutionEvidenceReadService");
+const { buildBaselineDisplayIdentity, baselineDisplayIdentity } = require("./arenaBaselineDisplayIdentityService");
 
 const NORMAL_ASYNC_SETTLEMENT_VERSION = "GOAT-ARENA-NORMAL-ASYNC-V3-DIFFICULTY-ADAPTIVE-RATING";
 const NORMAL_RECORD_CONSENT_VERSION = "ARENA_NORMAL_SOLUTION_SHARE_V1";
@@ -527,6 +528,7 @@ async function startAsyncNormalMatch({ userId, now = new Date() }) {
             baselineQuestionIds: baseline?.questions?.map((question) => question._id) || [],
             baselineBatchKey: baseline?.batchKey || "",
             baselineCombinationHash: baseline?.combinationHash || "",
+            baselineOpponentIdentity: baseline ? buildBaselineDisplayIdentity({ matchId: String(matchId), batchKey: baseline.batchKey, combinationHash: baseline.combinationHash }) : null,
             baselineRatingSnapshot: baseline ? opponentRatingSnapshot : null,
             baselinePerformance: baseline ? opponentPerformance : null,
             firstRecord: false,
@@ -1149,7 +1151,7 @@ async function getAsyncNormalResult({ matchId, userId }) {
       "상대"
     );
   if (usesBaseline) {
-    historicalOpponent.user = { id: null, name: "기준 풀이" };
+    historicalOpponent.user = { id: null, name: baselineDisplayIdentity(match).nickname };
     historicalOpponent.label = "기준 풀이";
     historicalOpponent.isBaseline = true;
     historicalOpponent.completionTimeEstimated = true;

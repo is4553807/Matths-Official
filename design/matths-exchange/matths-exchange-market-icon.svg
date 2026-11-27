@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">점수거래소 시험지와 캔들 차트</title>
+  <path fill="#A487FF" fill-rule="evenodd" d="M9 4H38L57 23V60H9ZM14 9V55H52V25H36V9ZM41 14V20H47Z"/>
+  <path fill="#A487FF" d="M18 14H32V16.5H18Z"/>
+  <g stroke="#A487FF" stroke-width="1.3">
+    <circle cx="20" cy="22.5" r="1.7" fill="none"/>
+    <circle cx="25" cy="22.5" r="1.7" fill="#A487FF"/>
+    <circle cx="30" cy="22.5" r="1.7" fill="none"/>
+  </g>
+  <path fill="#0CDCF1" d="M22 31H24V36H26V45H24V50H22V45H20V36H22Z
+    M32 29H34V33H36V41H34V45H32V41H30V33H32Z
+    M42 26H44V29H46V37H44V41H42V37H40V29H42Z"/>
+</svg>

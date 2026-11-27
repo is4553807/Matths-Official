@@ -21,6 +21,10 @@ const {
 const {
   buildNormalBaselineCaptureManifest,
 } = require("../services/arenaNormalBaselineQuestionService");
+const { baselineDisplayIdentity } = require("../services/arenaBaselineDisplayIdentityService");
+const { getArenaMatchPageData } = require("../services/arenaMatchAttemptService");
+const { notifyArenaMatchResult, getArenaNotificationSummary } = require("../services/arenaNotificationService");
+const { getNotificationDetail, getNotificationInbox } = require("../services/notificationService");
 
 function solutionFile(question, index) {
   return {
@@ -58,7 +62,7 @@ async function main() {
       },
       {
         _id: operatorUserId,
-        name: "baseline-operator",
+        name: "관리자LSY",
         nameNormalized: "baseline-operator",
         email: "baseline-operator@example.com",
         role: "admin",
@@ -95,6 +99,8 @@ async function main() {
     assert.equal(started.baseline, true);
     assert.equal(started.match.normalAsync.baselineQuestionIds.length, 5);
     assert.equal(started.match.normalAsync.historicalRecordId, null);
+    const referenceIdentity = baselineDisplayIdentity(started.match);
+    assert.ok(started.match.normalAsync.baselineOpponentIdentity?.nickname);
     assert.equal(
       await ArenaNormalBaselineAssignment.countDocuments({ matchId: started.match._id }),
       1
@@ -200,6 +206,34 @@ async function main() {
     assert.equal(result.historicalOpponent.solutions.length, 5);
     assert.ok(result.historicalOpponent.questions.every((question) => question.submittedAnswer));
     assert.equal(result.historicalOpponent.user.id, null);
+    assert.equal(result.historicalOpponent.user.name, referenceIdentity.nickname);
+    const page = await getArenaMatchPageData({ matchId: started.match._id, userId: challengerUserId });
+    assert.equal(page.opponentName, referenceIdentity.displayName);
+    assert.equal(page.opponentIsBaseline, true);
+    const [notification] = await notifyArenaMatchResult({ matchId: started.match._id });
+    assert.equal(notification.metadata.arenaMatchResult.opponentName, referenceIdentity.displayName);
+    assert.equal(notification.metadata.arenaMatchResult.opponentIsBaseline, true);
+    assert.ok(!notification.message.includes("관리자LSY"));
+    await UserNotification.updateOne({ _id: notification._id }, { $set: {
+      message: "일반전이 종료되었습니다. 관리자LSY님과의 경기 결과는 승리입니다.",
+      "metadata.arenaMatchResult.opponentName": "관리자LSY",
+    } });
+    const oldMail = await getNotificationDetail({ userId: challengerUserId, notificationId: String(notification._id), readOnly: true });
+    assert.equal(oldMail.metadata.arenaMatchResult.opponentName, referenceIdentity.displayName);
+    assert.ok(!oldMail.message.includes("관리자LSY"));
+    const ordinaryNotice = await UserNotification.create({
+      ...notification, _id: new mongoose.Types.ObjectId(),
+      dedupeKey: `audit-ordinary-match-notice:${started.match._id}`, title: "경기 안내",
+      message: "경기 기록을 확인할 수 있습니다.", metadata: {},
+    });
+    const inbox = await getNotificationInbox({ userId: challengerUserId });
+    assert.equal(inbox.notifications.find(item => item.id === String(notification._id)).metadata.arenaMatchResult.opponentName, referenceIdentity.displayName);
+    assert.equal(inbox.notifications.find(item => item.id === String(ordinaryNotice._id)).message, ordinaryNotice.message);
+    const summary = await getArenaNotificationSummary({ userId: challengerUserId });
+    assert.ok(summary.notifications.find(item => item.id === String(notification._id)).message.includes(referenceIdentity.displayName));
+    assert.equal(summary.notifications.find(item => item.id === String(ordinaryNotice._id)).message, ordinaryNotice.message);
+    assert.equal((await UserNotification.findById(notification._id).lean()).metadata.arenaMatchResult.opponentName, "관리자LSY", "legacy display correction is read-only");
+    assert.equal(await User.countDocuments(), 2, "reference aliases do not create fake users");
     assert.equal(result.officialAnswersIncluded, false);
     const viewedMatch = await ArenaMatch.findById(started.match._id).lean();
     assert.ok(viewedMatch.questionExposure.challengerLastShownAt instanceof Date);

@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+const { baselineDisplayIdentity } = require("./arenaBaselineDisplayIdentityService");
 const {
   createHash,
 } = require("node:crypto");
@@ -1857,6 +1858,7 @@ async function getArenaMatchPageData({
       { $set: { integrityWatermarkTraceCode: integrityWatermark.traceCode } }
     );
   }
+  const baselineIdentity = baselineDisplayIdentity(match);
   return {
     id: String(match._id),
     arenaVersion: match.arenaVersion,
@@ -1871,12 +1873,12 @@ async function getArenaMatchPageData({
     roleLabel: isFriendlyMatch
       ? (role === "CHALLENGER" ? "초대한 사용자" : "초대 수락 사용자")
       : (role === "CHALLENGER" ? "도전자" : "상대"),
-    opponentName: Array.isArray(match.normalAsync?.baselineQuestionIds) &&
-      match.normalAsync.baselineQuestionIds.length === 5
-      ? "상대"
+    opponentName: baselineIdentity
+      ? baselineIdentity.displayName
       : match.normalAsync?.firstRecord
         ? "상대 연결 대기"
         : String(opponent?.name || opponent?.username || "닉네임 확인 중"),
+    opponentIsBaseline: Boolean(baselineIdentity),
     matchType: match.matchType,
     matchTitle: match.gameMode === "COMPETITIVE"
       ? "경쟁전"

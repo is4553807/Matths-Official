@@ -56,6 +56,7 @@ const checks = [
   "ui:verify",
   "math-rendering:verify",
   "note-grid:verify",
+  "arena-baseline-names:verify",
   "navigation:verify",
   "canonical-host:verify",
   "service-hosts:verify",

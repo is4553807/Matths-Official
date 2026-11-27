@@ -1,3 +1,3 @@
-const PUBLIC_CONTACT_EMAIL = "matths-support@matths.kr";
+const PUBLIC_CONTACT_EMAIL = "support@matths.kr";
 
 module.exports = { PUBLIC_CONTACT_EMAIL };

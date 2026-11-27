@@ -1,4 +1,5 @@
 "use strict";
+const { baselineDisplayIdentity } = require("./arenaBaselineDisplayIdentityService");
 
 const { ArenaMatch, ArenaMatchAttempt } = require("../models/goatArenaModel");
 const { User } = require("../models/matthsModel");
@@ -98,6 +99,7 @@ function buildAdminActiveArenaMatchesData({ matches = [], attempts = [], users =
       const stage = stageFor(match, matchAttempts);
       const deadlineAt = relevantDeadline(match, matchAttempts);
       const asynchronous = match.normalAsync?.enabled === true || match.competitiveAsync?.enabled === true;
+      const baselineIdentity = baselineDisplayIdentity(match);
       return {
         id: matchId,
         mode: matchMode(match),
@@ -111,8 +113,10 @@ function buildAdminActiveArenaMatchesData({ matches = [], attempts = [], users =
         startedAt: match.startedAt || null,
         updatedAt: match.updatedAt || null,
         currentPlayer: userSummary(usersById.get(id(match.challenger?.userId)), match.challenger?.userId),
-        opponent: userSummary(usersById.get(id(match.defender?.userId)), match.defender?.userId),
-        opponentKind: asynchronous ? "HISTORICAL_RECORD" : "LIVE_PLAYER",
+        opponent: baselineIdentity
+          ? { id: "", nickname: baselineIdentity.displayName, realName: "", email: "", isBaseline: true }
+          : userSummary(usersById.get(id(match.defender?.userId)), match.defender?.userId),
+        opponentKind: baselineIdentity ? "BASELINE_REFERENCE" : asynchronous ? "HISTORICAL_RECORD" : "LIVE_PLAYER",
         attempts: matchAttempts,
       };
     })

@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+const { baselineDisplayIdentity, decorateBaselineNotifications } = require("./arenaBaselineDisplayIdentityService");
 const {
   ArenaAccessState,
   ArenaMatch,
@@ -141,7 +142,7 @@ async function notifyArenaMatchResult({ matchId, refreshExisting = false }) {
       "winnerRole",
       "challenger.userId",
       "defender.userId",
-      "normalAsync.enabled",
+      "normalAsync",
       "competitiveAsync.enabled",
       "resultSnapshot.challenger",
       "resultSnapshot.defender",
@@ -177,7 +178,8 @@ async function notifyArenaMatchResult({ matchId, refreshExisting = false }) {
   return Promise.all(recipients.map(async ({ role, userId, opponentId }) => {
     const user = userById.get(id(userId));
     if (!user) return null;
-    const opponentName = userById.get(id(opponentId))?.name || "상대 이용자";
+    const opponentIdentity = baselineDisplayIdentity(match);
+    const opponentName = opponentIdentity?.displayName || userById.get(id(opponentId))?.name || "상대 이용자";
     const won = match.winnerRole === role;
     const lost = ["CHALLENGER", "DEFENDER"].includes(match.winnerRole) && !won;
     const resultLabel = won ? "승리" : lost ? "패배" : "무승부";
@@ -198,6 +200,7 @@ async function notifyArenaMatchResult({ matchId, refreshExisting = false }) {
         role,
         roleLabel: arenaMatchRoleLabel({ gameMode: match.gameMode, role }),
         opponentName,
+        opponentIsBaseline: Boolean(opponentIdentity),
         outcome: won ? "WIN" : lost ? "LOSS" : "DRAW",
         outcomeLabel: resultLabel,
         matchStatusLabel: "경기 정산 완료",
@@ -211,7 +214,7 @@ async function notifyArenaMatchResult({ matchId, refreshExisting = false }) {
       user,
       dedupeKey: `arena-match-result:${match._id}:${user._id}`,
       title: `GOAT Arena 경기 결과 · ${resultLabel}`,
-      message: `${matchEndSubject} 종료되었습니다. ${opponentName}님과의 경기 결과는 ${resultLabel}입니다. ${settlementNote}`,
+      message: `${matchEndSubject} 종료되었습니다. ${opponentName}${opponentIdentity ? "와" : "님과"}의 경기 결과는 ${resultLabel}입니다. ${settlementNote}`,
       href: `/goat-arena/matches/${match._id}`,
       sourceType: "ArenaMatch",
       sourceId: match._id,
@@ -225,7 +228,7 @@ async function notifyArenaMatchResult({ matchId, refreshExisting = false }) {
       {
         $set: {
           title: `GOAT Arena 경기 결과 · ${resultLabel}`,
-          message: `${matchEndSubject} 종료되었습니다. ${opponentName}님과의 경기 결과는 ${resultLabel}입니다. ${settlementNote}`,
+          message: `${matchEndSubject} 종료되었습니다. ${opponentName}${opponentIdentity ? "와" : "님과"}의 경기 결과는 ${resultLabel}입니다. ${settlementNote}`,
           href: `/goat-arena/matches/${match._id}`,
           kind: "system",
           tone: won ? "match-victory" : lost ? "match-defeat" : "match-result",
@@ -533,7 +536,7 @@ async function getArenaNotificationSummary({
     unreadCount,
     defenseByDivision,
     actionByDivision,
-    notifications: notifications.map((notification) => ({
+    notifications: (await decorateBaselineNotifications(notifications)).map((notification) => ({
       id: id(notification._id),
       title: notification.title,
       message: notification.message,
