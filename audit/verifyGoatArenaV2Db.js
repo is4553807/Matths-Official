@@ -23,7 +23,7 @@ const {
   settleArenaV2Match,
 } = require("../services/arenaV2SettlementService");
 const { advanceArenaMatchQuestion, getArenaMatchPageData, startArenaMatchAttempt } = require("../services/arenaMatchAttemptService");
-const { submitArenaMatchEvidence } = require("../services/arenaMatchEvidenceService");
+const { submitArenaMatchEvidence } = require("../features/anti-cheat/arenaEvidence");
 const {
   getAsyncNormalResult,
   settleAsyncNormalMatch,
@@ -33,7 +33,7 @@ const {
 } = require("../services/arenaCompetitiveScoringService");
 const {
   reviewHeldArenaV2Match,
-} = require("../services/arenaV2IntegrityReviewAdapter");
+} = require("../features/anti-cheat/arenaReview");
 const {
   getArenaV2QueueState,
   joinArenaV2Queue,

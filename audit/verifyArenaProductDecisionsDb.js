@@ -33,7 +33,7 @@ const { createPlacementAttempt } = require("../services/placementExamService");
 const { joinArenaV2Queue } = require("../services/arenaV2MatchmakingService");
 const { forfeitArenaV2Match } = require("../services/arenaV2SettlementService");
 const { settleAsyncNormalMatch } = require("../services/arenaAsyncNormalService");
-const { submitArenaMatchEvidence } = require("../services/arenaMatchEvidenceService");
+const { submitArenaMatchEvidence } = require("../features/anti-cheat/arenaEvidence");
 const {
   advanceArenaMatchQuestion,
   startArenaMatchAttempt,

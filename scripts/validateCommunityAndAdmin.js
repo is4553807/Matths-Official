@@ -43,7 +43,7 @@ const {
 const {
   getKoreanWeekTitle,
   getSundayReleaseAt,
-} = require("../services/privateMockExamService");
+} = require("../features/weekly-mock/exams");
 const {
   _testing: adminTesting,
 } = require("../services/adminService");
@@ -791,9 +791,8 @@ assert.equal(
 );
 
 const privateMockService =
-  read(
-    "services/privateMockExamService.js"
-  );
+  read("features/weekly-mock/application/privateMockExamService.js") +
+  read("features/anti-cheat/review/weeklyMockReviewService.js");
 assert.ok(
   privateMockService.includes(
     "? \"INVALIDATED\""

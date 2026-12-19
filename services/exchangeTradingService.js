@@ -12,7 +12,7 @@ const {
   latestPublishedMpi, publishedMpiFilter, activeBookOrders, activeLiquidityPlan, bookLevels, marketReference,
 } = require("./exchangeMarketService");
 
-const { EXCHANGE_WALLET_ID, TP_SCALE, INITIAL_TP, initialBalance, tradeFee } = require("./exchangeFees");
+const { EXCHANGE_WALLET_ID, TP_SCALE, INITIAL_TP, initialBalance, tradeFee } = require("../features/exchange/fees");
 const { dueBotOrder, submittedBots } = require("./exchangeScenarioService");
 const {
   isBootstrap, isHistoricalBootstrap, isLiveWeeklyBootstrap, usesIndependentTraderWallets,
@@ -20,7 +20,7 @@ const {
 } = require("./exchangeBootstrapService");
 
 const { loadMarketMakerForecast, recordMarketMakerForecast, captureMarketMakerHistory } = require("./exchangeMarketMakerForecastService");
-const { optimizeMarketMakerQuotes, marketMakerReachableRisk } = require("./exchangeMarketMakerOptimizer");
+const { optimizeMarketMakerQuotes, marketMakerReachableRisk } = require("../features/exchange/optimizer");
 const { botDepthQuotes, botDepthOrderFilter, depthSlot, isBotDepthOrder, BOT_DEPTH_MIN_PRICE, BOT_DEPTH_MAX_PRICE } = require("./exchangeBotDepthStrategy");
 
 const MARKET_LIMIT = 5;

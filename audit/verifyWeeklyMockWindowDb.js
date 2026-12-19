@@ -9,7 +9,7 @@ const mongoose = require("mongoose");
 require("../services/emailService").sendEmail = async () => ({ delivered: false });
 require("../services/fileStorageService").signedStoredAssetUrl = async () => "https://fixture.invalid/problem.pdf";
 const { User, ArchiveItem, PrivateMockExam, PrivateMockExamAttempt, PrivateMockWeeklyResult } = require("../models/matthsModel");
-const servicePath = require.resolve("../services/privateMockExamService");
+const servicePath = require.resolve("../features/weekly-mock/exams");
 let service = require(servicePath);
 
 const at = (value) => new Date(value);

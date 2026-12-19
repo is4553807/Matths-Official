@@ -13,7 +13,7 @@ const {
   normalizeAnswer,
   standardQuestionMode,
   validateAnswerKeyJson,
-} = require("./privateMockExamService");
+} = require("../features/weekly-mock/exams");
 
 const STUDY_HALL_TABS = Object.freeze([
   { code: "NJE", label: "자체제작 N제", summary: "시리즈별 문제집을 플랫폼에서 바로 풉니다." },

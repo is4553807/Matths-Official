@@ -79,7 +79,7 @@ const {
 const {
   getAcademyWeeklyMockInsights,
   getWeeklyMockInsights,
-} = require("../services/weeklyMockInsightService");
+} = require("../features/weekly-mock/insights");
 
 const ACADEMY_TABS = new Set(["dashboard", "attendance", "students", "requests", "classes", "invites", "teachers", "settings", "mailbox"]);
 

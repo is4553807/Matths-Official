@@ -2,15 +2,15 @@
 
 const { getAdminActiveArenaMatchesData } = require("../services/adminActiveArenaMatchesService");
 const { getAdminArenaMatchHistoryData } = require("../services/adminArenaMatchHistoryService");
-const { getAdminArenaEvidenceData, getAdminEvidenceFile } = require("../services/arenaMatchEvidenceService");
+const { getAdminArenaEvidenceData, getAdminEvidenceFile } = require("../features/anti-cheat/arenaEvidence");
 const {
   getAdminArenaIntegrityData,
   requestArenaSupplementalEvidence,
   reviewArenaIntegrityCase,
-} = require("../services/arenaIntegrityRiskService");
+} = require("../features/anti-cheat/arenaRisk");
 const {
   reviewHeldArenaV2Match,
-} = require("../services/arenaV2IntegrityReviewAdapter");
+} = require("../features/anti-cheat/arenaReview");
 const { getAdminArenaV2Audit } = require("../services/adminArenaV2Service");
 
 const SCHEMA_VERSION = "ADMIN_ARENA_NATIVE_V2";

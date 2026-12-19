@@ -20,17 +20,17 @@ const {
 } = require("../services/arenaMatchAttemptService");
 const {
   submitArenaMatchEvidence,
-} = require("../services/arenaMatchEvidenceService");
+} = require("../features/anti-cheat/arenaEvidence");
 const {
   promoteInlineSolutionBoards,
-} = require("../services/arenaInlineSolutionBoardService");
+} = require("../features/anti-cheat/solutionBoards");
 const {
   createArenaEvidenceSettlementService,
   finalizeArenaMatchAfterEvidence,
-} = require("../services/arenaEvidenceSettlementService");
+} = require("../features/anti-cheat/evidenceSettlement");
 const {
   finalizeWebInlineSolutionBoards,
-} = require("../services/arenaWebInlineSolutionService");
+} = require("../features/anti-cheat/webSolutionBoards");
 const {
   SCORING_VERSION,
 } = require("../services/arenaCompetitiveScoringService");

@@ -75,9 +75,9 @@ async function run() {
 
   const sourceChecks = [
     ["services/archiveService.js", "STORAGE_PURPOSES.ADMIN_ARCHIVE"],
-    ["services/privateMockExamService.js", "STORAGE_PURPOSES.ADMIN_WEEKLY_MOCK"],
+    ["features/weekly-mock/application/privateMockExamService.js", "STORAGE_PURPOSES.ADMIN_WEEKLY_MOCK"],
     ["services/communityAttachmentService.js", "STORAGE_PURPOSES.USER_COMMUNITY"],
-    ["services/arenaMatchEvidenceService.js", "STORAGE_PURPOSES.USER_ARENA_EVIDENCE"],
+    ["features/anti-cheat/verification/arenaMatchEvidenceService.js", "STORAGE_PURPOSES.USER_ARENA_EVIDENCE"],
     ["middleware/communityUpload.js", "userCloudUploadStorage"],
     ["middleware/arenaEvidenceUpload.js", "userCloudUploadStorage"],
     ["middleware/archiveUpload.js", "userCloudUploadStorage"],
@@ -101,7 +101,7 @@ async function run() {
   }
 
   const evidenceSource = fs.readFileSync(
-    path.resolve(__dirname, "..", "services", "arenaMatchEvidenceService.js"),
+    path.resolve(__dirname, "..", "features/anti-cheat/verification/arenaMatchEvidenceService.js"),
     "utf8"
   );
   for (const feature of ["ARENA_EVIDENCE_RETENTION_MS", "retentionUntil", "purgeExpiredArenaEvidence"]) {

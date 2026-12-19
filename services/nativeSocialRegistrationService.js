@@ -49,7 +49,7 @@ const {
   alertPotentialDuplicateIdentity,
   buildIdentityMatchHash,
   normalizeBirthDate,
-} = require("./identityRiskService");
+} = require("../features/anti-cheat/identity");
 const {
   OVERSEAS_HIGH_SCHOOL_OPTION_CODE,
   buildOverseasSchool,

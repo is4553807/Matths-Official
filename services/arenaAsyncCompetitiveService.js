@@ -1,6 +1,6 @@
 "use strict";
 const { arenaQuestionReleaseIssue } = require("./arenaQuestionReleaseService");
-const { retainArenaEvidence, completeArenaEvidenceReference } = require("./arenaEvidenceRetentionService");
+const { retainArenaEvidence, completeArenaEvidenceReference } = require("../features/anti-cheat/evidenceRetention");
 
 const mongoose = require("mongoose");
 const { priorExposedQuestionHashes, markResultQuestionExposure, questionHashesForPacks, legacyRecordOverlapsExposure, PACK_GENERATION_CANDIDATE_LIMIT } = require("./arenaQuestionExposureService");
@@ -27,7 +27,7 @@ const {
   calculateCompetitivePerformance,
   compareCompetitivePerformance,
 } = require("./arenaCompetitiveScoringService");
-const { detectEvidenceAnomalies } = require("./arenaMatchEvidenceService");
+const { detectEvidenceAnomalies } = require("../features/anti-cheat/arenaEvidence");
 const { adaptiveRatingUpdate } = require("./arenaAdaptiveRatingService");
 const { competitivePointUpdate } = require("./arenaCompetitivePointService");
 const {
@@ -1113,7 +1113,7 @@ async function loadAuthorizedResultParts({ matchId, userId }) {
       !historicalEvidence?.files?.length || historicalEvidence.contentPurgedAt || !historicalPack) {
     throw statusError(409, "양쪽 실제 문제와 풀이 원본을 모두 확인할 수 없습니다.", "ARENA_RESULT_RECORD_INCOMPLETE");
   }
-  const { memberEvidenceWithSavedBoards } = require("./arenaSolutionEvidenceReadService");
+  const { memberEvidenceWithSavedBoards } = require("../features/anti-cheat/evidenceRead");
   const [visibleChallengerEvidence, visibleHistoricalEvidence] = await Promise.all([
     memberEvidenceWithSavedBoards(challengerEvidence, challengerAttempt),
     memberEvidenceWithSavedBoards(historicalEvidence, historicalAttempt),

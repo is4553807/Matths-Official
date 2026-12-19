@@ -6,7 +6,7 @@ const {
 } = require("../models/exchangeModel");
 const { User } = require("../models/matthsModel");
 const { WebSession } = require("../models/sessionModel");
-const { EXCHANGE_WALLET_ID } = require("../services/exchangeFees");
+const { EXCHANGE_WALLET_ID } = require("../features/exchange/fees");
 const { ensureOperationsTestAccounts } = require("../services/adminService");
 const { setMarketMakerEnabled } = require("../services/exchangeTradingService");
 const { cleanupExchangeBots, previewExchangeBotCleanup } = require("../services/exchangeBotCleanupService");

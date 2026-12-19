@@ -5,7 +5,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const {
   calculateArenaIntegrityRisk,
-} = require("../services/arenaIntegrityRiskService");
+} = require("../features/anti-cheat/arenaRisk");
 const {
   shouldEnforceArenaIntegrityForMode,
 } = require("../services/arenaV2MatchmakingService");
@@ -86,7 +86,7 @@ const mixed = calculateArenaIntegrityRisk({
 assert.equal(mixed.riskScore, competitiveOnly.riskScore);
 assert.deepEqual(mixed.signalCodes, competitiveOnly.signalCodes);
 
-const evidenceSource = source("services/arenaMatchEvidenceService.js");
+const evidenceSource = source("features/anti-cheat/verification/arenaMatchEvidenceService.js");
 assert.match(
   evidenceSource,
   /String\(match\.gameMode \|\| ""\)\.toUpperCase\(\) === "COMPETITIVE"/
@@ -121,7 +121,7 @@ const guestSource = source("services/arenaGuestChallengeService.js");
 assert.doesNotMatch(guestSource, /detectEvidenceAnomalies/);
 assert.match(guestSource, /게스트 링크는 지인 간 친선전/);
 
-const riskSource = source("services/arenaIntegrityRiskService.js");
+const riskSource = source("features/anti-cheat/application/arenaRiskService.js");
 assert.match(riskSource, /matchType: \{ \$ne: "FRIENDLY" \}/);
 assert.match(riskSource, /gameMode: "COMPETITIVE"/);
 

@@ -42,7 +42,7 @@ options:
     - name: APPLE_TEAM_ID
       value: 64U874RU4D
     - name: APPLE_KEY_ID
-      value: 9QKK29V5FQ
+      value: 2A2B3LY6JS
     - name: FINANCE_APPLE_FEE_RESERVE_BPS
       value: "3000"
     # 운영 키는 저장소에 두지 않고 Cloudtype Secrets/환경변수에서만 주입한다.

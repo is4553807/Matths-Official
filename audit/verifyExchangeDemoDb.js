@@ -7,7 +7,7 @@ const { WebSession } = require("../models/sessionModel");
 const { serviceHostRedirectLocation } = require("../middleware/serviceHostRouting");
 const { saveSchedule, saveMinimum, saveMpiMinimum, readMpiMinimum, syncWeeklyMarkets, seoulInput,
   saveObservedMpi, applyNovember14MpiMinimum, startMpiBotFade, activateNovember14ExamBots, backfillNovember14ExamBots } = require("../services/exchangeMarketService");
-const { EXCHANGE_WALLET_ID } = require("../services/exchangeFees");
+const { EXCHANGE_WALLET_ID } = require("../features/exchange/fees");
 const { dashboardState, operatorBotsState } = require("../services/exchangeDashboardService");
 const { OPTIONS } = require("../services/exchangeChartService");
 const { mpiState } = require("../services/exchangeMpiService");

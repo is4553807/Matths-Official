@@ -49,7 +49,7 @@ const {
 const { GOAT_ARENA_V2_CONFIG } = require("../services/goatArenaV2Config");
 const { publicSourceAccuracyForQuestion } = require("../services/arenaMatchAttemptService");
 const { exactSourceRates } = require("../services/arenaAsyncCompetitiveService");
-const { purgeExpiredArenaEvidence } = require("../services/arenaMatchEvidenceService");
+const { purgeExpiredArenaEvidence } = require("../features/anti-cheat/arenaEvidence");
 
 const now = new Date();
 const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;

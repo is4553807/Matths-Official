@@ -274,3 +274,10 @@ Before production deployment, complete automated verification, staging index app
 | 11 | [Storage and security](docs/logic_en/11_DATA_STORAGE_AND_SECURITY.md) | [저장과 보안](docs/logic/11_DATA_STORAGE_AND_SECURITY.md) |
 | 12 | [API and jobs](docs/logic_en/12_API_AND_BACKGROUND_JOBS.md) | [API와 작업](docs/logic/12_API_AND_BACKGROUND_JOBS.md) |
 | 13 | [Release and validation](docs/logic_en/13_RELEASE_AND_VALIDATION.md) | [출시와 검증](docs/logic/13_RELEASE_AND_VALIDATION.md) |
+
+## 코드 구조와 Anti-Cheat 개발
+
+- [기능 모듈 구조 및 단계적 이전 규칙](features/README.md)
+- [동작 보존 리팩터링 기록과 경계](docs/logic/architecture-refactor.md)
+- [Anti-Cheat 현재 구현과 DYOE 로드맵](features/anti-cheat/README.md)
+- 구조/규칙 회귀 검사: `npm run refactor:verify`

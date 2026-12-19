@@ -4,7 +4,7 @@ const { createHash, randomBytes } = require("node:crypto");
 const mongoose = require("mongoose");
 const { Academy, AcademyAccount, AcademyStaff, AcademyStaffInvite } = require("../models/academyModel");
 const { assertTeacherAccount, getTeacherAcademyContext } = require("./academyService");
-const { statusError, inviteTokenFrom } = require("./portalRegistrationValidation");
+const { statusError, inviteTokenFrom } = require("../features/auth/registration");
 const hash = value => createHash("sha256").update(value).digest("hex");
 
 async function getAcademyStaffInvite(value) {

@@ -5,7 +5,7 @@ const {
 } = require("../models/goatArenaModel");
 const {
   attachArenaClientReview,
-} = require("../services/arenaClientEvidenceReviewService");
+} = require("../features/anti-cheat/clientReview");
 
 async function main() {
   assert.match(

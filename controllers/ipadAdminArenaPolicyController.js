@@ -2,8 +2,8 @@
 
 const {
   getAdminArenaV2Overview,
-  reviewNormalRecordIntegrity,
 } = require("../services/adminArenaV2Service");
+const { reviewNormalRecordIntegrity } = require("../features/anti-cheat/normalRecordReview");
 const { setMatchmakingPaused } = require("../services/arenaMatchmakingControlService");
 const { resetExhaustedArenaPlacements } = require("../services/arenaPlacementPolicyService");
 

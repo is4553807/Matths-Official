@@ -166,9 +166,9 @@ stub("services/fileStorageService.js", {
 });
 stub("content/email/privateMock.js", {});
 
-delete require.cache[resolveFromRoot("services/privateMockExamService.js")];
+delete require.cache[resolveFromRoot("features/weekly-mock/application/privateMockExamService.js")];
 const privateMockExamService = require(resolveFromRoot(
-  "services/privateMockExamService.js"
+  "features/weekly-mock/application/privateMockExamService.js"
 ));
 
 function pngUpload(name) {

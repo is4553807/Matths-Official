@@ -5,12 +5,12 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const coverage = [
   ["services/academyClassworkService.js", "ACADEMY_ASSIGNMENT_DEADLINES"],
-  ["services/privateMockExamService.js", "PRIVATE_MOCK_EXAM_STATE"],
+  ["features/weekly-mock/application/privateMockExamService.js", "PRIVATE_MOCK_EXAM_STATE"],
   ["services/placementExamService.js", "PLACEMENT_EXAM_EXPIRY"],
   ["services/arenaMatchAttemptService.js", "ARENA_MATCH_TIMERS"],
-  ["services/arenaMatchEvidenceService.js", "ARENA_EVIDENCE_RETENTION"],
+  ["features/anti-cheat/verification/arenaMatchEvidenceService.js", "ARENA_EVIDENCE_RETENTION"],
   ["services/archiveService.js", "ARCHIVE_TRASH_RETENTION"],
-  ["services/arenaIntegrityRiskService.js", "ARENA_INTEGRITY_RISK"],
+  ["features/anti-cheat/application/arenaRiskService.js", "ARENA_INTEGRITY_RISK"],
   ["services/arenaOutboxService.js", "ARENA_OUTBOX_DELIVERY"],
   ["middleware/userCloudUploadStorage.js", "USER_CLOUD_TEMP_CLEANUP"],
 ];

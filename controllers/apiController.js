@@ -75,7 +75,7 @@ const {
   alertPotentialDuplicateIdentity,
   buildIdentityMatchHash,
   normalizeBirthDate,
-} = require("../services/identityRiskService");
+} = require("../features/anti-cheat/identity");
 const {
   consumeMobileAuthGrant,
   resolveMobileAuthGrantResult,

@@ -2,7 +2,7 @@ const { createHash } = require("node:crypto");
 const { ExchangeEvent, ExchangeMarket, ExchangeExamBotAttempt, ExchangeTick, ExchangeTrade } = require("../models/exchangeModel");
 const { LIVE_OPENING_BOT_COUNT, LIVE_OPENING_DELAY_MS } = require("./exchangeScenarioService");
 const { isLiveWeeklyBootstrap } = require("./exchangeBootstrapService");
-const { EXCHANGE_WALLET_ID } = require("./exchangeFees");
+const { EXCHANGE_WALLET_ID } = require("../features/exchange/fees");
 const { activeLiquidityPlan, bookLevels, latestPublishedMpi, publicState, publishedMpiFilter, readMpiMinimum } = require("./exchangeMarketService");
 
 const ACTION = "weekly-opening-check";

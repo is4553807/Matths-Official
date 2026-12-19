@@ -1,6 +1,6 @@
 "use strict";
 const { arenaQuestionReleaseIssue } = require("./arenaQuestionReleaseService");
-const { retainArenaEvidence, completeArenaEvidenceReference } = require("./arenaEvidenceRetentionService");
+const { retainArenaEvidence, completeArenaEvidenceReference } = require("../features/anti-cheat/evidenceRetention");
 
 const mongoose = require("mongoose");
 const { markResultQuestionExposure, questionHashesForPacks, legacyRecordOverlapsExposure, PACK_GENERATION_CANDIDATE_LIMIT } = require("./arenaQuestionExposureService");
@@ -28,7 +28,7 @@ const {
   compareCompetitivePerformance,
 } = require("./arenaCompetitiveScoringService");
 const { adaptiveRatingUpdate } = require("./arenaAdaptiveRatingService");
-const { detectEvidenceAnomalies } = require("./arenaMatchEvidenceService");
+const { detectEvidenceAnomalies } = require("../features/anti-cheat/arenaEvidence");
 const {
   performanceForAttempt,
   priorExposedQuestionHashes,
@@ -50,7 +50,7 @@ const {
   selectActiveNormalBaselineQuestionSet,
 } = require("./arenaNormalBaselineQuestionService");
 const { ensureArenaV2Profile, tierForRating } = require("./arenaV2ProfileService");
-const { memberEvidenceWithSavedBoards } = require("./arenaSolutionEvidenceReadService");
+const { memberEvidenceWithSavedBoards } = require("../features/anti-cheat/evidenceRead");
 const { buildBaselineDisplayIdentity, baselineDisplayIdentity } = require("./arenaBaselineDisplayIdentityService");
 
 const NORMAL_ASYNC_SETTLEMENT_VERSION = "GOAT-ARENA-NORMAL-ASYNC-V3-DIFFICULTY-ADAPTIVE-RATING";

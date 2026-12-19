@@ -1,6 +1,8 @@
 const { spawnSync } = require("node:child_process");
 
 const checks = [
+  "architecture:verify",
+  "anti-cheat:test",
   "gtm:verify",
   "korean-only:verify",
   "auth-email-only:verify",

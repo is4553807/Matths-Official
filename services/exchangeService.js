@@ -9,7 +9,7 @@ const {
   exchangeAutomationDisabled, exchangeMarketMakerAutomationDisabled,
 } = require("./exchangeMarketService");
 const { TP_SCALE, processMarket, maintainMarketMaker, maintainFundedBotOrders } = require("./exchangeTradingService");
-const { EXCHANGE_WALLET_ID, FEE_RATES, initialBalance } = require("./exchangeFees");
+const { EXCHANGE_WALLET_ID, FEE_RATES, initialBalance } = require("../features/exchange/fees");
 const { withSchedulerLease } = require("./schedulerLeaseService");
 const { isBootstrap, isHistoricalBootstrap, isLiveWeeklyBootstrap, traderStopAt } = require("./exchangeBootstrapService");
 const { runHistoricalBootstrap } = require("./exchangeHistoricalBootstrapService");

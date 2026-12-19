@@ -7,7 +7,7 @@ const { registerParentAccount } = require("../services/parentAccountService");
 const { getParentFamily } = require("../services/parentFamilyService");
 const inbox = require("../services/parentNotificationService");
 const { acceptParentInvite } = require("../services/checkoutService");
-const { inviteTokenFrom, validateChildConsent } = require("../services/portalRegistrationValidation");
+const { inviteTokenFrom, validateChildConsent } = require("../features/auth/registration");
 const schema = new mongoose.Schema({
   tokenHash: { type: String, required: true, unique: true },
   parentId: { type: mongoose.Schema.Types.ObjectId, required: true },

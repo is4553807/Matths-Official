@@ -59,7 +59,7 @@ assert.ok(!view.includes("최종 종합 랭킹"));
 assert.ok(view.includes("data-current-ranker"));
 
 const weeklyMockService = fs.readFileSync(
-  path.join(__dirname, "../services/privateMockExamService.js"),
+  path.join(__dirname, "../features/weekly-mock/exams.js"),
   "utf8"
 );
 const weeklyMockView = fs.readFileSync(

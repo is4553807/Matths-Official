@@ -6,7 +6,7 @@ const { ParentAccount } = require("../models/parentModel");
 const { User } = require("../models/matthsModel");
 const { AcademyAccount } = require("../models/academyModel");
 const { acceptParentInvite, getParentInvite } = require("./checkoutService");
-const { inviteTokenFrom, statusError, validateAccount, validateChildConsent } = require("./portalRegistrationValidation");
+const { inviteTokenFrom, statusError, validateAccount, validateChildConsent } = require("../features/auth/registration");
 
 async function registerParentAccount(values) {
   const credentials = validateAccount(require("./portalSocialAuthService").socialCredentials(values, values.socialProfile), { nameLabel: "학부모 이름", nameMaximum: 30 });

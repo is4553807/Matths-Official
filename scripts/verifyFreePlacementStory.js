@@ -136,7 +136,7 @@ const arenaNameUiFiles = [
   "views/war-of-masters-rankings.ejs",
   "services/placementExamBank.js",
   "services/placementExamService.js",
-  "services/privateMockExamService.js",
+  "features/weekly-mock/application/privateMockExamService.js",
   "content/email/privateMock.js",
 ];
 for (const file of arenaNameUiFiles) {

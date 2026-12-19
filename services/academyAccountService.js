@@ -12,7 +12,7 @@ const {
 } = require("../models/academyModel");
 const { synchronizeAccountAccess } = require("./accountAccessService");
 const { getAcademyStaffInvite, acceptAcademyStaffInvite } = require("./academyStaffInviteService");
-const { validateAccount, validateInstitution } = require("./portalRegistrationValidation");
+const { validateAccount, validateInstitution } = require("../features/auth/registration");
 
 const BCRYPT_ROUNDS = 12;
 

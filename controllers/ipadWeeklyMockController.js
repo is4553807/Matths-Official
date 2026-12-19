@@ -7,7 +7,7 @@
  */
 
 const privateMockExamService = require(
-  "../services/privateMockExamService"
+  "../features/weekly-mock/exams"
 );
 const {
   recordStudyActivity,

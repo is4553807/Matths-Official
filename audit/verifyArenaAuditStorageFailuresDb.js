@@ -8,7 +8,7 @@ require("../services/emailService").sendAdminUserEmail = async () => { mails += 
 const { ArenaMatch, ArenaMatchEvidence } = require("../models/goatArenaModel");
 const { User, UserNotification } = require("../models/matthsModel");
 const { ArenaNotificationEmailDelivery } = require("../models/arenaDeliveryModel");
-const { purgeExpiredArenaEvidence } = require("../services/arenaMatchEvidenceService");
+const { purgeExpiredArenaEvidence } = require("../features/anti-cheat/arenaEvidence");
 const { ensureArenaNotification } = require("../services/arenaNotificationService");
 const { processArenaNotificationEmails } = require("../services/arenaNotificationEmailService");
 

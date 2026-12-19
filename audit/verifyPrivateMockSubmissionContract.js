@@ -765,7 +765,7 @@ stub("services/fileStorageService.js", {
 });
 stub("content/email/privateMock.js", {});
 
-const servicePath = resolveFromRoot("services/privateMockExamService.js");
+const servicePath = resolveFromRoot("features/weekly-mock/application/privateMockExamService.js");
 delete require.cache[servicePath];
 const privateMockExamService = require(servicePath);
 const lifecycleServicePath = resolveFromRoot(

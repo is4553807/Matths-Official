@@ -15,7 +15,7 @@ const {
   rejectPrivateMockObjection,
   requestPrivateMockIntegrityEvidenceByAdmin,
   reviewPrivateMockIntegrityCase,
-} = require("../services/privateMockExamService");
+} = require("../features/weekly-mock/exams");
 const { discardArchiveUpload } = require("../services/archiveService");
 
 const SCHEMA_VERSION = "ADMIN_WEEKLY_MOCK_NATIVE_V1";

@@ -8,7 +8,7 @@ const { currentWeekOpensAt, runHistoricalBootstrap } = require("../services/exch
 const { runExchangeTick, terminalState } = require("../services/exchangeService");
 const { mpiState } = require("../services/exchangeMpiService");
 const { placeOrder } = require("../services/exchangeTradingService");
-const { EXCHANGE_WALLET_ID } = require("../services/exchangeFees");
+const { EXCHANGE_WALLET_ID } = require("../features/exchange/fees");
 
 const { ExchangeMarket, ExchangeOrder, ExchangeTrade, ExchangePosition, ExchangeAccount, ExchangeWallet,
   ExchangeSetting, ExchangeTick, ExchangeReference, ExchangeExamBotAttempt, ExchangeBotReplayTrade } = models;

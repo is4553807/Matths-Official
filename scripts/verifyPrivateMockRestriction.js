@@ -24,7 +24,7 @@ const {
 const {
   getPrivateMockEligibility,
   getPrivateMockRestrictionData,
-} = require("../services/privateMockExamService");
+} = require("../features/weekly-mock/exams");
 const {
   getNotificationInbox,
 } = require("../services/notificationService");

@@ -23,7 +23,7 @@ const { getStudentMathMaps } = require("../services/mathMapService");
 const {
   getAcademyWeeklyMockInsights,
   getWeeklyMockInsights,
-} = require("../services/weeklyMockInsightService");
+} = require("../features/weekly-mock/insights");
 
 const COUNT = 20;
 const CONFIRMATION = "SEED_20_ACADEMY_DEMO_STUDENTS";

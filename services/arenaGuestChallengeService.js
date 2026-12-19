@@ -1,5 +1,5 @@
 "use strict";
-const { retainArenaEvidence } = require("./arenaEvidenceRetentionService");
+const { retainArenaEvidence } = require("../features/anti-cheat/evidenceRetention");
 
 const crypto = require("node:crypto");
 const mongoose = require("mongoose");
@@ -18,16 +18,16 @@ const {
 const { ARENA_ONE_ON_ONE_TIME_LIMIT_MS } = require("./arenaOneOnOneProblemBank");
 const { compareCountThenTimePerformance } = require("./arenaCompetitiveScoringService");
 const { exactSourceRates, performanceForAttempt } = require("./arenaAsyncCompetitiveService");
-const { buildEvidenceFiles, discardArenaEvidenceFiles } = require("./arenaMatchEvidenceService");
+const { buildEvidenceFiles, discardArenaEvidenceFiles } = require("../features/anti-cheat/arenaEvidence");
 const { destroyStoredAsset, signedStoredAssetUrl } = require("./fileStorageService");
 const { GOAT_ARENA_V2_CONFIG } = require("./goatArenaV2Config");
 const {
   arenaV2DifficultyPlan,
   effectiveArenaRating,
 } = require("./arenaV2DifficultyService");
-const { normalizeBirthDate } = require("./identityRiskService");
+const { normalizeBirthDate } = require("../features/anti-cheat/identity");
 const { nicknameKey, validateNickname } = require("./nicknameService");
-const { memberEvidenceWithSavedBoards, guestFilesWithSavedBoards } = require("./arenaSolutionEvidenceReadService");
+const { memberEvidenceWithSavedBoards, guestFilesWithSavedBoards } = require("../features/anti-cheat/evidenceRead");
 const {
   bindGuestNicknameToUser,
   releaseNickname,

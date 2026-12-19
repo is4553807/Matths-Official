@@ -34,7 +34,7 @@ const {
 } = require("../services/arenaCompetitiveScoringService");
 const {
   reviewHeldArenaV2Match,
-} = require("../services/arenaV2IntegrityReviewAdapter");
+} = require("../features/anti-cheat/arenaReview");
 const {
   forfeitArenaV2Match,
   settleArenaV2Match,

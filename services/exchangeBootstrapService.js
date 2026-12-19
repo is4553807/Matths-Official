@@ -59,7 +59,7 @@ async function recordExamBots(market, exam, now, session) {
 }
 
 function gradeExamBots(market, exam, bots) {
-  const { gradePrivateMockAnswers } = require("./privateMockExamService");
+  const { gradePrivateMockAnswers } = require("../features/weekly-mock/exams");
   const questionNumbers = exam.questionNumbers?.length === exam.questionCount ? exam.questionNumbers : null;
   return bots.map((bot) => {
     const answers = Array(exam.questionCount).fill("");

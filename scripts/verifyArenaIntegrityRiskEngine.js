@@ -11,11 +11,11 @@ const {
   networkBucket,
   normalizeIp,
   stableEvidenceHash,
-} = require("../services/arenaIntegrityRiskService");
+} = require("../features/anti-cheat/arenaRisk");
 const {
   FAST_COMPLETION_REVIEW_THRESHOLD_MS,
   timingAnomalyFlags,
-} = require("../services/arenaMatchEvidenceService");
+} = require("../features/anti-cheat/arenaEvidence");
 
 const now = new Date("2026-10-11T12:00:00.000+09:00");
 const userId = "64b000000000000000000001";
@@ -116,10 +116,10 @@ assert.equal(signalHash.includes(rawSignal), false);
 
 const root = path.resolve(__dirname, "..");
 const source = (file) => fs.readFileSync(path.join(root, file), "utf8");
-const riskSource = source("services/arenaIntegrityRiskService.js");
-const evidenceSource = source("services/arenaMatchEvidenceService.js");
+const riskSource = source("features/anti-cheat/application/arenaRiskService.js");
+const evidenceSource = source("features/anti-cheat/verification/arenaMatchEvidenceService.js");
 const notificationSource = source("services/arenaNotificationService.js");
-const adapterSource = source("services/arenaV2IntegrityReviewAdapter.js");
+const adapterSource = source("features/anti-cheat/review/arenaV2IntegrityReviewAdapter.js");
 const rulebookSource = source("services/goatArenaV22RulebookService.js");
 
 assert.match(source("models/goatArenaModel.js"), /ArenaIntegrityRiskCase/);
@@ -132,7 +132,7 @@ assert.match(riskSource, /requestArenaSupplementalEvidence/);
 assert.doesNotMatch(riskSource, /PAYBACK_ACCOUNT|ONE_WAY_LEARNING_DAY_TRANSFER/);
 assert.match(adapterSource, /reviewHeldArenaV2Match/);
 assert.match(evidenceSource, /ArenaMatchIntegrityReviewStarted/);
-assert.match(evidenceSource, /MATCH_PAGE_EXITED/);
+assert.match(source("features/anti-cheat/rules/arenaEvidenceRules.js"), /MATCH_PAGE_EXITED/);
 assert.match(evidenceSource, /submitArenaSupplementalEvidence/);
 assert.match(evidenceSource, /ARENA_SUPPLEMENTAL_DEADLINE_EXPIRED/);
 assert.doesNotMatch(notificationSource, /방어해야 할 경기가 배정되었습니다/);

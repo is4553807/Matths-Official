@@ -5,7 +5,7 @@ const {
   ExchangeMpiDemo, ExchangeOrder, ExchangePosition, ExchangeReference, ExchangeSetting, ExchangeTick, ExchangeTrade, ExchangeWallet,
 } = require("../models/exchangeModel");
 const { User } = require("../models/matthsModel");
-const { EXCHANGE_WALLET_ID, TP_SCALE } = require("./exchangeFees");
+const { EXCHANGE_WALLET_ID, TP_SCALE } = require("../features/exchange/fees");
 const { collateral } = require("./exchangeTradingService");
 const { cleanupExchangeTestAccounts, previewExchangeTestAccountCleanup } = require("./exchangeTestAccountCleanupService");
 

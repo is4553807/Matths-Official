@@ -442,7 +442,7 @@ async function connectDB() {
 
         const {
             startPrivateMockExamScheduler,
-        } = require("./services/privateMockExamService");
+        } = require("./features/weekly-mock/exams");
         startPrivateMockExamScheduler();
         await require("./services/exchangeService").startExchangeScheduler();
 
@@ -468,7 +468,7 @@ async function connectDB() {
 
         const {
             startArenaEvidenceRetentionScheduler,
-        } = require("./services/arenaMatchEvidenceService");
+        } = require("./features/anti-cheat/arenaEvidence");
         startArenaEvidenceRetentionScheduler();
 
         const {
@@ -491,7 +491,7 @@ async function connectDB() {
 
         const {
             startArenaIntegrityRiskScheduler,
-        } = require("./services/arenaIntegrityRiskService");
+        } = require("./features/anti-cheat/arenaRisk");
         startArenaIntegrityRiskScheduler();
 
         const {

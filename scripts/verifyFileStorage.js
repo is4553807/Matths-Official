@@ -61,7 +61,7 @@ storeUploadedFile({
     for (const sourcePath of [
       "services/communityAttachmentService.js",
       "services/archiveService.js",
-      "services/arenaMatchEvidenceService.js",
+      "features/anti-cheat/verification/arenaMatchEvidenceService.js",
     ]) {
       const source = fs.readFileSync(path.resolve(__dirname, "..", sourcePath), "utf8");
       assert.ok(source.includes("storeUploadedFile"));

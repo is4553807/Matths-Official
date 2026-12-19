@@ -23,7 +23,7 @@ const {
 } = require("./seedAcademyDemoStudents");
 const {
   getWeeklyMockInsights,
-} = require("../services/weeklyMockInsightService");
+} = require("../features/weekly-mock/insights");
 const {
   getStudentAcademyClassroom,
 } = require("../services/academyClassworkService");

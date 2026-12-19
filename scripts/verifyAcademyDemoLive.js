@@ -30,7 +30,7 @@ const { getActiveAcademyPlan } = require("../services/academyPlanService");
 const {
   getAcademyWeeklyMockInsights,
   getWeeklyMockInsights,
-} = require("../services/weeklyMockInsightService");
+} = require("../features/weekly-mock/insights");
 const controller = require("../controllers/academyController");
 
 async function render(handler, user, { query = {}, params = {} } = {}) {

@@ -7,7 +7,7 @@ const { ExchangeMarket, ExchangeOrder, ExchangeWallet } = require("../models/exc
 const {
   ROUNDS, error, integer, seoulInput, actualExamOpenTime, saveSchedule, saveGroupedSchedule, saveMinimum, saveMpiMinimum, syncWeeklyMarkets, startMpiBotFade,
 } = require("../services/exchangeMarketService");
-const { EXCHANGE_WALLET_ID, INITIAL_TP } = require("../services/exchangeFees");
+const { EXCHANGE_WALLET_ID, INITIAL_TP } = require("../features/exchange/fees");
 const { placeOrder, cancelOrder, registerResult, voidMarket, saveMarketMakerBudgets, setPaused, setMarketMakerEnabled, setTradingBotsEnabled, scheduleMarketLiquidity, stopMarketLiquidity } = require("../services/exchangeTradingService");
 const { terminalState, futuresChartInterval, futuresChartHistory, orderView, adminState, leaderboard } = require("../services/exchangeService");
 

@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
-const { TP_SCALE } = require("../services/exchangeFees");
-const { marketMakerReachableRisk, optimizeMarketMakerQuotes } = require("../services/exchangeMarketMakerOptimizer");
+const { TP_SCALE } = require("../features/exchange/fees");
+const { marketMakerReachableRisk, optimizeMarketMakerQuotes } = require("../features/exchange/optimizer");
 
 const tp = (value) => value * TP_SCALE;
 const now = Date.UTC(2026, 10, 14);

@@ -19,16 +19,16 @@ install("../services/adminActiveArenaMatchesService", {
 install("../services/adminArenaMatchHistoryService", {
   getAdminArenaMatchHistoryData: async (value) => { calls.push(["history", value]); return { filters: value, total: 1, page: 1, pageSize: 30, totalPages: 1, records: [{ _id: "m1", matchKey: "M-1" }] }; },
 });
-install("../services/arenaMatchEvidenceService", {
+install("../features/anti-cheat/arenaEvidence", {
   getAdminArenaEvidenceData: async () => [{ _id: "e1", user: { _id: "u1", name: "A" }, files: [] }],
   getAdminEvidenceFile: async () => ({ mimeType: "application/pdf", absolutePath: "/tmp/evidence.pdf" }),
 });
-install("../services/arenaIntegrityRiskService", {
+install("../features/anti-cheat/arenaRisk", {
   getAdminArenaIntegrityData: async () => ({ heldMatches: [], cases: [], completedReviews: [] }),
   requestArenaSupplementalEvidence: async (value) => calls.push(["evidence", value]),
   reviewArenaIntegrityCase: async (value) => calls.push(["case", value]),
 });
-install("../services/arenaV2IntegrityReviewAdapter", {
+install("../features/anti-cheat/arenaReview", {
   reviewHeldArenaV2Match: async (value) => calls.push(["match", value]),
 });
 install("../services/adminArenaV2Service", {

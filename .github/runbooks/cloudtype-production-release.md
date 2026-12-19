@@ -48,7 +48,7 @@ API key, OAuth token, Apple private key는 이 문서·이슈·PR·workflow inpu
 
 - `APPLE_BUNDLE_ID=kr.matths.app`
 - `APPLE_TEAM_ID=64U874RU4D`
-- `APPLE_KEY_ID=9QKK29V5FQ`
+- `APPLE_KEY_ID=2A2B3LY6JS`
 - `APPLE_PRIVATE_KEY` configured (값 출력 금지)
 - `APPLE_ALLOW_SANDBOX=true`
 - `FINANCE_APPLE_FEE_RESERVE_BPS=3000`

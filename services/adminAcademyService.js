@@ -24,7 +24,7 @@ const { getAcademyMonthlyStatistics } = require("./academyStatisticsService");
 const { getClassMathMap } = require("./mathMapService");
 const { signedCloudinaryUrl } = require("./fileStorageService");
 const { createAcademyWeekFileDownload } = require("./academyClassworkService");
-const { getAcademyWeeklyMockInsights } = require("./weeklyMockInsightService");
+const { getAcademyWeeklyMockInsights } = require("../features/weekly-mock/insights");
 
 const ACADEMY_STATUSES = ["PENDING", "ACTIVE", "PAUSED", "REJECTED", "ARCHIVED"];
 const PAGE_SIZE = 50;

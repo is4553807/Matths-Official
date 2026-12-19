@@ -33,7 +33,7 @@ const {
   getArenaSupplementalEvidenceRequest,
   submitArenaMatchEvidence,
   submitArenaSupplementalEvidence,
-} = require("../services/arenaMatchEvidenceService");
+} = require("../features/anti-cheat/arenaEvidence");
 const {
   getAsyncCompetitiveEvidenceFile,
   getAsyncCompetitiveResult,
@@ -42,11 +42,11 @@ const {
   assertInlineSolutionBoard,
   getInlineSolutionBoards,
   saveInlineSolutionBoard,
-} = require("../services/arenaInlineSolutionBoardService");
-const { finalizeWebInlineSolutionBoards } = require("../services/arenaWebInlineSolutionService");
+} = require("../features/anti-cheat/solutionBoards");
+const { finalizeWebInlineSolutionBoards } = require("../features/anti-cheat/webSolutionBoards");
 const {
   finalizeArenaMatchAfterEvidence,
-} = require("../services/arenaEvidenceSettlementService");
+} = require("../features/anti-cheat/evidenceSettlement");
 const {
   getGoatArenaV2ReadModel,
   goatArenaV2Rulebook,

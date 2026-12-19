@@ -418,7 +418,7 @@ async function main() {
   const protectedFiles = [
     "middleware/arenaEvidenceUpload.js",
     "middleware/uploadContentValidation.js",
-    "services/arenaClientEvidenceReviewService.js",
+    "features/anti-cheat/review/arenaClientEvidenceReviewService.js",
     "public/js/goat-arena-match.js",
   ];
   for (const file of protectedFiles) {
@@ -426,7 +426,7 @@ async function main() {
     assert.deepEqual(fs.readFileSync(path.join(root, file)), baseline, `${file} must remain unchanged`);
   }
   const inlineBoards = fs.readFileSync(
-    path.join(root, "services/arenaInlineSolutionBoardService.js"),
+    path.join(root, "features/anti-cheat/verification/arenaInlineSolutionBoardService.js"),
     "utf8"
   );
   assert.match(inlineBoards, /submitArenaMatchEvidence\(/);

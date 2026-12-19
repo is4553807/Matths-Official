@@ -3,7 +3,7 @@
 const { Academy } = require("../models/academyModel");
 const { assertTeacherAccount, getTeacherAcademyContext, getAcademyClassDetail } = require("../services/academyService");
 const { assertSuperAdmin } = require("../services/adminAcademyService");
-const { getAcademyWeeklyMockInsights, getWeeklyMockInsights } = require("../services/weeklyMockInsightService");
+const { getAcademyWeeklyMockInsights, getWeeklyMockInsights } = require("../features/weekly-mock/insights");
 
 const SCHEMA_VERSION = "WEEKLY_MOCK_INSIGHTS_NATIVE_V1";
 function failure(status, message) { const error = new Error(message); error.status = status; return error; }

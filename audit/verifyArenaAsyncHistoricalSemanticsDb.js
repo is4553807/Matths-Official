@@ -21,7 +21,7 @@ const {
 const {
   evaluateArenaIntegrityRiskForUser,
   runArenaIntegrityRiskSchedule,
-} = require("../services/arenaIntegrityRiskService");
+} = require("../features/anti-cheat/arenaRisk");
 const {
   createGoatArenaProductionCommandService,
 } = require("../services/goatArenaProductionCommandService");

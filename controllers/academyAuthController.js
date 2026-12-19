@@ -6,7 +6,7 @@ const {
 const { serviceUrl } = require("../services/serviceUrlService");
 const auth = require("../middleware/authMiddleware");
 const { AcademyAccount } = require("../models/academyModel");
-const { accepted, statusError } = require("../services/portalRegistrationValidation");
+const { accepted, statusError } = require("../features/auth/registration");
 const { getAcademyStaffInvite, createAcademyStaffInvite, acceptAcademyStaffInvite, revokeAcademyStaffInvite } = require("../services/academyStaffInviteService");
 const { getPendingSocialRegistration, clearPendingSocialRegistration, publicProviderStatus } = require("../services/socialAuthService");
 const { pendingForPortal, registrationUrl } = require("../services/portalSocialAuthService");

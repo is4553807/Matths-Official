@@ -64,7 +64,7 @@ function strictBody(req, allowedFields) {
 }
 
 function productionDependencies() {
-  const evidenceService = require("../services/arenaMatchEvidenceService");
+  const evidenceService = require("../features/anti-cheat/arenaEvidence");
   return {
     submitEvidence: evidenceService.submitArenaMatchEvidence,
     getSupplementalEvidenceRequest:
@@ -72,10 +72,10 @@ function productionDependencies() {
     submitSupplementalEvidence:
       evidenceService.submitArenaSupplementalEvidence,
     attachClientReview:
-      require("../services/arenaClientEvidenceReviewService")
+      require("../features/anti-cheat/clientReview")
         .attachArenaClientReview,
     finalizeAfterEvidence:
-      require("../services/arenaEvidenceSettlementService")
+      require("../features/anti-cheat/evidenceSettlement")
         .finalizeArenaMatchAfterEvidence,
     discardUploads:
       require("../middleware/uploadContentValidation").discardRequestUploads,

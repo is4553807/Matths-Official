@@ -26,7 +26,7 @@ const {
 } = require("../services/supportInquiryService");
 const { serviceUrl } = require("../services/serviceUrlService");
 const { registerParentAccount } = require("../services/parentAccountService");
-const { accepted, inviteTokenFrom, validateChildConsent } = require("../services/portalRegistrationValidation");
+const { accepted, inviteTokenFrom, validateChildConsent } = require("../features/auth/registration");
 const { clearPendingSocialRegistration, getPendingSocialRegistration, publicProviderStatus } = require("../services/socialAuthService");
 const { pendingForPortal, registrationUrl } = require("../services/portalSocialAuthService");
 const { accountEmailLinkMismatch, accountLinkMismatch } = require("../services/accountLinkAccessService");

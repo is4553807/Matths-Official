@@ -69,7 +69,7 @@ const {
   startPrivateMockAttempt,
   submitPrivateMockIntegrityEvidence,
   submitPrivateMockAttempt,
-} = require("../services/privateMockExamService");
+} = require("../features/weekly-mock/exams");
 const {loadCurriculum, buildLearningViewModel, findUnitView, isCourseAvailable,} = require("../services/curriculumService");
 const {getUserLearningData, updateTopicCompletion,} = require('../services/learningProgressService');
 const {
@@ -180,7 +180,7 @@ const {
 const {
   getAdminArenaEvidenceData,
   getAdminEvidenceFile,
-} = require("../services/arenaMatchEvidenceService");
+} = require("../features/anti-cheat/arenaEvidence");
 const {
   createAnnouncement,
   createDirectNotification,
@@ -216,7 +216,7 @@ const {
 } = require("../services/academyService");
 const {
   getWeeklyMockInsights,
-} = require("../services/weeklyMockInsightService");
+} = require("../features/weekly-mock/insights");
 const {
   assignAdminAcademyMembershipClass,
   getAdminAcademyDetail,
@@ -303,7 +303,7 @@ const {
   alertPotentialDuplicateIdentity,
   buildIdentityMatchHash,
   normalizeBirthDate,
-} = require("../services/identityRiskService");
+} = require("../features/anti-cheat/identity");
 const {
   recordConnectionHeartbeat,
 } = require("../services/connectionUsageService");
@@ -312,15 +312,15 @@ const {
   recordConnectionIntegritySignals,
   requestArenaSupplementalEvidence,
   reviewArenaIntegrityCase,
-} = require("../services/arenaIntegrityRiskService");
+} = require("../features/anti-cheat/arenaRisk");
 const {
   reviewHeldArenaV2Match,
-} = require("../services/arenaV2IntegrityReviewAdapter");
+} = require("../features/anti-cheat/arenaReview");
 const { setMatchmakingPaused } = require("../services/arenaMatchmakingControlService");
 const {
   getAdminArenaV2Overview,
-  reviewNormalRecordIntegrity,
 } = require("../services/adminArenaV2Service");
+const { reviewNormalRecordIntegrity } = require("../features/anti-cheat/normalRecordReview");
 const {
   getAdminActiveArenaMatchesData,
 } = require("../services/adminActiveArenaMatchesService");

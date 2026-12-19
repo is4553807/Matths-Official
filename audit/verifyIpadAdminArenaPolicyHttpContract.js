@@ -30,6 +30,8 @@ const overview = {
 };
 install("../services/adminArenaV2Service", {
   getAdminArenaV2Overview: async () => overview,
+});
+install("../features/anti-cheat/normalRecordReview", {
   reviewNormalRecordIntegrity: async (value) => {
     calls.push(["normalRecordReview", value]);
     return { recordId: value.recordId, status: "AVAILABLE", userPenaltyApplied: false, emailSent: false };

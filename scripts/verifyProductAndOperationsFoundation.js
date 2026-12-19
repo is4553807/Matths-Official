@@ -130,7 +130,7 @@ assert.ok(checkoutService.includes('provider === "INICIS"'));
 assert.ok(checkoutService.includes("isInicisConfigured"));
 
 const accessService = read("services/paidFeatureAccessService.js");
-const privateMockService = read("services/privateMockExamService.js");
+const privateMockService = read("features/weekly-mock/application/privateMockExamService.js");
 const mmrService = read("services/mmrService.js");
 assert.ok(accessService.includes("getAccountPlanAccess"));
 assert.match(privateMockService, /무료로 응시할 수 있습니다/);
@@ -348,7 +348,7 @@ for (const terminologyFile of [
 assert.ok(!renderedRulebook.includes("예치"));
 
 const server = read("server.js");
-const evidenceService = read("services/arenaMatchEvidenceService.js");
+const evidenceService = read("features/anti-cheat/verification/arenaMatchEvidenceService.js");
 const financeService = read("services/financeService.js");
 const adminFinanceController = read("controllers/ipadAdminFinanceController.js");
 const adminDashboard = read("views/admin-dashboard.ejs");

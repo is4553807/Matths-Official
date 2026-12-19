@@ -6,7 +6,7 @@ const { ArchiveItem, PrivateMockExam, PrivateMockExamAttempt, User } = require("
 const { LIVE_WEEKLY_POLICY } = require("../services/exchangeBootstrapService");
 const { latestPublishedMpi, saveObservedMpi, startMpiBotFade } = require("../services/exchangeMarketService");
 const { maintainMarketMaker, placeOrder, processMarket } = require("../services/exchangeTradingService");
-const { EXCHANGE_WALLET_ID, INITIAL_TP, TP_SCALE, tradeFee } = require("../services/exchangeFees");
+const { EXCHANGE_WALLET_ID, INITIAL_TP, TP_SCALE, tradeFee } = require("../features/exchange/fees");
 
 const {
   ExchangeAccount, ExchangeEvent, ExchangeExamBotAttempt, ExchangeMarket, ExchangeOrder,

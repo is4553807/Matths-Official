@@ -4,7 +4,7 @@ const {
 const {
   getInlineSolutionBoards,
   saveInlineSolutionBoard,
-} = require("../services/arenaInlineSolutionBoardService");
+} = require("../features/anti-cheat/solutionBoards");
 
 /**
  * iPad GOAT Arena 경기 명령 HTTP 경계.
@@ -297,7 +297,7 @@ function createIpadGoatArenaCommandController({
       strictBody(req, []);
       requiredHeader(req, "Idempotency-Key", MAX_COMMAND_KEY_LENGTH);
       requiredHeader(req, "X-Matths-Client-Version", MAX_CLIENT_BUILD_LENGTH);
-      const result = await require("../services/arenaInlineSolutionBoardService")
+      const result = await require("../features/anti-cheat/solutionBoards")
         .promoteInlineSolutionBoards({
           matchId: req.params.matchId,
           userId: commandContext(req).userId,

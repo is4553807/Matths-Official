@@ -105,7 +105,7 @@ const { buildForensicIdentity } = require("../services/pdfWatermarkService");
 const {
   getAcademyWeeklyMockInsights,
   getWeeklyMockInsights,
-} = require("../services/weeklyMockInsightService");
+} = require("../features/weekly-mock/insights");
 const {
   assignAdminAcademyMembershipClass,
   getAdminAcademyDetail,

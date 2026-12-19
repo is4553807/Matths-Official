@@ -15,7 +15,7 @@ const {
 } = require("../models/matthsModel");
 const {
   reviewHeldArenaV2Match,
-} = require("../services/arenaV2IntegrityReviewAdapter");
+} = require("../features/anti-cheat/arenaReview");
 
 async function main() {
   assert.match(

@@ -12,7 +12,7 @@ function install(filename, value) {
   const resolved = require.resolve(filename); require.cache[resolved] = { id: resolved, filename: resolved, loaded: true, exports: value };
 }
 const exam = { _id: "e1", id: "e1", title: "주간 모의고사", questionCount: 2, status: "closed", answerKey: ["1", "2"], points: [3, 4], explanations: [] };
-install("../services/privateMockExamService", {
+install("../features/weekly-mock/exams", {
   createPrivateMockExamBatch: async () => [],
   createPrivateMockFormulaResource: async () => {},
   deletePrivateMockFormulaResource: async () => {},

@@ -6,7 +6,7 @@ const { resolveWebSocialAccount } = require("./portalSocialAuthService");
 const { registerParentAccount } = require("./parentAccountService");
 const { registerAcademyAccount } = require("./academyAccountService");
 const { issueMobileAuthGrant } = require("./mobileSocialAuthGrantService");
-const { inviteTokenFrom } = require("./portalRegistrationValidation");
+const { inviteTokenFrom } = require("../features/auth/registration");
 const Ticket = mongoose.models.NativePortalTicket || mongoose.model("NativePortalTicket", new mongoose.Schema({
   tokenHash: { type: String, required: true, unique: true },
   codeChallenge: { type: String, required: true, match: /^[A-Za-z0-9_-]{43}$/ },

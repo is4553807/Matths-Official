@@ -23,7 +23,7 @@ const {
   summarizePrivateMockRestrictionWeeks,
   validateAnswerKeyJson,
 } = require(
-  "../services/privateMockExamService"
+  "../features/weekly-mock/exams"
 );
 const {
   calculateAbsencePenalty,

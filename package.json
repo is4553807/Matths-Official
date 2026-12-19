@@ -211,7 +211,10 @@
     "arena-baseline-names:verify": "node audit/verifyArenaBaselineDisplayIdentity.js",
     "arena-audit-fixes:verify": "node audit/verifyArenaAuditFixes.js && node audit/verifyArenaWebCompletionProtocol.js",
     "arena-audit-fixes:verify-db": "node audit/runMemoryMongoSuite.js audit/verifyArenaAuditRatingInterleaveDb.js audit/verifyArenaAuditReferenceDb.js audit/verifyArenaAuditStorageFailuresDb.js audit/verifyArenaAuditCommandsDb.js audit/verifyArenaAuditBaselineFallbackDb.js",
-    "arena-audit-fixes:inspect": "node scripts/inspectArenaAuditRepairState.js"
+    "arena-audit-fixes:inspect": "node scripts/inspectArenaAuditRepairState.js",
+    "anti-cheat:test": "node --test features/anti-cheat/tests/rules.test.js",
+    "architecture:verify": "node --test features/anti-cheat/tests/architecture.test.js",
+    "refactor:verify": "npm run architecture:verify && npm run anti-cheat:test && npm run arena-integrity:verify && npm run arena-cheating-modes:verify"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1101.0",

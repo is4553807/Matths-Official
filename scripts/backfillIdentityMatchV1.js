@@ -17,7 +17,7 @@ const {
 const {
   alertPotentialDuplicateIdentity,
   buildIdentityMatchHash,
-} = require("../services/identityRiskService");
+} = require("../features/anti-cheat/identity");
 
 const IDENTITY_VERSION =
   "name-birthdate-school-v1";

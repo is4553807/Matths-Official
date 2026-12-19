@@ -26,7 +26,7 @@ const { Academy, AcademyAccount, AcademyStaff, AcademyStaffInvite, AcademyStuden
 const { MongoSessionStore } = require("../services/mongoSessionStore");
 const { loginDestination } = require("../services/webLoginService");
 const { setPendingSocialRegistration } = require("../services/socialAuthService");
-const { getWeeklyMockInsights, getAcademyWeeklyMockInsights } = require("../services/weeklyMockInsightService");
+const { getWeeklyMockInsights, getAcademyWeeklyMockInsights } = require("../features/weekly-mock/insights");
 const { approveAcademyApplication } = require("../services/academyService");
 const { activateAccount } = require("../services/emailVerificationService");
 const { createAcademyStaffInvite } = require("../services/academyStaffInviteService");

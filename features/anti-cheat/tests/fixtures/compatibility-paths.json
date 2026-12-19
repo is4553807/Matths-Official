@@ -1,0 +1,227 @@
+{
+  "services/arenaIntegrityRiskService.js": {
+    "impl": "features/anti-cheat/application/arenaRiskService.js",
+    "public": "features/anti-cheat/arenaRisk.js",
+    "exports": [
+      "CRITICAL_THRESHOLD",
+      "POLICY_VERSION",
+      "RAPID_SUBMISSION_THRESHOLD_MS",
+      "REVIEW_THRESHOLD",
+      "calculateArenaIntegrityRisk",
+      "evaluateArenaIntegrityRiskForUser",
+      "expireArenaSupplementalEvidenceRequests",
+      "getAdminArenaIntegrityData",
+      "hashIntegritySignal",
+      "networkBucket",
+      "normalizeIp",
+      "recordConnectionIntegritySignals",
+      "recordTrustedIntegritySignal",
+      "releaseExpiredMatchmakingRestrictions",
+      "requestArenaSupplementalEvidence",
+      "reviewArenaIntegrityCase",
+      "runArenaIntegrityRiskSchedule",
+      "stableEvidenceHash",
+      "startArenaIntegrityRiskScheduler"
+    ]
+  },
+  "services/arenaMatchEvidenceService.js": {
+    "impl": "features/anti-cheat/verification/arenaMatchEvidenceService.js",
+    "public": "features/anti-cheat/arenaEvidence.js",
+    "exports": [
+      "FAST_COMPLETION_REVIEW_THRESHOLD_MS",
+      "RAPID_CORRECT_ANSWER_REVIEW_COUNT",
+      "RAPID_CORRECT_ANSWER_THRESHOLD_MS",
+      "buildEvidenceFiles",
+      "detectEvidenceAnomalies",
+      "discardArenaEvidenceFiles",
+      "getAdminArenaEvidenceData",
+      "getAdminEvidenceFile",
+      "getArenaSupplementalEvidenceRequest",
+      "isAtlasTransactionConflict",
+      "purgeExpiredArenaEvidence",
+      "startArenaEvidenceRetentionScheduler",
+      "submitArenaMatchEvidence",
+      "submitArenaSupplementalEvidence",
+      "timingAnomalyFlags",
+      "withFreshEvidenceTransaction"
+    ]
+  },
+  "services/arenaV2IntegrityReviewAdapter.js": {
+    "impl": "features/anti-cheat/review/arenaV2IntegrityReviewAdapter.js",
+    "public": "features/anti-cheat/arenaReview.js",
+    "exports": [
+      "reviewHeldArenaV2Match"
+    ]
+  },
+  "services/arenaClientEvidenceReviewService.js": {
+    "impl": "features/anti-cheat/review/arenaClientEvidenceReviewService.js",
+    "public": "features/anti-cheat/clientReview.js",
+    "exports": [
+      "REVIEW_STATES",
+      "attachArenaClientReview"
+    ]
+  },
+  "services/arenaEvidenceRetentionService.js": {
+    "impl": "features/anti-cheat/data/arenaEvidenceRetentionService.js",
+    "public": "features/anti-cheat/evidenceRetention.js",
+    "exports": [
+      "RESULT_RETENTION_MS",
+      "completeArenaEvidenceReference",
+      "hasLegacyArenaEvidenceReference",
+      "retainArenaEvidence"
+    ]
+  },
+  "services/arenaSolutionEvidenceReadService.js": {
+    "impl": "features/anti-cheat/data/arenaSolutionEvidenceReadService.js",
+    "public": "features/anti-cheat/evidenceRead.js",
+    "exports": [
+      "guestFilesWithSavedBoards",
+      "memberEvidenceWithSavedBoards"
+    ]
+  },
+  "services/arenaEvidenceSettlementService.js": {
+    "impl": "features/anti-cheat/verification/arenaEvidenceSettlementService.js",
+    "public": "features/anti-cheat/evidenceSettlement.js",
+    "exports": [
+      "createArenaEvidenceSettlementService",
+      "finalizeArenaMatchAfterEvidence"
+    ]
+  },
+  "services/arenaInlineSolutionBoardService.js": {
+    "impl": "features/anti-cheat/verification/arenaInlineSolutionBoardService.js",
+    "public": "features/anti-cheat/solutionBoards.js",
+    "exports": [
+      "assertInlineSolutionBoard",
+      "getInlineSolutionBoards",
+      "promoteInlineSolutionBoards",
+      "saveInlineSolutionBoard"
+    ]
+  },
+  "services/arenaWebInlineSolutionService.js": {
+    "impl": "features/anti-cheat/verification/arenaWebInlineSolutionService.js",
+    "public": "features/anti-cheat/webSolutionBoards.js",
+    "exports": [
+      "finalizeWebInlineSolutionBoards"
+    ]
+  },
+  "services/identityRiskService.js": {
+    "impl": "features/anti-cheat/signals/identityRiskService.js",
+    "public": "features/anti-cheat/identity.js",
+    "exports": [
+      "alertPotentialDuplicateIdentity",
+      "buildIdentityMatchHash",
+      "normalizeBirthDate"
+    ]
+  },
+  "services/privateMockExamService.js": {
+    "impl": "features/weekly-mock/application/privateMockExamService.js",
+    "public": "features/weekly-mock/exams.js",
+    "exports": [
+      "DEFAULT_DURATION_MINUTES",
+      "PRIVATE_MOCK_FOLDER_NAME",
+      "PRIVATE_MOCK_FORM_SCHEDULES",
+      "PRIVATE_MOCK_LOBBY_MS",
+      "acceptPrivateMockObjection",
+      "buildPrivateMockSchedule",
+      "calculateWeeklyMmrPerformance",
+      "correctPrivateMockAnswers",
+      "createPrivateMockExam",
+      "createPrivateMockExamBatch",
+      "createPrivateMockFormulaResource",
+      "createPrivateMockIntegrityRequest",
+      "createPrivateMockObjection",
+      "deletePrivateMockExam",
+      "deletePrivateMockFormulaResource",
+      "getAdminPrivateMockExamData",
+      "getAdminPrivateMockExamDetailData",
+      "getAdminPrivateMockIntegrityEvidenceFile",
+      "getAdminPrivateMockObjection",
+      "getAdminPrivateMockPdfFile",
+      "getCustomPrivateMockScheduleExtension",
+      "getIntegrityEvidenceDeadline",
+      "getKoreanWeekTitle",
+      "getPrivateMockAttemptData",
+      "getPrivateMockAttemptDeadline",
+      "getPrivateMockEligibility",
+      "getPrivateMockExamFile",
+      "getPrivateMockExamPageData",
+      "getPrivateMockFormulaFile",
+      "getPrivateMockObjectionFormData",
+      "getPrivateMockPhase",
+      "getPrivateMockRestrictionData",
+      "getSundayReleaseAt",
+      "getUploadReminderWindow",
+      "getUserIntegrityCase",
+      "getUserPrivateMockIntegrityCases",
+      "getUserPrivateMockObjections",
+      "getWeekSelectionLockAt",
+      "gradePrivateMockAnswers",
+      "isCorrectAnswer",
+      "normalizeAnswer",
+      "parsePrivateMockExamDate",
+      "parseSeoulReleaseAt",
+      "privateMockAttemptNumber",
+      "privateMockWeekKey",
+      "privateMockWeekLabel",
+      "processPrivateMockSchedule",
+      "rejectPrivateMockObjection",
+      "requestPrivateMockIntegrityEvidenceByAdmin",
+      "resolveWeeklyRepresentative",
+      "reviewPrivateMockIntegrityCase",
+      "savePrivateMockDraft",
+      "selectPrivateMockWeeklyAttempt",
+      "standardQuestionMode",
+      "startPrivateMockAttempt",
+      "startPrivateMockExamScheduler",
+      "submitPrivateMockAttempt",
+      "submitPrivateMockIntegrityEvidence",
+      "summarizePrivateMockRestrictionWeeks",
+      "validateAnswerKeyJson"
+    ]
+  },
+  "services/weeklyMockInsightService.js": {
+    "impl": "features/weekly-mock/application/weeklyMockInsightService.js",
+    "public": "features/weekly-mock/insights.js",
+    "exports": [
+      "DEFAULT_EXAM_LIMIT",
+      "difficultyState",
+      "emptyInsight",
+      "getAcademyWeeklyMockInsights",
+      "getWeeklyMockInsights"
+    ]
+  },
+  "services/portalRegistrationValidation.js": {
+    "impl": "features/auth/domain/portalRegistrationValidation.js",
+    "public": "features/auth/registration.js",
+    "exports": [
+      "accepted",
+      "inviteTokenFrom",
+      "normalizedText",
+      "statusError",
+      "validateAccount",
+      "validateChildConsent",
+      "validateInstitution"
+    ]
+  },
+  "services/exchangeFees.js": {
+    "impl": "features/exchange/domain/exchangeFees.js",
+    "public": "features/exchange/fees.js",
+    "exports": [
+      "EXCHANGE_WALLET_ID",
+      "FEE_RATES",
+      "INITIAL_TP",
+      "TP_SCALE",
+      "initialBalance",
+      "tradeFee"
+    ]
+  },
+  "services/exchangeMarketMakerOptimizer.js": {
+    "impl": "features/exchange/domain/exchangeMarketMakerOptimizer.js",
+    "public": "features/exchange/optimizer.js",
+    "exports": [
+      "marketMakerHardLoss",
+      "marketMakerReachableRisk",
+      "optimizeMarketMakerQuotes"
+    ]
+  }
+}

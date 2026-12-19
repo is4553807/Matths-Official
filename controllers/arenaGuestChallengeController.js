@@ -24,7 +24,7 @@ const {
   startGuestAttempt,
   submitGuestEvidence,
 } = require("../services/arenaGuestChallengeService");
-const { discardArenaEvidenceFiles } = require("../services/arenaMatchEvidenceService");
+const { discardArenaEvidenceFiles } = require("../features/anti-cheat/arenaEvidence");
 
 function cookieHeader(req) {
   return req.headers?.cookie || "";

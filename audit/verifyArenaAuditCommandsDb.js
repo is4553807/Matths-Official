@@ -5,7 +5,7 @@ const crypto = require("node:crypto");
 const oid = () => new mongoose.Types.ObjectId();
 let prepareHook = async () => {};
 require("../services/fileStorageService").destroyStoredAsset = async () => {};
-require("../services/arenaMatchEvidenceService").buildEvidenceFiles = async () => {
+require("../features/anti-cheat/arenaEvidence").buildEvidenceFiles = async () => {
   await prepareHook();
   return [{ originalName: "fixture.png", storedName: "fixture.png", mimeType: "image/png", sizeBytes: 1,
     sha256: "a".repeat(64), storageProvider: "PURGED", storagePurpose: "USER_ARENA_EVIDENCE" }];
@@ -13,7 +13,7 @@ require("../services/arenaMatchEvidenceService").buildEvidenceFiles = async () =
 const M = require("../models/goatArenaModel");
 const { ArenaNativeCommandReceipt } = require("../models/arenaDeliveryModel");
 const { lockArenaQuestionCompletion } = require("../services/arenaQuestionCompletionService");
-const { saveInlineSolutionBoard } = require("../services/arenaInlineSolutionBoardService");
+const { saveInlineSolutionBoard } = require("../features/anti-cheat/solutionBoards");
 const { advanceArenaMatchQuestion } = require("../services/arenaMatchAttemptService");
 const { arenaNativeMutation } = require("../middleware/arenaNativeMutation");
 const { purgeArenaUserData } = require("../services/accountDeletionService");

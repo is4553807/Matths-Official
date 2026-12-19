@@ -9,7 +9,7 @@ const {
 } = require("../services/adminOperationsGuideService");
 const {
   PRIVATE_MOCK_FORM_SCHEDULES,
-} = require("../services/privateMockExamService");
+} = require("../features/weekly-mock/exams");
 const {
   ARENA_PROBLEM_DIFFICULTY_TIERS,
   availableArenaProblemTypes,

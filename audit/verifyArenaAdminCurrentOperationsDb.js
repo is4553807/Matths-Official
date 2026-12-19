@@ -11,8 +11,8 @@ const {
 const {
   getAdminArenaV2Audit,
   getAdminArenaV2Overview,
-  reviewNormalRecordIntegrity,
 } = require("../services/adminArenaV2Service");
+const { reviewNormalRecordIntegrity } = require("../features/anti-cheat/normalRecordReview");
 
 const now = new Date("2026-10-11T03:00:00.000Z");
 

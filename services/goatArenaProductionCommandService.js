@@ -21,7 +21,7 @@ const {
 const {
   assertInlineSolutionBoard,
   promoteInlineSolutionBoards,
-} = require("./arenaInlineSolutionBoardService");
+} = require("../features/anti-cheat/solutionBoards");
 
 /**
  * iPad GOAT Arena 경기 명령 어댑터.

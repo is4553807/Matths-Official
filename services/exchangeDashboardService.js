@@ -1,7 +1,7 @@
 const mongoose = require("mongoose");
 const { ExchangeAccount, ExchangeMarket, ExchangeOrder, ExchangePosition, ExchangeTrade, ExchangeWallet } = require("../models/exchangeModel");
 const { TP_SCALE, collateral } = require("./exchangeTradingService");
-const { EXCHANGE_WALLET_ID, initialBalance } = require("./exchangeFees");
+const { EXCHANGE_WALLET_ID, initialBalance } = require("../features/exchange/fees");
 const { marketView, orderView } = require("./exchangeService");
 const { isPublicMarket } = require("./exchangeAccessService");
 const { submittedBots } = require("./exchangeScenarioService");

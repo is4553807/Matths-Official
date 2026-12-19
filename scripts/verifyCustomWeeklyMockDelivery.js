@@ -16,7 +16,7 @@ require("../services/emailService").sendEmail = async () => ({ delivered: false 
 require("../services/fileStorageService").signedStoredAssetUrl = async () => "https://fixture.invalid/problem.pdf";
 
 const { User, ArchiveItem, PrivateMockExam, PrivateMockExamAttempt } = require("../models/matthsModel");
-const servicePath = require.resolve("../services/privateMockExamService");
+const servicePath = require.resolve("../features/weekly-mock/exams");
 let service = require(servicePath);
 
 async function main() {
@@ -50,6 +50,7 @@ async function main() {
 
     // A fresh server must not normalize the extended CUSTOM close back to release + 100m.
     delete require.cache[servicePath];
+    delete require.cache[require.resolve("../features/weekly-mock/application/privateMockExamService")];
     service = require(servicePath);
     await service.processPrivateMockSchedule(startedAt);
     assert.equal((await PrivateMockExam.findById(exam._id).lean()).closeAt.toISOString(), expectedDeadline.toISOString());

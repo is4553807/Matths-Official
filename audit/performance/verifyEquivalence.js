@@ -34,8 +34,8 @@ async function same(label, original, optimized) {
 async function main() {
   const originalMath = load("services/mathMapService.js", true, ["buildStudentMap", "buildGraph", "buildStudentRecommendation"]);
   const optimizedMath = load("services/mathMapService.js", false, ["buildStudentMap", "buildGraph", "buildStudentRecommendation"]);
-  const originalWeekly = load("services/weeklyMockInsightService.js", true);
-  const optimizedWeekly = load("services/weeklyMockInsightService.js", false, ["getScopeInsights"]);
+  const originalWeekly = load("features/weekly-mock/application/weeklyMockInsightService.js", true);
+  const optimizedWeekly = load("features/weekly-mock/application/weeklyMockInsightService.js", false, ["getScopeInsights"]);
   const originalLifecycle = load("services/userLifecycleService.js", true);
   const optimizedLifecycle = load("services/userLifecycleService.js", false);
   const originalWrong = load("services/wrongNoteService.js", true, ["formatKoreanDate", "isSameOrBeforeToday"]);

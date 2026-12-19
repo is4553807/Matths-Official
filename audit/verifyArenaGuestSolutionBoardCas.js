@@ -87,7 +87,7 @@ install("../services/arenaAsyncCompetitiveService", {
   exactSourceRates() { return []; },
   performanceForAttempt() { return {}; },
 });
-install("../services/arenaMatchEvidenceService", {
+install("../features/anti-cheat/arenaEvidence", {
   async buildEvidenceFiles([file]) {
     const prepared = { ...file.prepared };
     activeHarness.liveAssets.add(prepared.cloudPublicId);
