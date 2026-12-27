@@ -1,14 +1,15 @@
 const fs = require("fs");
 const path = require("path");
 const yaml = require("js-yaml");
+const { CURRICULUM_OPTIONS, DEFAULT_CURRICULUM_ID } = require("../constants/curricula");
+const { resolveUserCurriculumId } = require("./userCurriculumService");
 
 const CURRICULUM_DIRECTORY = path.resolve(
   __dirname,
   "..",
   "curriculum_folder"
 );
-let cachedCurriculum = null;
-let cachedCurriculumSignature = null;
+const curriculumCache = new Map();
 
 const CATEGORY_DEFINITIONS = [
   {
@@ -69,11 +70,15 @@ const COURSE_ORDER = new Map(
 const AVAILABILITY_POLICY_REVISION = 2;
 const AVAILABLE_COURSE_IDS = new Set(COURSE_ORDER.keys());
 
-function isCourseAvailable(courseId) {
+function isCourseAvailable(courseId, curriculumId = DEFAULT_CURRICULUM_ID) {
+  if (curriculumId !== DEFAULT_CURRICULUM_ID) {
+    return loadCurriculum(curriculumId).courses.some((course) =>
+      course.id === String(courseId || "") && !course.developmentLocked);
+  }
   return AVAILABLE_COURSE_IDS.has(String(courseId || ""));
 }
 
-function curriculumFileNames() {
+function curriculumFileNames(curriculumId) {
   if (!fs.existsSync(CURRICULUM_DIRECTORY)) {
     throw new Error(
       `교육과정 폴더를 찾을 수 없습니다: ${CURRICULUM_DIRECTORY}`
@@ -82,10 +87,12 @@ function curriculumFileNames() {
 
   const fileNames = fs
     .readdirSync(CURRICULUM_DIRECTORY)
-    .filter((fileName) => /^kr-2022-.*\.ya?ml$/i.test(fileName))
+    .filter((fileName) => /\.ya?ml$/i.test(fileName) &&
+      (fileName.startsWith(`${curriculumId}-`) ||
+        fileName.replace(/\.ya?ml$/i, "") === curriculumId))
     .sort((left, right) => left.localeCompare(right, "en"));
 
-  if (!fileNames.length) {
+  if (!fileNames.length && curriculumId === DEFAULT_CURRICULUM_ID) {
     throw new Error("불러올 2022 개정 수학과 교육과정 YAML이 없습니다.");
   }
 
@@ -188,7 +195,9 @@ function normalizeCourse(course, document, fileName) {
     ),
     units,
     sourceFile: fileName,
-    developmentLocked: !isCourseAvailable(course.id),
+    developmentLocked: (document.curriculum?.id || DEFAULT_CURRICULUM_ID) === DEFAULT_CURRICULUM_ID
+      ? !isCourseAvailable(course.id)
+      : course.developmentLocked === true,
   };
 }
 
@@ -199,22 +208,24 @@ function groupCoursesByCategory(courses) {
   })).filter((category) => category.courses.length > 0);
 }
 
-function loadCurriculum() {
+function loadCurriculum(curriculumId = DEFAULT_CURRICULUM_ID) {
+  curriculumId = resolveUserCurriculumId({ curriculumId });
+  const cached = curriculumCache.get(curriculumId);
   if (
-    cachedCurriculum &&
+    cached &&
     process.env.NODE_ENV === "production"
   ) {
-    return cachedCurriculum;
+    return cached.data;
   }
 
-  const fileNames = curriculumFileNames();
+  const fileNames = curriculumFileNames(curriculumId);
   const signature = curriculumSignature(fileNames);
 
   if (
-    cachedCurriculum &&
-    cachedCurriculumSignature === signature
+    cached &&
+    cached.signature === signature
   ) {
-    return cachedCurriculum;
+    return cached.data;
   }
 
   const documents = readCurriculumDocuments(fileNames);
@@ -222,6 +233,12 @@ function loadCurriculum() {
   const courses = [];
 
   for (const { fileName, document } of documents) {
+    if (document.curriculum?.id && document.curriculum.id !== curriculumId) {
+      throw new Error(`${fileName}의 커리큘럼 ID가 ${curriculumId}와 일치하지 않습니다.`);
+    }
+    if (curriculumId !== DEFAULT_CURRICULUM_ID && !document.curriculum?.id) {
+      throw new Error(`${fileName}에 커리큘럼 ID가 없습니다.`);
+    }
     for (const rawCourse of document.courses) {
       const course = normalizeCourse(rawCourse, document, fileName);
 
@@ -250,7 +267,8 @@ function loadCurriculum() {
     );
   });
 
-  const baseDocument = documents[0].document;
+  const baseDocument = documents[0]?.document || {};
+  const curriculumOption = CURRICULUM_OPTIONS.find(({ id }) => id === curriculumId);
   const categories = groupCoursesByCategory(courses);
   const totalUnits = courses.reduce(
     (total, course) => total + course.units.length,
@@ -261,15 +279,17 @@ function loadCurriculum() {
     0
   );
 
-  cachedCurriculum = {
+  const curriculumData = {
     schemaVersion: 1,
     availabilityPolicyRevision: AVAILABILITY_POLICY_REVISION,
     curriculum: {
       ...(baseDocument.curriculum || {}),
-      id: baseDocument.curriculum?.id || "kr-2022",
-      title: baseDocument.curriculum?.title || "2022 개정 교육과정",
+      id: curriculumId,
+      title: baseDocument.curriculum?.title || curriculumOption.label,
+      label: curriculumOption.label,
+      contentStatus: courses.some((course) => !course.developmentLocked) ? "ready" : "preparing",
     },
-    grade: {
+    grade: curriculumId === DEFAULT_CURRICULUM_ID ? {
       id: "high-school",
       title: "고등학교 수학 전 과정",
       levels: [
@@ -278,12 +298,12 @@ function loadCurriculum() {
         { schoolGrade: 12, title: "고등학교 3학년", type: "school-defined" },
         { schoolGrade: 13, title: "N수생", type: "school-defined" },
       ],
-    },
-    coursePlacementPolicy: {
+    } : baseDocument.grade || {},
+    coursePlacementPolicy: curriculumId === DEFAULT_CURRICULUM_ID ? {
       type: "school-defined",
       description:
         "공통수학1·2 이후 선택 과목의 실제 개설 학년과 학기는 학교 교육과정과 학생의 진로 선택에 따라 달라질 수 있습니다.",
-    },
+    } : baseDocument.coursePlacementPolicy || {},
     categories,
     courses,
     catalogStats: {
@@ -294,14 +314,13 @@ function loadCurriculum() {
     },
     sourceFiles: documents.map(({ fileName }) => fileName),
   };
-  cachedCurriculumSignature = signature;
+  curriculumCache.set(curriculumId, { data: curriculumData, signature });
 
-  return cachedCurriculum;
+  return curriculumData;
 }
 
 function clearCurriculumCache() {
-  cachedCurriculum = null;
-  cachedCurriculumSignature = null;
+  curriculumCache.clear();
 }
 
 function conceptKey(courseId, unitId, conceptId) {

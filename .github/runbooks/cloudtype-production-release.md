@@ -6,7 +6,9 @@
 
 - 저장소: `is4553807/Matths-Official`
 - 브랜치: `main`
-- 앱 이름: `matths`
+- Cloudtype owner/project: `@matths/matths`
+- 운영 stage: `main`
+- 기존 운영 앱 이름: `matths-official`
 - 공개 연락처: `support@matths.kr`
 - 공개 URL: `https://www.matths.kr` (`https://matths.kr`에서 자동 이동)
 - 학생 URL: `https://app.matths.kr`
@@ -28,7 +30,7 @@ Variables:
 
 - `CLOUDTYPE_PROJECT`: Cloudtype의 project 이름
 - `CLOUDTYPE_STAGE`: 운영 stage 이름
-- `CLOUDTYPE_APP`: 기존 운영 app 이름. 현재 명세상 `matths`
+- `CLOUDTYPE_APP`: 기존 운영 app 이름. 현재 운영 콘솔 기준 `matths-official`
 - `CLOUDTYPE_SOURCE_BRANCH`: Cloudtype 콘솔에서 직접 확인한 연결 브랜치. 반드시 `main`
 
 API key, OAuth token, Apple private key는 이 문서·이슈·PR·workflow input·터미널 출력에 붙이지 않는다.
@@ -87,6 +89,12 @@ Cloudflare DNS에서 네 서브도메인은 Cloudtype이 안내한 CNAME 대상�
    - 성공한 source SHA와 workflow URL을 step summary에 기록
 
 배포 webhook은 기존 앱 설정을 다시 배포한다. 따라서 `CLOUDTYPE_SOURCE_BRANCH=main` 변수만 등록하는 것으로 충분하지 않으며, 콘솔의 실제 연결 브랜치가 `main`인지 사람이 먼저 확인해야 한다.
+
+GitHub production Environment의 API key/variables가 아직 설정되지 않은 경우에는
+전체 launch 검사와 격리 DB 검사를 로컬에서 완료한 뒤 기존 Cloudtype 운영 콘솔에서
+연결된 `main`의 검증된 커밋을 수동 배포한다. 새 앱을 만들지 않는다. 배포 전 적용 중인
+커밋을 롤백 기준으로 기록하고, 배포 후 콘솔의 Applied 커밋과 GitHub `main`의 SHA를
+대조한 다음 아래 공개 스모크와 로그인 후 화면 검증을 수행한다.
 
 ## 로컬 운영 스모크
 

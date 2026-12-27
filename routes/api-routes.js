@@ -164,6 +164,7 @@ router.post(
   registrationRateLimit,
   apiController.register
 );
+router.get("/auth/curricula", apiController.registrationCurricula);
 router.post(
   "/auth/verify-email/resend",
   registrationIpRateLimit,

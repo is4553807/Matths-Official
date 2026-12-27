@@ -1,4 +1,5 @@
 const apiController = require("./apiController");
+const { DEFAULT_CURRICULUM_ID } = require("../constants/curricula");
 const {
   exchangeAppleIdentity,
 } = require("../services/appleAuthService");
@@ -45,6 +46,7 @@ function fallbackAuthResponse(user, { issuedAtSeconds } = {}) {
       realName: user.realName || "",
       email: user.email,
       role: user.role || "student",
+      curriculumId: user.curriculumId || DEFAULT_CURRICULUM_ID,
       schoolGrade: user.schoolGrade,
       educationStatus:
         user.educationStatus ||

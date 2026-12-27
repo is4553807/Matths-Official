@@ -41,7 +41,9 @@ function combinedText(directory) {
     .join("\n");
 }
 
-assert.deepEqual(markdownFiles(koreanDirectory), expectedFiles);
+// Architecture notes are maintained alongside the translated product manual.
+const supplementalKoreanFiles = ["architecture-refactor.md", "refactor-validation.md"];
+assert.deepEqual(markdownFiles(koreanDirectory), [...expectedFiles, ...supplementalKoreanFiles].sort());
 assert.deepEqual(markdownFiles(englishDirectory), expectedFiles);
 
 const korean = combinedText(koreanDirectory);

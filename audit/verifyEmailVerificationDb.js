@@ -136,6 +136,7 @@ async function main() {
           realName: "웹가입학생", name: "웹가입학생", email: "verification-web@test.invalid",
           password: "Password123", passwordConfirm: "Password123", birthDate: "1990-01-01",
           schoolGrade: "15", termsAccepted: "on",
+          curriculumId: "kr-2022",
         }),
       });
       assert.equal(signup.status, 202, await signup.text());

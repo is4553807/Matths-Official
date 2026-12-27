@@ -34,9 +34,9 @@
       : courseList.length
         ? [{
             id: "all",
-            title: "고등학교 수학",
+            title: data.curriculum.title || "수학 교육과정",
             englishTitle: "HIGH SCHOOL MATHEMATICS",
-            description: "2022 개정 교육과정의 고등학교 수학 과목입니다.",
+            description: "선택한 커리큘럼의 수학 과목입니다.",
             courses: courseList,
           }]
         : [];
@@ -65,11 +65,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="2022 개정 고등학교 수학의 공통 과목과 선택과목, 나의 학습 진도를 확인합니다."
+      content="선택한 커리큘럼의 수학 과목과 나의 학습 진도를 확인합니다."
     />
     <title>내 교육과정 | Matths</title>
     <link rel="stylesheet" href="/css/main.css" />
     <link rel="stylesheet" href="/css/log-curriculum.css" />
+    <link rel="stylesheet" href="/css/curriculum-status.css" />
     <link rel="stylesheet" href="/css/onboarding-tutorial.css" />
     <script src="/js/main.js" defer></script>
     <script src="/js/onboarding-tutorial.js" defer></script>
@@ -110,7 +111,7 @@
               <span></span><span></span><span></span>
             </button>
             <div>
-              <p>2022 개정 교육과정 · <%= gradeLabel %></p>
+              <p><%= data.curriculum.label || data.curriculum.title || "내 교육과정" %> · <%= gradeLabel %></p>
               <h1><%= displayName %>님의 수학 교육과정</h1>
             </div>
           </div>
@@ -119,21 +120,26 @@
           </a>
         </header>
 
+        <%- include("partials/curriculum-status", { curriculum: data.curriculum }) %>
+        <% if (data.curriculum?.contentStatus !== "preparing") { %>
         <section class="curriculum-welcome" data-tutorial-target="curriculum-overview">
           <div class="welcome-copy">
             <span class="welcome-label">
-              <%= data.curriculum.title || "2022 개정 교육과정" %>
-              · 고등학교 수학 전 과정
+              <%= data.curriculum.title || "내 교육과정" %>
             </span>
             <h2>
-              공통수학부터 선택과목까지,
+              <%= !data.curriculum.id || data.curriculum.id === "kr-2022" ? "공통수학부터 선택과목까지," : "선택한 커리큘럼에서," %>
               <strong>내가 배울 과목을 골라</strong>
               확인하세요.
             </h2>
             <p>
+              <% if (!data.curriculum.id || data.curriculum.id === "kr-2022") { %>
               고1은 공통수학1·2를 공통으로 학습합니다. 이후 과목은
               일반 선택, 진로 선택, 융합 선택으로 나뉘며 실제 개설
               학년과 학기는 학교마다 다를 수 있습니다.
+              <% } else { %>
+              선택한 커리큘럼의 과목과 단원을 확인하고, 나의 진도에 맞춰 학습을 이어가세요.
+              <% } %>
             </p>
 
             <% if (nextConcept) { %>
@@ -281,7 +287,7 @@
                 </header>
 
                 <% if (course.developmentLocked) { %>
-                  <div class="course-development-panel"><strong>현재 준비 중인 과목입니다.</strong><span>공통수학, 대수, 확률과 통계, 미적분Ⅰ부터 먼저 이용할 수 있습니다.</span></div>
+                  <div class="course-development-panel"><strong>현재 준비 중인 과목입니다.</strong><span>제공 중인 다른 과목을 먼저 확인해 주세요.</span></div>
                 <% } else { %>
                 <div class="curriculum-unit-list">
                   <% course.units.forEach((unit, unitIndex) => {
@@ -436,6 +442,7 @@
           </section>
         <% } %>
 
+        <% } %>
       </main>
     </div>
   <%- include("partials/onboarding-tutorial", { page: "log-curriculum" }) %>

@@ -262,9 +262,11 @@ async function main() {
   const studentRegistration = await post("/student/register", {
     realName: "애플 신규 학생", name: "애플신규학생", email: studentEmail,
     birthDate: "1990-01-01", schoolGrade: "15", termsAccepted: "on",
+    curriculumId: "ap-calculus-bc",
   }, studentSignup.sid);
   assert.equal(studentRegistration.status, 202, await studentRegistration.text());
   const registeredStudent = await User.findOne({ email: studentEmail });
+  assert.equal(registeredStudent.curriculumId, "ap-calculus-bc");
   assert.ok(registeredStudent.emailVerificationRequiredAt);
   assert.equal(registeredStudent.emailVerifiedAt, null);
   const pendingStudentLogin = await apple("student", studentEmail);

@@ -1,5 +1,8 @@
 const { randomUUID } = require("node:crypto");
 const mongoose = require("mongoose");
+const { CURRICULUM_OPTIONS } = require("../constants/curricula");
+const { validateCurriculumSelection } = require("../services/registrationCurriculumService");
+const { resolveUserCurriculumId } = require("../services/userCurriculumService");
 const {
   User,
   ConceptProgress,
@@ -631,6 +634,7 @@ exports.registerPage = async (
     return res.render("register", {
       schoolRegions,
       universities: getUniversitySelectData(),
+      curriculumOptions: CURRICULUM_OPTIONS,
       socialRegistration,
       arenaGuestRegistrationClaim,
       error: null,
@@ -639,6 +643,7 @@ exports.registerPage = async (
         birthDate: "",
         name: arenaGuestRegistrationClaim?.nickname || socialRegistration?.displayName || "",
         email: socialRegistration?.email || "",
+        curriculumId: "",
         schoolGrade: 10,
         schoolRegion: "",
         schoolCode: "",
@@ -3828,11 +3833,10 @@ function getRequestProfileAvatar(req) {
 }
 
 function getRequestDashboardTutorial(req) {
-  return dashboardTutorialView(
-    req.authenticatedUser?.preferences ||
-      req.session?.user?.preferences ||
-      {}
-  );
+  const user = req.authenticatedUser || req.session?.user;
+  const tutorial = dashboardTutorialView(user?.preferences || {});
+  // The current tour describes Korean-only learning and assessment features.
+  return { ...tutorial, shouldAutoStart: resolveUserCurriculumId(user) === "kr-2022" && tutorial.shouldAutoStart };
 }
 
 exports.main = async (req, res, next) => {
@@ -5265,7 +5269,7 @@ exports.unitLearning = async (
   next
 ) => {
   try {
-    if (!isCourseAvailable(req.params.courseId)) {
+    if (!isCourseAvailable(req.params.courseId, resolveUserCurriculumId(req.authenticatedUser || req.session.user))) {
       const error = new Error("현재 준비 중인 과목입니다. 제공이 시작되면 안내하겠습니다.");
       error.status = 423;
       error.code = "COURSE_IN_DEVELOPMENT";
@@ -5400,6 +5404,7 @@ function renderRegisterError(res, status, error, oldInput = {}) {
     return res.status(status).render("register", {
         schoolRegions: getSchoolSelectData(),
         universities: getUniversitySelectData(),
+        curriculumOptions: CURRICULUM_OPTIONS,
         socialRegistration:
           res.locals.socialRegistration || null,
         arenaGuestRegistrationClaim:
@@ -5410,6 +5415,7 @@ function renderRegisterError(res, status, error, oldInput = {}) {
             birthDate: "",
             name: "",
             email: "",
+            curriculumId: "",
             schoolGrade: 10,
             schoolRegion: "",
             schoolCode: "",
@@ -5516,6 +5522,9 @@ exports.register = async (req, res, next) => {
             birthDate: birthDateInput,
             name,
             email,
+            curriculumId: typeof req.body.curriculumId === "string"
+              ? req.body.curriculumId.trim()
+              : "",
             schoolGrade,
             schoolRegion,
             schoolCode,
@@ -5523,6 +5532,13 @@ exports.register = async (req, res, next) => {
             universityCode,
             overseasUniversityName,
         };
+
+        const curriculumSelection = validateCurriculumSelection(req.body.curriculumId);
+        if (!curriculumSelection.valid) {
+            return renderRegisterError(
+                res, 400, curriculumSelection.message, oldInput
+            );
+        }
 
         if (
             !realName ||
@@ -5876,6 +5892,7 @@ exports.register = async (req, res, next) => {
               nicknameKey(name),
             email,
             role: "student",
+            curriculumId: curriculumSelection.curriculumId,
             birthDate,
             ...(selectedSchool
                 ? {
@@ -7139,6 +7156,7 @@ exports.loggedCurriculumPage = async (req, res, next) => {
       req.session.user.id
     );
 
+    res.set("Cache-Control", "private, no-store");
     return res.render("log-curriculum", {
       user: req.session.user,
       learningData,

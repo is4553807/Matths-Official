@@ -14,6 +14,8 @@ const {
 const {
     accountPlanView,
 } = require("./accountPlanService");
+const { DEFAULT_CURRICULUM_ID } = require("../constants/curricula");
+const { curriculumScopeFilter, resolveUserCurriculumId } = require("./userCurriculumService");
 
 const {
     loadCurriculum,
@@ -49,9 +51,7 @@ const PUBLISHED_LESSON_CACHE_TTL_MS = Math.max(
             .DASHBOARD_LESSON_CACHE_TTL_MS
     ) || 60_000
 );
-let publishedLessonCache = null;
-let publishedLessonCacheExpiresAt = 0;
-let publishedLessonQuery = null;
+const publishedLessonCache = new Map();
 const DASHBOARD_ANNOUNCEMENT_CACHE_TTL_MS = Math.max(
     5_000,
     Number(
@@ -76,41 +76,21 @@ const ERROR_LABELS = {
 async function getPublishedLessons(
     curriculumId
 ) {
-    if (
-        publishedLessonCache &&
-        publishedLessonCacheExpiresAt >
-            Date.now()
-    ) {
-        return publishedLessonCache;
-    }
-
-    if (publishedLessonQuery) {
-        return publishedLessonQuery;
-    }
-
-    publishedLessonQuery =
-        ConceptLesson.find({
-            curriculumId,
-            isPublished: true,
+    const cached = publishedLessonCache.get(curriculumId);
+    if (cached?.lessons && cached.expiresAt > Date.now()) return cached.lessons;
+    if (cached?.query) return cached.query;
+    const entry = { lessons: null, expiresAt: 0, query: null };
+    entry.query = ConceptLesson.find({ curriculumId, isPublished: true })
+        .select("courseId unitId conceptId estimatedMinutes steps.title dashboardPreview")
+        .lean()
+        .then((lessons) => {
+            entry.lessons = lessons;
+            entry.expiresAt = Date.now() + PUBLISHED_LESSON_CACHE_TTL_MS;
+            return lessons;
         })
-            .select(
-                "courseId unitId conceptId estimatedMinutes steps.title dashboardPreview"
-            )
-            .lean()
-            .then((lessons) => {
-                publishedLessonCache =
-                    lessons;
-                publishedLessonCacheExpiresAt =
-                    Date.now() +
-                    PUBLISHED_LESSON_CACHE_TTL_MS;
-                return lessons;
-            })
-            .finally(() => {
-                publishedLessonQuery =
-                    null;
-            });
-
-    return publishedLessonQuery;
+        .finally(() => { entry.query = null; });
+    publishedLessonCache.set(curriculumId, entry);
+    return entry.query;
 }
 
 async function getDashboardAnnouncements(
@@ -259,7 +239,8 @@ async function getDashboardNotificationData(
 }
 
 async function getDashboardWrongAttemptData(
-    userId
+    userId,
+    curriculumId
 ) {
     const [result = {}] =
         await ProblemAttempt.aggregate([
@@ -267,6 +248,7 @@ async function getDashboardWrongAttemptData(
                 $match: {
                     userId,
                     isCorrect: false,
+                    ...curriculumScopeFilter(curriculumId),
                 },
             },
             {
@@ -311,14 +293,10 @@ async function getDashboardWrongAttemptData(
                                 },
                                 pipeline: [
                                     {
-                                        $match: {
-                                            $expr: {
-                                                $eq: [
-                                                    "$_id",
-                                                    "$$problemId",
-                                                ],
-                                            },
-                                        },
+                                        $match: { $and: [
+                                            { $expr: { $eq: ["$_id", "$$problemId"] } },
+                                            curriculumScopeFilter(curriculumId),
+                                        ] },
                                     },
                                     {
                                         $project: {
@@ -520,6 +498,7 @@ function mergeActivityRows(rowGroups) {
 
 async function getLearningActivityRows({
     userId,
+    curriculumId,
     start,
     end,
 }) {
@@ -544,6 +523,7 @@ async function getLearningActivityRows({
                 $match: {
                     userId,
                     submittedAt: dateRange,
+                    ...curriculumScopeFilter(curriculumId),
                 },
             },
             {
@@ -599,6 +579,7 @@ async function getLearningActivityRows({
                 $match: {
                     userId,
                     submittedAt: dateRange,
+                    ...curriculumScopeFilter(curriculumId),
                     status: {
                         $in: [
                             "correct",
@@ -648,6 +629,7 @@ async function getLearningActivityRows({
                 $match: {
                     userId,
                     submittedAt: dateRange,
+                    ...curriculumScopeFilter(curriculumId),
                     status: {
                         $in: [
                             "submitted",
@@ -687,6 +669,7 @@ async function getLearningActivityRows({
                 $match: {
                     userId,
                     submittedAt: dateRange,
+                    ...curriculumScopeFilter(curriculumId),
                     status: {
                         $in: [
                             "submitted",
@@ -874,7 +857,8 @@ async function getDashboardData(
         throw error;
     }
 
-    const curriculumData = loadCurriculum();
+    const curriculumId = resolveUserCurriculumId(user);
+    const curriculumData = loadCurriculum(curriculumId);
     const curriculumIndex =
         createCurriculumIndex(curriculumData);
 
@@ -893,8 +877,8 @@ async function getDashboardData(
     const dashboardNow = new Date(now);
 
     const [
-        progressDocuments,
-        lessons,
+        allProgressDocuments,
+        allLessons,
         dailyPlan,
         activityByDate,
         wrongAttemptData,
@@ -906,25 +890,22 @@ async function getDashboardData(
     ] = await Promise.all([
         ConceptProgress.find({
             userId: user._id,
-            curriculumId:
-                curriculumData.curriculum?.id ||
-                "kr-2022",
+            ...curriculumScopeFilter(curriculumId),
         })
             .sort({ lastStudiedAt: -1 })
             .lean(),
 
-        getPublishedLessons(
-            curriculumData.curriculum?.id ||
-                "kr-2022"
-        ),
+        getPublishedLessons(curriculumId),
 
         DailyPlan.findOne({
             userId: user._id,
             dateKey: todayKey,
+            ...curriculumScopeFilter(curriculumId),
         }).lean(),
 
         getLearningActivityRows({
             userId: user._id,
+            curriculumId,
             start: aggregateStart,
             end: new Date(
                 koreanDateKeyToUtc(todayKey)
@@ -933,13 +914,15 @@ async function getDashboardData(
         }),
 
         getDashboardWrongAttemptData(
-            user._id
+            user._id,
+            curriculumId
         ),
 
         AssessmentAttempt.find({
             userId: user._id,
             status: "submitted",
             passed: true,
+            ...curriculumScopeFilter(curriculumId),
         })
             .select(
                 "scopeType courseId unitId subunitId passed scorePercent"
@@ -960,6 +943,11 @@ async function getDashboardData(
             now: dashboardNow,
         }),
     ]);
+    const inSelectedCatalog = (row) => curriculumIndex.has(
+        [row.courseId, row.unitId, row.conceptId].join("/")
+    );
+    const progressDocuments = allProgressDocuments.filter(inSelectedCatalog);
+    const lessons = allLessons.filter(inSelectedCatalog);
     const {
         directNotifications,
         dashboardUrgentNotifications,
@@ -984,14 +972,11 @@ async function getDashboardData(
     const progressMap =
         createProgressMap(progressDocuments);
 
-    const learningData =
-        applyAssessmentGatesToLearningData(
-            buildLearningViewModel(
-                curriculumData,
-                progressMap
-            ),
-            assessmentAttempts
-        );
+    const learningData = buildLearningViewModel(curriculumData, progressMap);
+    // Assessment definitions currently describe the Korean curriculum only.
+    if (curriculumId === DEFAULT_CURRICULUM_ID) {
+        applyAssessmentGatesToLearningData(learningData, assessmentAttempts);
+    }
 
     const currentProgress =
         progressDocuments.find(
@@ -1268,7 +1253,7 @@ async function getDashboardData(
         }));
 
     const recentWrongAnswers =
-        recentWrongAttempts.map((attempt) => ({
+        recentWrongAttempts.filter(inSelectedCatalog).map((attempt) => ({
             id: String(attempt._id),
 
             score:
@@ -1310,11 +1295,11 @@ async function getDashboardData(
 
     const coachSituation =
         "study_prompt";
-    const coach = getCoachView({
+    const coach = curriculumId === DEFAULT_CURRICULUM_ID ? getCoachView({
         mode: coachMode,
         situation: coachSituation,
         random: true,
-    });
+    }) : { mode: coachMode, message: null };
 
     const notifications = [
         ...directNotifications.map(
@@ -1353,6 +1338,7 @@ async function getDashboardData(
                 user.realName || "",
             role:
                 user.role || "student",
+            curriculumId,
             schoolGrade: user.schoolGrade,
             school: user.school,
             currentStreak:
@@ -1361,6 +1347,7 @@ async function getDashboardData(
                 academyPlan.active,
         },
 
+        curriculum: curriculumData.curriculum,
         currentLearning,
         todayPlan,
         coach,

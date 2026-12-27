@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+const { CURRICULUM_IDS, DEFAULT_CURRICULUM_ID } = require("../constants/curricula");
 const {
   ARENA_PROFILE_AVATAR_CODES,
   DEFAULT_ARENA_PROFILE_AVATAR_CODE,
@@ -334,6 +335,14 @@ const userSchema = new Schema(
         "test",
       ],
       default: "student",
+    },
+
+    curriculumId: {
+      type: String,
+      enum: CURRICULUM_IDS,
+      required: true,
+      trim: true,
+      default: DEFAULT_CURRICULUM_ID,
     },
 
     /* 현재 서비스의 단일 계정 플랜입니다. 관리자 권한은 플랜과 분리합니다. */
@@ -3086,6 +3095,7 @@ const dailyTaskSchema = new Schema({
 
 const dailyPlanSchema = new Schema(
     {
+        curriculumId: { type: String, enum: CURRICULUM_IDS, default: DEFAULT_CURRICULUM_ID },
         userId: {
             type: Schema.Types.ObjectId,
             ref: "User",
@@ -3285,6 +3295,7 @@ authRequestLimitBucketSchema.index(
 const quickPracticeAttemptSchema =
     new Schema(
         {
+            curriculumId: { type: String, enum: CURRICULUM_IDS, default: DEFAULT_CURRICULUM_ID },
             userId: {
                 type: Schema.Types.ObjectId,
                 ref: "User",
@@ -5230,6 +5241,7 @@ const privateMockUploadReminderSchema =
 const privateMockExamAttemptSchema =
     new Schema(
         {
+            curriculumId: { type: String, enum: CURRICULUM_IDS, default: DEFAULT_CURRICULUM_ID },
             exchangeMmrGrade: { type: Number, min: 1, max: 9 },
             source: { type: String, enum: ["HUMAN"] },
             // Synthetic academy-demo responses never participate in live ranking.

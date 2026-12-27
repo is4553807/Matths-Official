@@ -7,6 +7,8 @@ const { MongoMemoryReplSet } = require("mongodb-memory-server-core");
 
 const repositoryRoot = path.resolve(__dirname, "..");
 const defaultTargets = [
+  { target: "audit/verifyRegistrationCurriculaDb.js", dropAfter: true },
+  { target: "audit/verifyDashboardCurriculaDb.js", dropAfter: true },
   { target: "scripts/verifyAccountDeletionDb.js", dropAfter: true },
   { target: "audit/verifyRefundRejectionDb.js", dropAfter: true },
   { target: "audit/verifyPricingEntitlementDb.js", dropAfter: true },

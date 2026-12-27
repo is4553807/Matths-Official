@@ -125,6 +125,10 @@
     typeof user !== "undefined"
       ? user
       : null;
+  const selectedCurriculumId = navigationData.curriculum?.id || navigationUser?.curriculumId || "kr-2022";
+  const koreanOnlyLearningItems = new Set([
+    "quick-practice", "assessments", "wrong-notes", "weekly-mock", "war-of-masters", "store",
+  ]);
   const showAcademyNavigation =
     typeof academyMembershipAvailable !== "undefined"
       ? academyMembershipAvailable === true
@@ -152,7 +156,7 @@
 %>
 <nav class="side-nav" aria-label="대시보드 메뉴" data-tutorial-target="dashboard-navigation">
   <p>LEARNING</p>
-  <% dashboardNavigationItems.forEach((item) => { %>
+  <% dashboardNavigationItems.filter((item) => selectedCurriculumId === "kr-2022" || !koreanOnlyLearningItems.has(item.id)).forEach((item) => { %>
     <% const isActive = item.id === currentDashboardPage; %>
     <a
       class="<%= isActive ? 'active' : '' %>"

@@ -153,9 +153,11 @@ async function main() {
     const studentRegistered = await post("/student/register", {
       realName: "소셜 신규 학생", name: `소셜학생${crypto.randomUUID().slice(0, 6)}`,
       email: studentEmail, birthDate: "1990-01-01", schoolGrade: "15", termsAccepted: "on",
+      curriculumId: "ib-aa-hl",
     }, studentSignup.cookie);
     assert.equal(studentRegistered.status, 202, await studentRegistered.text());
     const newStudent = await User.findOne({ email: studentEmail });
+    assert.equal(newStudent.curriculumId, "ib-aa-hl");
     assert.ok(newStudent.emailVerificationRequiredAt);
     assert.equal(newStudent.emailVerifiedAt, null);
     assert.equal((await identity(studentSignup.cookie)).userRole, null);

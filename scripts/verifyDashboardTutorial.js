@@ -49,7 +49,7 @@ assert.match(
 );
 assert.match(
   controller,
-  /registrationProfile\s*=\s*\{[\s\S]*preferences:\s*\{[\s\S]*dashboardTutorialStatus: "PENDING"[\s\S]*User\.create\(\{/,
+  /registrationProfile\s*=\s*\{[\s\S]*preferences:\s*\{[\s\S]*dashboardTutorialStatus: "PENDING"[\s\S]*User\.create\((?:\{|payload\b|\[payload\])/,
   "새로 가입한 계정은 튜토리얼 대기 상태로 생성되어야 합니다."
 );
 assert.match(controller, /exports\.restartDashboardTutorial/);

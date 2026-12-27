@@ -210,10 +210,18 @@ async function main() {
       "PENDING"
     );
 
-    const body = registrationBody(started.registration.token);
+    for (const curriculumId of [null, "", "unknown", ["kr-2022"], { id: "kr-2022" }]) {
+      await rejectsCode(completeNativeSocialRegistration(
+        registrationBody(started.registration.token, { curriculumId })
+      ), "INVALID_CURRICULUM");
+    }
+    const body = registrationBody(started.registration.token, { curriculumId: "ib-ai-sl" });
     const completed = await completeNativeSocialRegistration(body);
     const replayed = await completeNativeSocialRegistration(body);
     assert.deepEqual(replayed, completed);
+    await rejectsCode(completeNativeSocialRegistration({
+      ...body, curriculumId: "ap-calculus-ab",
+    }), "NATIVE_SOCIAL_REGISTRATION_CONFLICT");
     assert.equal(completed.status, "email_verification_required");
     assert.equal(completed.code, undefined);
     await rejectsCode(
@@ -226,6 +234,7 @@ async function main() {
     const created = await User.findOne({ email: providerEmail })
       .select("+birthDate +socialAuth.kakaoId");
     assert.ok(created);
+    assert.equal(created.curriculumId, "ib-ai-sl");
     assert.equal(created.socialAuth.kakaoId, providerSubject);
     assert.equal(created.birthDate.toISOString().slice(0, 10), "2008-05-17");
     assert.equal(await User.countDocuments({ email: providerEmail }), 1);
@@ -283,6 +292,7 @@ async function main() {
     const raceUser = await User.findOne({
       email: "native-race-001@example.test",
     });
+    assert.equal(raceUser.curriculumId, "kr-2022", "omitted legacy selection defaults to Korean");
     assert.equal(
       await User.countDocuments({
         email: "native-race-001@example.test",
@@ -499,6 +509,7 @@ async function main() {
       );
     assert.equal(completedLegacy.totalStudySeconds, 4321);
     assert.equal(completedLegacy.realName, "레거시 학생");
+    assert.equal(completedLegacy.curriculumId, "kr-2022");
     assert.equal(completedLegacy.socialAuth.appleId, "apple-native-legacy-001");
     assert.equal(completedLegacy.school.code, "LEGACY-HS-001");
     assert.equal(completedLegacy.school.name, "기존 고등학교");
@@ -545,6 +556,7 @@ async function main() {
         $set: {
           role: "teacher",
           realName: "관리자 최신 이름",
+          curriculumId: "ib-aa-sl",
           name: "관리자최신닉네임",
           nameNormalized: "관리자최신닉네임",
           birthDate: new Date("1990-01-01T00:00:00.000Z"),
@@ -566,6 +578,7 @@ async function main() {
       .select("+birthDate +socialAuth.appleId");
     assert.equal(staleCompleted.role, "teacher");
     assert.equal(staleCompleted.realName, "관리자 최신 이름");
+    assert.equal(staleCompleted.curriculumId, "ib-aa-sl", "stale social completion must preserve an existing selection");
     assert.equal(staleCompleted.name, "관리자최신닉네임");
     assert.equal(staleCompleted.school.code, "ADMIN-HS-001");
     assert.equal(staleCompleted.socialAuth.appleId, "apple-native-stale-001");

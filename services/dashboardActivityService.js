@@ -1,9 +1,12 @@
 const {
+  User,
   LearningEvent,
   QuickPracticeAttempt,
   AssessmentAttempt,
   PrivateMockExamAttempt,
 } = require("../models/matthsModel");
+const { DEFAULT_CURRICULUM_ID } = require("../constants/curricula");
+const { curriculumScopeFilter, resolveUserCurriculumId } = require("./userCurriculumService");
 
 const KST_TIME_ZONE = "Asia/Seoul";
 const KST_OFFSET = "+09:00";
@@ -197,6 +200,7 @@ function countMatchingValues(
 
 function buildSupplementalActivityPipelines({
   userId,
+  curriculumId = DEFAULT_CURRICULUM_ID,
   aggregateStart,
   now,
 }) {
@@ -211,6 +215,7 @@ function buildSupplementalActivityPipelines({
         $match: {
           userId,
           submittedAt,
+          ...curriculumScopeFilter(curriculumId),
           status: {
             $in: [
               "correct",
@@ -257,6 +262,7 @@ function buildSupplementalActivityPipelines({
         $match: {
           userId,
           submittedAt,
+          ...curriculumScopeFilter(curriculumId),
           status: {
             $in: [
               "submitted",
@@ -301,6 +307,7 @@ function buildSupplementalActivityPipelines({
         $match: {
           userId,
           submittedAt,
+          ...curriculumScopeFilter(curriculumId),
           status: {
             $in: [
               "submitted",
@@ -618,6 +625,7 @@ function buildDashboardActivitySnapshot(
 
 function buildActivityPipeline({
   userId,
+  curriculumId = DEFAULT_CURRICULUM_ID,
   aggregateStart,
   now,
 }) {
@@ -625,6 +633,7 @@ function buildActivityPipeline({
     {
       $match: {
         userId,
+        ...curriculumScopeFilter(curriculumId),
         occurredAt: {
           $gte: aggregateStart,
           // 같은 KST 날짜라도 아직 오지 않은 시각의 이벤트는 집계하지 않는다.
@@ -699,8 +708,11 @@ function buildActivityPipeline({
 
 async function getDashboardActivitySnapshot(
   userId,
-  { now = new Date() } = {}
+  { now = new Date(), user = null } = {}
 ) {
+  const learner = user || await User.findById(userId).select("curriculumId").lean();
+  if (!learner) throw Object.assign(new Error("사용자 정보를 찾을 수 없습니다."), { status: 404 });
+  const curriculumId = resolveUserCurriculumId(learner);
   const reference =
     asValidDate(now, "now");
   const dateSeries =
@@ -713,6 +725,7 @@ async function getDashboardActivitySnapshot(
   const supplemental =
     buildSupplementalActivityPipelines({
       userId,
+      curriculumId,
       aggregateStart,
       now: reference,
     });
@@ -721,6 +734,7 @@ async function getDashboardActivitySnapshot(
       LearningEvent.aggregate(
         buildActivityPipeline({
           userId,
+          curriculumId,
           aggregateStart,
           now: reference,
         })

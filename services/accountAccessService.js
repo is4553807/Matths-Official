@@ -11,7 +11,7 @@ const ACCOUNT_STATUS_LABELS = {
 const ACCOUNT_ACCESS_SELECT = [
   "name realName email role teacherAccessExpiresAt",
   "accountPlan",
-  "tokenVersion school schoolGrade educationStatus university preferences",
+  "tokenVersion school schoolGrade educationStatus university preferences curriculumId",
   "currentStreak longestStreak lastStudyDate totalConnectedSeconds",
   "isActive accountStatus accountStatusReason accountStatusChangedAt suspendedUntil",
   "emailVerifiedAt emailVerificationRequiredAt",

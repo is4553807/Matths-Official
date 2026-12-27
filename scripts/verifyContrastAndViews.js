@@ -17,6 +17,7 @@ const contrastFile = path.join(root, "public", "css", "contrast.css");
 const parentFile = path.join(root, "public", "css", "parent.css");
 const contrastCss = fs.readFileSync(contrastFile, "utf8");
 const parentCss = fs.readFileSync(parentFile, "utf8");
+const exchangeCss = fs.readFileSync(path.join(root, "public", "css", "exchange.css"), "utf8");
 
 function normalizeSelector(selector) {
   return String(selector)
@@ -65,6 +66,19 @@ const guardrailDeclarations = declarationsIn(contrastCss);
 const parentDeclarations = declarationsIn(parentCss);
 const uncovered = [];
 const stillLowContrast = [];
+
+// Exchange owns separate light/dark palettes instead of the global overrides.
+const exchangeThemes = declarationsIn(exchangeCss);
+for (const theme of [":root", ':root[data-theme="light"]']) {
+  const variables = exchangeThemes.get(theme);
+  assert.ok(variables, `Exchange theme is missing: ${theme}`);
+  for (const foreground of ["--text", "--muted", "--quiet"]) {
+    for (const background of ["--body", "--panel", "--raised"]) {
+      assert.ok(contrastRatio(parseColor(variables[foreground]), parseColor(variables[background])) >= 4.5,
+        `Exchange ${theme} ${foreground}/${background} contrast is below 4.5:1`);
+    }
+  }
+}
 
 for (const finding of findings) {
   const background = parseColor(finding.background);
@@ -130,7 +144,7 @@ async function main() {
         `${viewName} ${filled ? "데이터 있음" : "빈 상태"}가 완전한 HTML 문서를 렌더링하지 못했습니다.`
       );
       if (
-        !/\/css\/(?:goat-arena|parent)\.css/.test(html)
+        !/\/css\/(?:goat-arena|parent|exchange)\.css/.test(html)
       ) {
         assert.match(
           html,

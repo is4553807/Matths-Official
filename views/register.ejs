@@ -13,6 +13,7 @@
           birthDate: "",
           name: "",
           email: "",
+          curriculumId: "",
           schoolGrade: 10,
           schoolRegion: "",
           schoolCode: "",
@@ -47,6 +48,9 @@
 
   const regionNames =
     Object.keys(regionData);
+  const curricula = typeof curriculumOptions !== "undefined"
+    ? curriculumOptions
+    : [];
 
   /*
    * JSON을 script 태그 안에 안전하게 넣기 위한 처리
@@ -337,6 +341,27 @@
               <% if (social) { %>
                 <small class="field-guide social-email-guide">소셜 계정에서 확인된 이메일입니다.</small>
               <% } %>
+            </div>
+
+            <div class="form-field">
+              <label for="curriculumId">학습 커리큘럼</label>
+              <select
+                id="curriculumId"
+                name="curriculumId"
+                aria-describedby="curriculum-guide"
+                required
+              >
+                <option value="" <%= !input.curriculumId ? "selected" : "" %>>
+                  커리큘럼을 선택해 주세요
+                </option>
+                <% curricula.forEach((curriculum) => { %>
+                  <option
+                    value="<%= curriculum.id %>"
+                    <%= input.curriculumId === curriculum.id ? "selected" : "" %>
+                  ><%= curriculum.label %></option>
+                <% }); %>
+              </select>
+              <small class="field-guide" id="curriculum-guide">학습할 커리큘럼을 하나 선택해 주세요.</small>
             </div>
 
             <!-- 학년 -->

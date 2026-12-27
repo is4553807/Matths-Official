@@ -1,5 +1,8 @@
 const bcrypt = require("bcrypt");
 const mongoose = require("mongoose");
+const { CURRICULUM_OPTIONS, DEFAULT_CURRICULUM_ID } = require("../constants/curricula");
+const { validateCurriculumSelection } = require("../services/registrationCurriculumService");
+const { resolveUserCurriculumId } = require("../services/userCurriculumService");
 const {
   User,
 } = require("../models/matthsModel");
@@ -138,6 +141,7 @@ function serializeUser(user) {
     realName: user.realName || "",
     email: user.email,
     role: user.role || "student",
+    curriculumId: user.curriculumId || DEFAULT_CURRICULUM_ID,
     schoolGrade: user.schoolGrade,
     educationStatus:
       user.educationStatus ||
@@ -174,6 +178,7 @@ function serializeUser(user) {
 
 async function serializeIpadUser(user) {
   const activityLevel = await getArenaActivityLevel(user._id);
+  const tutorial = dashboardTutorialView(user.preferences);
 
   return {
     ...serializeUser(user),
@@ -181,7 +186,10 @@ async function serializeIpadUser(user) {
     reducedMotion: user.preferences?.reducedMotion === true,
     profileAvatar: resolveArenaProfileAvatar(user.preferences),
     arenaActivityLevel: activityLevel,
-    dashboardTutorial: dashboardTutorialView(user.preferences),
+    dashboardTutorial: {
+      ...tutorial,
+      shouldAutoStart: resolveUserCurriculumId(user) === DEFAULT_CURRICULUM_ID && tutorial.shouldAutoStart,
+    },
     arenaTutorial: arenaTutorialView(user.preferences, {
       activeDivision: null,
       isAdminPreview: user.role === "admin",
@@ -248,12 +256,26 @@ exports.schools = (req, res) =>
 exports.universities = (_req, res) =>
   res.json({ universities: getUniversitySelectData() });
 
+exports.registrationCurricula = (_req, res) => res.json({
+  selectionMode: "single",
+  curricula: CURRICULUM_OPTIONS,
+});
+
 exports.register = async (
   req,
   res,
   next
 ) => {
   try {
+    const curriculumSelection = validateCurriculumSelection(req.body.curriculumId, {
+      allowLegacyDefault: true,
+    });
+    if (!curriculumSelection.valid) {
+      return res.status(400).json({
+        code: curriculumSelection.code,
+        message: curriculumSelection.message,
+      });
+    }
     const realNameValidation =
       validateRealName(
         req.body.realName
@@ -508,6 +530,7 @@ exports.register = async (
         });
         [user] = await User.create([{
           _id: userId,
+          curriculumId: curriculumSelection.curriculumId,
           realName,
           name,
           nameNormalized: nicknameKey(name),
@@ -590,6 +613,7 @@ exports.register = async (
         : "계정은 생성됐지만 인증 메일 발송에 실패했습니다. 인증 메일을 다시 요청해주세요.",
       emailVerificationRequired: true,
       emailSent,
+      curriculumId: user.curriculumId,
     });
   } catch (error) {
     if (error.code === "NICKNAME_NAMESPACE_TAKEN") {
@@ -1264,10 +1288,12 @@ exports.startKakaoWithdrawalReauthentication = (req, res, next) =>
 exports.curriculum = (
   req,
   res
-) =>
-  res.json({
-    curriculum: loadCurriculum(),
+) => {
+  res.set("Cache-Control", "private, no-store");
+  return res.json({
+    curriculum: loadCurriculum(resolveUserCurriculumId(req.apiUser)),
   });
+};
 
 exports.learning = async (
   req,
@@ -1277,9 +1303,11 @@ exports.learning = async (
   try {
     const data =
       await getUserLearningData(
-        req.apiUser._id
+        req.apiUser._id,
+        { user: req.apiUser }
       );
 
+    res.set("Cache-Control", "private, no-store");
     return res.json({
       learning:
         data.learningData,

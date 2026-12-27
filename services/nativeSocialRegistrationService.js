@@ -1,6 +1,8 @@
 const bcrypt = require("bcrypt");
 const crypto = require("crypto");
 const mongoose = require("mongoose");
+const { DEFAULT_CURRICULUM_ID } = require("../constants/curricula");
+const { validateCurriculumSelection } = require("./registrationCurriculumService");
 
 const { User } = require("../models/matthsModel");
 const { ArenaGuestIdentity } = require("../models/goatArenaModel");
@@ -752,6 +754,13 @@ async function startAppleNativeSocial(
 }
 
 function normalizeRegistrationProfile(body = {}) {
+  const curriculumSelection = validateCurriculumSelection(body.curriculumId, {
+    allowLegacyDefault: true,
+  });
+  if (!curriculumSelection.valid) {
+    throw statusError(400, curriculumSelection.message, curriculumSelection.code);
+  }
+  const curriculumId = curriculumSelection.curriculumId;
   const realNameValidation = validateRealName(body.realName);
   if (!realNameValidation.valid) {
     throw statusError(
@@ -863,6 +872,7 @@ function normalizeRegistrationProfile(body = {}) {
   const normalized = {
     realName,
     name,
+    curriculumId,
     birthDate,
     birthDateKey: birthDate.toISOString().slice(0, 10),
     schoolGrade,
@@ -880,6 +890,8 @@ function normalizeRegistrationProfile(body = {}) {
     universityCode: university?.code || "",
     termsVersion: TERMS_VERSION,
     privacyVersion: PRIVACY_VERSION,
+    // Keep in-flight legacy/default-Korean retries compatible across deployment.
+    ...(curriculumId !== DEFAULT_CURRICULUM_ID ? { curriculumId } : {}),
   }));
   return normalized;
 }
@@ -995,6 +1007,7 @@ function registrationProfile(
   return {
     realName: profile.realName,
     name: profile.name,
+    curriculumId: profile.curriculumId,
     nameNormalized: nicknameKey(profile.name),
     birthDate: profile.birthDate,
     ...(school

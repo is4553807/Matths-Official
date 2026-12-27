@@ -7,8 +7,7 @@ const {
 const {
   getDashboardActivity,
 } = require("../services/dashboardActivityService");
-
-const CURRICULUM_ID = "kr-2022";
+const { curriculumScopeFilter, resolveUserCurriculumId } = require("../services/userCurriculumService");
 
 /**
  * iPad가 서버 진도를 내려받는 전용 읽기 경계.
@@ -18,7 +17,7 @@ exports.getLearningProgress = async (req, res, next) => {
   try {
     const rows = await ConceptProgress.find({
       userId: req.apiUser._id,
-      curriculumId: CURRICULUM_ID,
+      ...curriculumScopeFilter(resolveUserCurriculumId(req.apiUser)),
     })
       .sort({ lastStudiedAt: -1 })
       .limit(1000)
@@ -51,7 +50,7 @@ exports.getLearningProgress = async (req, res, next) => {
 /** 웹 홈과 같은 14일 집계 정본을 iPad가 그대로 소비한다. */
 exports.getDashboardActivity = async (req, res, next) => {
   try {
-    const dashboard = await getDashboardActivity(req.apiUser._id);
+    const dashboard = await getDashboardActivity(req.apiUser._id, { user: req.apiUser });
     res.set("Cache-Control", "no-store");
     return res.json({ dashboard });
   } catch (error) {

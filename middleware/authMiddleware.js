@@ -1,3 +1,4 @@
+const { DEFAULT_CURRICULUM_ID } = require("../constants/curricula");
 const {
     getKoreanDateKey,
     lifecycleSessionView,
@@ -110,6 +111,7 @@ exports.isLoggedIn = async (req, res, next) => {
                         account.school,
                     schoolGrade:
                         account.schoolGrade,
+                    curriculumId: account.curriculumId || DEFAULT_CURRICULUM_ID,
                     educationStatus:
                         account.educationStatus ||
                         ([13, 15].includes(Number(account.schoolGrade))

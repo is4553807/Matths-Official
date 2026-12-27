@@ -69,6 +69,121 @@ Web Pro checkout uses KG Inicis. Native Pro purchase uses the configured `APPLE_
 
 Web authentication uses the shared session store. Native API authentication uses Bearer tokens. Email, Google, Kakao, and Apple sign-in are supported by their dedicated services.
 
+### Registration curriculum selection
+
+Each `User` stores one `curriculumId`, independently of interface language. The
+shared catalog in `constants/curricula.js` contains:
+
+| ID | Curriculum |
+| --- | --- |
+| `kr-2022` | Korean 2022 curriculum |
+| `ib-aa-hl` | IB Mathematics AA HL |
+| `ib-aa-sl` | IB Mathematics AA SL |
+| `ib-ai-hl` | IB Mathematics AI HL |
+| `ib-ai-sl` | IB Mathematics AI SL |
+| `ap-calculus-ab` | AP Calculus AB |
+| `ap-calculus-bc` | AP Calculus BC |
+
+The web student registration form requires an explicit selection, including
+Google/Kakao registration and completion of provisional Apple accounts. Failed
+submissions retain the selected value. `POST /api/v1/auth/register` and
+`POST /api/v1/auth/native-social/register` accept the same scalar `curriculumId`.
+For older native clients only, an omitted field defaults to `kr-2022`; explicit
+empty/null/unknown values, arrays, and objects return `400 INVALID_CURRICULUM`.
+`GET /api/v1/auth/curricula` is public and returns
+`{ selectionMode: "single", curricula: [{ id, label }, ...] }`. Login and `/me`
+user responses, Apple login, and web sessions expose `curriculumId`.
+
+Existing accounts without this field continue to resolve to `kr-2022`. Linking
+a provider or replaying a completed social registration does not change an
+existing completed profile's curriculum. There is no curriculum change endpoint
+or multiple-selection support in this version. Native app selection UI is
+maintained in the client repository.
+
+### Curriculum-specific dashboards and learning catalogs
+
+The dashboard, My Learning, signed-in curriculum page, and native curriculum,
+learning/progress, and dashboard activity reads use the authenticated user's
+stored `curriculumId`. URL query parameters do not select another curriculum.
+Progress, published lessons, daily plans, recent wrong answers, review counts,
+assessment completion, and all four learning activity sources are scoped before
+building the read model. Legacy untagged learning records belong to `kr-2022`;
+switching the selected curriculum does not relabel or delete historical records.
+Daily plans, quick-practice attempts, and weekly-mock attempts now support an
+explicit curriculum field, with Korean as the default for their existing writers.
+
+Curriculum and published-lesson caches are keyed by curriculum ID. Catalog files
+are loaded only from `curriculum_folder/<curriculumId>-*.yaml` (or
+`<curriculumId>.yaml`), using the existing course/unit/concept schema. Non-Korean
+files must declare their matching `curriculum.id`; mismatched declarations fail
+instead of mixing catalogs. The catalog metadata includes `label` and
+`contentStatus` (`ready` or `preparing`). Production catalog caches refresh on
+restart; development caches check source signatures on subsequent reads.
+
+Currently only the Korean curriculum has authored catalog files. IB/AP accounts
+receive an empty matching catalog and a preparation message, without Korean
+course previews, generic Korean coaching, or broken-data retry messages. Shared
+account notices and academy attendance remain visible. Korean-only practice,
+assessment, wrong-note, weekly-mock, Arena, and textbook navigation is hidden for
+international accounts. Direct question/assessment submission and these product
+flows need their own curriculum support as international content is released.
+The Korean assessment gate definitions apply only to the Korean catalog.
+The current Korean feature tour stays pending without auto-starting for IB/AP
+accounts until their corresponding tour is available.
+
+Run the isolated mixed-curriculum DB/HTTP and rendered-page checks with:
+
+```bash
+npm run dashboard-curricula:verify
+```
+
+### Backfill existing member curricula
+
+Run the isolated HTTP, migration, and native social registration checks with:
+
+```bash
+npm run curricula:verify
+```
+
+The migration reads `DB` from the environment or `config.env`. Its default mode
+only reports counts and creates no backup, indexes, or user changes:
+
+```bash
+npm run curricula:migrate
+```
+
+Deploy the new registration writers before applying the backfill. To write:
+
+```bash
+npm run curricula:migrate -- --apply --backup=./backups/user-curricula.json
+```
+
+The scope is the `User` collection across all roles and account states, including
+provisional accounts. Separate parent and academy account collections are not
+modified. Only absent, BSON null, or scalar empty-string `curriculumId` values
+are filled with `kr-2022`. Existing supported IDs are preserved; unknown IDs and
+non-scalar values are left unchanged and reported under `invalidCount` with up
+to ten document IDs for review. Raw collection reads avoid Mongoose defaults
+hiding missing fields. Raw writes change only `curriculumId`, preserving
+timestamps, roles, payment information, and learning records.
+
+Apply mode saves the target IDs and each field's previous presence/value in a
+file with mode `0600` before the first database write. The backup path must not
+already exist; a failed backup aborts before any database changes. If omitted,
+the path defaults to a timestamped JSON file under `backups/`. Each write checks
+that the original value is still present, so a concurrent selection wins over
+the backfill. Writes use batches of 500. Reruns skip already filled values and
+create no backup when no updates remain. Review `skippedCount`, `invalidCount`,
+and the postflight counts; unresolved missing values cause a nonzero exit.
+
+For rollback, retain the backup and first pause registration/profile-completion
+writes. Verify its database/collection and review any subsequent selections.
+Using raw collection updates restricted to the backed-up IDs, unset
+`curriculumId` when `previous.present` is false, or restore `previous.value`
+otherwise. Restrict restoration to documents still holding the backfilled
+`kr-2022` and do not overwrite a later user selection. The field backup is not a
+full database snapshot; it contains no passwords, email addresses, or profiles.
+
 ## Learning, assessment, and weekly mock exams
 
 Practice, progress, assessments, placement exams, and weekly mocks are server-authoritative. Web and native clients share the same attempts and submissions.

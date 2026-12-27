@@ -98,6 +98,7 @@
     <meta name="theme-color" content="#fafafd" />
     <title>학습 홈 | Matths</title>
     <link rel="stylesheet" href="/css/main-dashboard-v0.css" />
+    <link rel="stylesheet" href="/css/curriculum-status.css" />
     <link rel="stylesheet" href="/css/onboarding-tutorial.css" />
     <script src="/js/main.js" defer></script>
     <script src="/js/onboarding-tutorial.js" defer></script>
@@ -144,6 +145,9 @@
 
         <main class="dashboard-main" id="dashboard-main">
           <div class="dashboard-grid">
+            <div class="dashboard-grid-full">
+              <%- include("partials/curriculum-status", { curriculum: data.curriculum, showLearningLink: true }) %>
+            </div>
             <% if (attendance?.session) { %>
               <div class="dashboard-grid-full">
                 <section class="dashboard-attendance-card is-<%= attendanceState %>" aria-labelledby="attendance-heading" data-student-attendance-card data-session-id="<%= attendance.session.id %>" data-attendance-mode="<%= attendance.session.attendanceMode %>" data-opens-at="<%= new Date(attendance.session.checkInOpensAt).toISOString() %>" data-late-at="<%= new Date(attendance.session.lateAfterAt).toISOString() %>" data-closes-at="<%= new Date(attendance.session.checkInClosesAt).toISOString() %>" data-server-now="<%= new Date(attendance.serverNow).toISOString() %>">
@@ -202,7 +206,9 @@
             <div class="dashboard-grid-narrow">
               <section class="plan-card" aria-labelledby="plan-heading" data-tutorial-target="usage-plan">
                 <div class="plan-heading"><div><div><span><%- icon("crown") %></span><h2 id="plan-heading">학습 이용 안내</h2></div><h3>무료 이용</h3></div><b>0원</b></div>
-                <div class="plan-scope-note">주간 모의고사, 공개 아카이브, GOAT Arena와 Exchange를 무료로 이용할 수 있습니다.</div>
+                <div class="plan-scope-note"><%= !learner.curriculumId || learner.curriculumId === "kr-2022"
+                  ? "주간 모의고사, 공개 아카이브, GOAT Arena와 Exchange를 무료로 이용할 수 있습니다."
+                  : "학원 출결, 알림과 계정 기능을 이용할 수 있습니다." %></div>
                 <% if (academyPlan.active) { %>
                   <div class="academy-plan-inclusion"><strong><%= academyPlan.academyName %> 학원 이용 중</strong><small>학원 이용 마지막 날짜 <%= academyPlanExpiryLabel %></small></div>
                 <% } %>

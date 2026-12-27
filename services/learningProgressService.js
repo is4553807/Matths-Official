@@ -1,5 +1,6 @@
 const { randomUUID } = require("crypto");
 const {
+  User,
   ConceptProgress,
   LearningEvent,
   AssessmentAttempt,
@@ -13,6 +14,8 @@ const {
 const {
   applyAssessmentGatesToLearningData,
 } = require("./assessmentService");
+const { curriculumScopeFilter, resolveUserCurriculumId } = require("./userCurriculumService");
+const { DEFAULT_CURRICULUM_ID } = require("../constants/curricula");
 
 function progressDocumentsToInput(progressDocuments) {
   const concepts = {};
@@ -34,9 +37,11 @@ function progressDocumentsToInput(progressDocuments) {
   return { concepts };
 }
 
-async function getUserLearningData(userId) {
-  const curriculumData = loadCurriculum();
-  const curriculumId = curriculumData.curriculum?.id || "kr-2022";
+async function getUserLearningData(userId, { user = null } = {}) {
+  const learner = user || await User.findById(userId).select("curriculumId").lean();
+  if (!learner) throw Object.assign(new Error("사용자 정보를 찾을 수 없습니다."), { status: 404 });
+  const curriculumId = resolveUserCurriculumId(learner);
+  const curriculumData = loadCurriculum(curriculumId);
 
   const [
     progressDocuments,
@@ -44,12 +49,13 @@ async function getUserLearningData(userId) {
   ] = await Promise.all([
     ConceptProgress.find({
       userId,
-      curriculumId,
+      ...curriculumScopeFilter(curriculumId),
     }).lean(),
     AssessmentAttempt.find({
       userId,
       status: "submitted",
       passed: true,
+      ...curriculumScopeFilter(curriculumId),
     })
       .select(
         "scopeType courseId unitId subunitId passed scorePercent"
@@ -58,14 +64,10 @@ async function getUserLearningData(userId) {
   ]);
 
   const learningProgress = progressDocumentsToInput(progressDocuments);
-  const learningData =
-    applyAssessmentGatesToLearningData(
-      buildLearningViewModel(
-        curriculumData,
-        learningProgress
-      ),
-      assessmentAttempts
-    );
+  const learningData = buildLearningViewModel(curriculumData, learningProgress);
+  if (curriculumId === DEFAULT_CURRICULUM_ID) {
+    applyAssessmentGatesToLearningData(learningData, assessmentAttempts);
+  }
 
   return {
     curriculumData,

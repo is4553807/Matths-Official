@@ -1,6 +1,7 @@
 "use strict";
 
 const bcrypt = require("bcrypt");
+const { DEFAULT_CURRICULUM_ID } = require("../constants/curricula");
 const { User } = require("../models/matthsModel");
 const { ParentAccount } = require("../models/parentModel");
 const { AcademyAccount } = require("../models/academyModel");
@@ -93,7 +94,7 @@ async function establishWebSession(req, account) {
   if (parent) {
     req.session.parent = { id: String(parent._id), username: parent.username, email: parent.email, childUserId: String(parent.childUserId || ""), selectedChildUserId: String(parent.childUserId || ""), accountType: "parent" };
   } else {
-    req.session.user = { id: String(user._id), name: user.name, realName: user.realName || "", email: user.email, role: user.role, accountType: accountTypeForRole(user.role), tokenVersion: Number(user.tokenVersion) || 0, loginAt, schoolGrade: user.schoolGrade, educationStatus: user.educationStatus, preferences: user.preferences, school: user.school?.code ? user.school : null, university: user.university?.code ? user.university : null, ...lifecycleSessionView(user) };
+    req.session.user = { id: String(user._id), name: user.name, realName: user.realName || "", email: user.email, role: user.role, accountType: accountTypeForRole(user.role), tokenVersion: Number(user.tokenVersion) || 0, loginAt, curriculumId: user.curriculumId || DEFAULT_CURRICULUM_ID, schoolGrade: user.schoolGrade, educationStatus: user.educationStatus, preferences: user.preferences, school: user.school?.code ? user.school : null, university: user.university?.code ? user.university : null, ...lifecycleSessionView(user) };
   }
   await new Promise((resolve, reject) => req.session.save(error => error ? reject(error) : resolve()));
   return parent ? { kind: "parent", parent } : { kind: "user", user };

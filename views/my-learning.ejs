@@ -50,12 +50,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="공통수학 전체 단원과 개념별 학습 진도를 확인하고 이어서 학습합니다."
+      content="선택한 커리큘럼의 단원과 개념별 학습 진도를 확인하고 이어서 학습합니다."
     />
     <meta name="theme-color" content="#f5f7fc" />
     <title>내 학습 | Matths</title>
     <link rel="stylesheet" href="/css/main.css" />
     <link rel="stylesheet" href="/css/my-learning.css" />
+    <link rel="stylesheet" href="/css/curriculum-status.css" />
     <link rel="stylesheet" href="/css/onboarding-tutorial.css" />
     <script>
       window.MathJax = {
@@ -121,6 +122,8 @@
           <a class="back-dashboard learning-home-button" href="/main">학습 홈으로 <span aria-hidden="true">→</span></a>
         </header>
 
+        <%- include("partials/curriculum-status", { curriculum: data.curriculum }) %>
+        <% if (data.curriculum?.contentStatus !== "preparing") { %>
         <section class="learning-summary" data-tutorial-target="learning-summary">
           <div class="summary-copy">
             <p>MY LEARNING</p>
@@ -199,7 +202,7 @@
                     <div>
                       <span><%= String(courseIndex + 1).padStart(2, "0") %></span>
                       <div>
-                        <small>COMMON MATHEMATICS · 기본 순서 <%= course.defaultSemester %></small>
+                        <small><%= data.curriculum?.label || "MATHEMATICS" %><% if (course.defaultSemester) { %> · 기본 순서 <%= course.defaultSemester %><% } %></small>
                         <h3 class="learning-math-content"><%= course.officialTitle %></h3>
                       </div>
                     </div>
@@ -306,6 +309,7 @@
           </section>
         <% } %>
 
+        <% } %>
       </main>
     </div>
   <%- include("partials/onboarding-tutorial", { page: "my-learning" }) %>
