@@ -57,6 +57,7 @@
 
     form.addEventListener("submit", (event) => event.preventDefault());
     input.addEventListener("input", filterItems);
+    document.addEventListener("matths:languagechange", filterItems);
     clearButton.addEventListener("click", resetAll);
     resetButton.addEventListener("click", resetAll);
 

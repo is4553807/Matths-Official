@@ -4,11 +4,12 @@ const yaml = require("js-yaml");
 const { CURRICULUM_OPTIONS, DEFAULT_CURRICULUM_ID } = require("../constants/curricula");
 const { resolveUserCurriculumId } = require("./userCurriculumService");
 
-const CURRICULUM_DIRECTORY = path.resolve(
-  __dirname,
-  "..",
-  "curriculum_folder"
-);
+// Only isolated audits may point the loader at a disposable catalog copy.
+const CURRICULUM_DIRECTORY =
+  process.env.NODE_ENV === "development" && process.env.ALLOW_TEST_DATA_MUTATION === "1" &&
+  process.env.MATTHS_AUDIT_CURRICULUM_DIR
+    ? path.resolve(process.env.MATTHS_AUDIT_CURRICULUM_DIR)
+    : path.resolve(__dirname, "..", "curriculum_folder");
 const curriculumCache = new Map();
 
 const CATEGORY_DEFINITIONS = [
@@ -39,6 +40,20 @@ const CATEGORY_DEFINITIONS = [
     englishTitle: "CONVERGENCE ELECTIVE",
     description: "수학을 문화, 통계, 탐구 활동과 연결하는 과목입니다.",
     order: 4,
+  },
+  {
+    id: "ib-dp",
+    title: "IB Diploma Programme",
+    englishTitle: "IB DP",
+    description: "International Baccalaureate Diploma Programme mathematics.",
+    order: 5,
+  },
+  {
+    id: "ap",
+    title: "Advanced Placement",
+    englishTitle: "AP",
+    description: "College Board Advanced Placement calculus.",
+    order: 6,
   },
 ];
 
@@ -409,7 +424,7 @@ function buildLearningViewModel(curriculumData, learningProgress = {}) {
           completedTopics,
           completedTopicIndexes,
           status,
-          href: `/learn/${course.id}/${unit.id}/${concept.id}`,
+          href: course.developmentLocked ? null : `/learn/${course.id}/${unit.id}/${concept.id}`,
         };
       });
 

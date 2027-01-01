@@ -42,9 +42,9 @@
         <header>
           <span><%= boardLabel %></span>
           <% if (post.isPopular) { %><b class="community-popular-badge">인기 글</b><% } %>
-          <h1><%= post.title %></h1>
+          <h1 translate="no"><%= post.title %></h1>
           <div>
-            <strong><%= post.authorName %></strong>
+            <strong translate="no"><%= post.authorName %></strong>
             <% if (post.isAnonymous) { %><span class="community-anonymous-school"><%= anonymousSchoolLabel %></span><% } %>
             <small><%= formatDate(post.createdAt) %> · 조회 <%= post.viewCount || 0 %></small>
           </div>
@@ -191,7 +191,7 @@
             <% const isViewerComment = loggedIn && String(viewerId) === String(commentAuthorId); %>
             <article>
               <header>
-                <strong><%= comment.authorName %></strong>
+                <strong translate="no"><%= comment.authorName %></strong>
                 <time><%= formatDate(comment.createdAt) %></time>
                 <% if (loggedIn && !isViewerComment) { %>
                   <form class="community-comment-block" action="/community/<%= post._id %>/comments/<%= comment._id %>/block-author" method="POST" onsubmit="return confirm('이 댓글 작성자를 차단할까요? 서로의 게시글과 댓글이 즉시 숨겨집니다.');">
@@ -199,7 +199,7 @@
                   </form>
                 <% } %>
               </header>
-              <p><%= comment.content %></p>
+              <p translate="no"><%= comment.content %></p>
             </article>
           <% }) %>
         </div>

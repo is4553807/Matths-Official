@@ -1,0 +1,961 @@
+schemaVersion: 1
+curriculum:
+  id: ap-calculus-ab
+  title: AP Calculus AB
+  source:
+    type: official-curriculum
+    title: College Board AP Calculus AB Course and Exam Description
+    url: https://apcentral.collegeboard.org/courses/ap-calculus-ab
+grade:
+  id: ap
+  title: Advanced Placement
+  recommendedGrades:
+    - 11
+    - 12
+coursePlacementPolicy:
+  type: school-defined
+  description: Recommended grades are illustrative. Schools determine the schedule.
+editorialPolicy:
+  achievementStandards: Original Matths learning targets aligned to the referenced syllabus sections.
+  topics: Matths study checkpoints for the curriculum outline.
+  visualizationIdeas: Reserved for lesson development.
+courses:
+  - id: ap-calculus-ab
+    officialTitle: AP Calculus AB
+    category: ap
+    categoryTitle: Advanced Placement
+    recommendedGrades:
+      - 11
+      - 12
+    prerequisites: []
+    defaultSemester: school-defined
+    developmentLocked: true
+    conceptCount: 81
+    units:
+      - id: ap-calculus-ab-unit-1
+        title: Limits and continuity
+        order: 1
+        concepts:
+          - id: ap-calculus-ab-01-01
+            order: 1
+            title: Instantaneous change
+            standardCode: AB/BC 1.1
+            achievementStandard: Compare average rates and shrink the interval around an instant.
+            topics:
+              - Compare average rates
+              - Shrink the interval around an instant
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-01-02
+            order: 2
+            title: Limit notation
+            standardCode: AB/BC 1.2
+            achievementStandard: Read one-sided limits and describe two-sided behavior.
+            topics:
+              - Read one-sided limits
+              - Describe two-sided behavior
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-01-03
+            order: 3
+            title: Graphical limits
+            standardCode: AB/BC 1.3
+            achievementStandard: Trace neighboring values and distinguish a limit from a function value.
+            topics:
+              - Trace neighboring values
+              - Distinguish a limit from a function value
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-01-04
+            order: 4
+            title: Numerical limits
+            standardCode: AB/BC 1.4
+            achievementStandard: Build a table near a point and compare estimates from both sides.
+            topics:
+              - Build a table near a point
+              - Compare estimates from both sides
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-01-05
+            order: 5
+            title: Limit laws
+            standardCode: AB/BC 1.5
+            achievementStandard: Combine known limits and check when direct substitution works.
+            topics:
+              - Combine known limits
+              - Check when direct substitution works
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-01-06
+            order: 6
+            title: Rewriting expressions
+            standardCode: AB/BC 1.6
+            achievementStandard: Factor and cancel common terms and rationalize a radical expression.
+            topics:
+              - Factor and cancel common terms
+              - Rationalize a radical expression
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-01-07
+            order: 7
+            title: Choosing a limit strategy
+            standardCode: AB/BC 1.7
+            achievementStandard: Diagnose an indeterminate form and justify the chosen simplification.
+            topics:
+              - Diagnose an indeterminate form
+              - Justify the chosen simplification
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-01-08
+            order: 8
+            title: Squeeze theorem
+            standardCode: AB/BC 1.8
+            achievementStandard: Find upper and lower bounds and compare their limiting values.
+            topics:
+              - Find upper and lower bounds
+              - Compare their limiting values
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-01-09
+            order: 9
+            title: Connecting representations
+            standardCode: AB/BC 1.9
+            achievementStandard: Match a table to a graph and justify a claim using notation.
+            topics:
+              - Match a table to a graph
+              - Justify a claim using notation
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-01-10
+            order: 10
+            title: Types of discontinuity
+            standardCode: AB/BC 1.10
+            achievementStandard: Identify holes and jumps and recognize unbounded behavior.
+            topics:
+              - Identify holes and jumps
+              - Recognize unbounded behavior
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-01-11
+            order: 11
+            title: Pointwise continuity
+            standardCode: AB/BC 1.11
+            achievementStandard: Check the function value and limit and compare them at a point.
+            topics:
+              - Check the function value and limit
+              - Compare them at a point
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-01-12
+            order: 12
+            title: Continuity on intervals
+            standardCode: AB/BC 1.12
+            achievementStandard: Check endpoints from within the interval and determine the domain of continuity.
+            topics:
+              - Check endpoints from within the interval
+              - Determine the domain of continuity
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-01-13
+            order: 13
+            title: Filling a hole
+            standardCode: AB/BC 1.13
+            achievementStandard: Find the missing value and match parameters at a piecewise boundary.
+            topics:
+              - Find the missing value
+              - Match parameters at a piecewise boundary
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-01-14
+            order: 14
+            title: Infinite limits
+            standardCode: AB/BC 1.14
+            achievementStandard: Analyze signs on either side and locate vertical asymptotes.
+            topics:
+              - Analyze signs on either side
+              - Locate vertical asymptotes
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-01-15
+            order: 15
+            title: Limits at infinity
+            standardCode: AB/BC 1.15
+            achievementStandard: Compare dominant terms and identify horizontal asymptotes.
+            topics:
+              - Compare dominant terms
+              - Identify horizontal asymptotes
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-01-16
+            order: 16
+            title: Intermediate value theorem
+            standardCode: AB/BC 1.16
+            achievementStandard: Check continuity on a closed interval and justify existence of a solution.
+            topics:
+              - Check continuity on a closed interval
+              - Justify existence of a solution
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+      - id: ap-calculus-ab-unit-2
+        title: Derivatives and basic rules
+        order: 2
+        concepts:
+          - id: ap-calculus-ab-02-01
+            order: 1
+            title: Rates at a point
+            standardCode: AB/BC 2.1
+            achievementStandard: Compute a secant slope and connect the limiting slope to a tangent.
+            topics:
+              - Compute a secant slope
+              - Connect the limiting slope to a tangent
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-02-02
+            order: 2
+            title: Derivative notation
+            standardCode: AB/BC 2.2
+            achievementStandard: Write a difference quotient and evaluate its limit.
+            topics:
+              - Write a difference quotient
+              - Evaluate its limit
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-02-03
+            order: 3
+            title: Estimating derivatives
+            standardCode: AB/BC 2.3
+            achievementStandard: Estimate a tangent slope graphically and approximate a derivative from a table.
+            topics:
+              - Estimate a tangent slope graphically
+              - Approximate a derivative from a table
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-02-04
+            order: 4
+            title: Differentiability
+            standardCode: AB/BC 2.4
+            achievementStandard: Check for corners and vertical tangents and explain the implication for continuity.
+            topics:
+              - Check for corners and vertical tangents
+              - Explain the implication for continuity
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-02-05
+            order: 5
+            title: Power rule
+            standardCode: AB/BC 2.5
+            achievementStandard: Differentiate powers and rewrite radicals with exponents.
+            topics:
+              - Differentiate powers
+              - Rewrite radicals with exponents
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-02-06
+            order: 6
+            title: Linearity
+            standardCode: AB/BC 2.6
+            achievementStandard: Differentiate constants and sums and extract constant multiples.
+            topics:
+              - Differentiate constants and sums
+              - Extract constant multiples
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-02-07
+            order: 7
+            title: Elementary derivatives
+            standardCode: AB/BC 2.7
+            achievementStandard: >-
+              Differentiate sine and cosine and differentiate natural exponential and logarithmic
+              functions.
+            topics:
+              - Differentiate sine and cosine
+              - Differentiate natural exponential and logarithmic functions
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-02-08
+            order: 8
+            title: Product rule
+            standardCode: AB/BC 2.8
+            achievementStandard: Differentiate two factors and evaluate using tabulated data.
+            topics:
+              - Differentiate two factors
+              - Evaluate using tabulated data
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-02-09
+            order: 9
+            title: Quotient rule
+            standardCode: AB/BC 2.9
+            achievementStandard: Identify numerator and denominator and simplify the derivative on its domain.
+            topics:
+              - Identify numerator and denominator
+              - Simplify the derivative on its domain
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-02-10
+            order: 10
+            title: Other trig derivatives
+            standardCode: AB/BC 2.10
+            achievementStandard: >-
+              Rewrite ratios using sine and cosine and differentiate tangent, cotangent, secant and
+              cosecant.
+            topics:
+              - Rewrite ratios using sine and cosine
+              - Differentiate tangent, cotangent, secant and cosecant
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+      - id: ap-calculus-ab-unit-3
+        title: Composite, implicit and inverse derivatives
+        order: 3
+        concepts:
+          - id: ap-calculus-ab-03-01
+            order: 1
+            title: Chain rule
+            standardCode: AB/BC 3.1
+            achievementStandard: Identify nested functions and multiply successive derivatives.
+            topics:
+              - Identify nested functions
+              - Multiply successive derivatives
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-03-02
+            order: 2
+            title: Implicit curves
+            standardCode: AB/BC 3.2
+            achievementStandard: Differentiate both sides with respect to x and solve for the unknown slope.
+            topics:
+              - Differentiate both sides with respect to x
+              - Solve for the unknown slope
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-03-03
+            order: 3
+            title: Inverse functions
+            standardCode: AB/BC 3.3
+            achievementStandard: Pair corresponding inputs and outputs and use the reciprocal slope rule.
+            topics:
+              - Pair corresponding inputs and outputs
+              - Use the reciprocal slope rule
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-03-04
+            order: 4
+            title: Inverse trigonometry
+            standardCode: AB/BC 3.4
+            achievementStandard: Differentiate inverse circular functions and check domains in compositions.
+            topics:
+              - Differentiate inverse circular functions
+              - Check domains in compositions
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-03-05
+            order: 5
+            title: Combining rules
+            standardCode: AB/BC 3.5
+            achievementStandard: Identify the outer operation and apply several rules in sequence.
+            topics:
+              - Identify the outer operation
+              - Apply several rules in sequence
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-03-06
+            order: 6
+            title: Higher derivatives
+            standardCode: AB/BC 3.6
+            achievementStandard: Compute repeated derivatives and interpret second-derivative notation.
+            topics:
+              - Compute repeated derivatives
+              - Interpret second-derivative notation
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+      - id: ap-calculus-ab-unit-4
+        title: Rates of change in context
+        order: 4
+        concepts:
+          - id: ap-calculus-ab-04-01
+            order: 1
+            title: Interpreting a derivative
+            standardCode: AB/BC 4.1
+            achievementStandard: Explain a rate in words and attach appropriate units.
+            topics:
+              - Explain a rate in words
+              - Attach appropriate units
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-04-02
+            order: 2
+            title: Linear motion
+            standardCode: AB/BC 4.2
+            achievementStandard: Connect position, velocity and acceleration and decide when speed increases.
+            topics:
+              - Connect position, velocity and acceleration
+              - Decide when speed increases
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-04-03
+            order: 3
+            title: Applied rates
+            standardCode: AB/BC 4.3
+            achievementStandard: Identify dependent quantities and interpret a rate at a given time.
+            topics:
+              - Identify dependent quantities
+              - Interpret a rate at a given time
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-04-04
+            order: 4
+            title: Setting up related rates
+            standardCode: AB/BC 4.4
+            achievementStandard: Sketch a changing system and write a constraint between variables.
+            topics:
+              - Sketch a changing system
+              - Write a constraint between variables
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-04-05
+            order: 5
+            title: Solving related rates
+            standardCode: AB/BC 4.5
+            achievementStandard: Differentiate with respect to time and substitute measurements at the specified instant.
+            topics:
+              - Differentiate with respect to time
+              - Substitute measurements at the specified instant
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-04-06
+            order: 6
+            title: Local linearity
+            standardCode: AB/BC 4.6
+            achievementStandard: Construct a tangent approximation and use curvature to predict error direction.
+            topics:
+              - Construct a tangent approximation
+              - Use curvature to predict error direction
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-04-07
+            order: 7
+            title: L’Hôpital’s rule
+            standardCode: AB/BC 4.7
+            achievementStandard: Verify a suitable indeterminate quotient and compare derivatives to evaluate the limit.
+            topics:
+              - Verify a suitable indeterminate quotient
+              - Compare derivatives to evaluate the limit
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+      - id: ap-calculus-ab-unit-5
+        title: Analyzing graphs with derivatives
+        order: 5
+        concepts:
+          - id: ap-calculus-ab-05-01
+            order: 1
+            title: Mean value theorem
+            standardCode: AB/BC 5.1
+            achievementStandard: Check the hypotheses and find a tangent parallel to a secant.
+            topics:
+              - Check the hypotheses
+              - Find a tangent parallel to a secant
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-05-02
+            order: 2
+            title: Critical points and extrema
+            standardCode: AB/BC 5.2
+            achievementStandard: Locate critical numbers and apply the extreme value theorem.
+            topics:
+              - Locate critical numbers
+              - Apply the extreme value theorem
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-05-03
+            order: 3
+            title: Monotonicity
+            standardCode: AB/BC 5.3
+            achievementStandard: Make a sign chart for the derivative and identify increasing and decreasing intervals.
+            topics:
+              - Make a sign chart for the derivative
+              - Identify increasing and decreasing intervals
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-05-04
+            order: 4
+            title: First derivative test
+            standardCode: AB/BC 5.4
+            achievementStandard: Compare signs across a critical number and classify a local extremum.
+            topics:
+              - Compare signs across a critical number
+              - Classify a local extremum
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-05-05
+            order: 5
+            title: Absolute extrema
+            standardCode: AB/BC 5.5
+            achievementStandard: Evaluate endpoints and interior candidates and compare values on a closed interval.
+            topics:
+              - Evaluate endpoints and interior candidates
+              - Compare values on a closed interval
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-05-06
+            order: 6
+            title: Concavity
+            standardCode: AB/BC 5.6
+            achievementStandard: Determine where slopes increase and identify changes in concavity.
+            topics:
+              - Determine where slopes increase
+              - Identify changes in concavity
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-05-07
+            order: 7
+            title: Second derivative test
+            standardCode: AB/BC 5.7
+            achievementStandard: Evaluate curvature at a stationary point and recognize an inconclusive result.
+            topics:
+              - Evaluate curvature at a stationary point
+              - Recognize an inconclusive result
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-05-08
+            order: 8
+            title: Sketching curves
+            standardCode: AB/BC 5.8
+            achievementStandard: Combine monotonicity and curvature and mark extrema and inflections.
+            topics:
+              - Combine monotonicity and curvature
+              - Mark extrema and inflections
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-05-09
+            order: 9
+            title: Connecting three graphs
+            standardCode: AB/BC 5.9
+            achievementStandard: Match a function to its derivatives and explain the correspondence of key points.
+            topics:
+              - Match a function to its derivatives
+              - Explain the correspondence of key points
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-05-10
+            order: 10
+            title: Modeling an optimum
+            standardCode: AB/BC 5.10
+            achievementStandard: Choose an objective and reduce constraints to one variable.
+            topics:
+              - Choose an objective
+              - Reduce constraints to one variable
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-05-11
+            order: 11
+            title: Optimization
+            standardCode: AB/BC 5.11
+            achievementStandard: Find feasible candidates and justify the best value in context.
+            topics:
+              - Find feasible candidates
+              - Justify the best value in context
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-05-12
+            order: 12
+            title: Implicit curve analysis
+            standardCode: AB/BC 5.12
+            achievementStandard: Locate horizontal and vertical tangents and investigate local behavior with derivatives.
+            topics:
+              - Locate horizontal and vertical tangents
+              - Investigate local behavior with derivatives
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+      - id: ap-calculus-ab-unit-6
+        title: Integration and accumulation
+        order: 6
+        concepts:
+          - id: ap-calculus-ab-06-01
+            order: 1
+            title: Accumulated change
+            standardCode: AB/BC 6.1
+            achievementStandard: Interpret signed area and track a quantity from a rate.
+            topics:
+              - Interpret signed area
+              - Track a quantity from a rate
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-06-02
+            order: 2
+            title: Area estimates
+            standardCode: AB/BC 6.2
+            achievementStandard: Choose left, right or midpoint samples and compare rectangles with trapezoids.
+            topics:
+              - Choose left, right or midpoint samples
+              - Compare rectangles with trapezoids
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-06-03
+            order: 3
+            title: Definite integral notation
+            standardCode: AB/BC 6.3
+            achievementStandard: Write a Riemann sum and convert the limit into an integral.
+            topics:
+              - Write a Riemann sum
+              - Convert the limit into an integral
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-06-04
+            order: 4
+            title: Variable bounds
+            standardCode: AB/BC 6.4
+            achievementStandard: Differentiate an accumulation function and account for a changing upper bound.
+            topics:
+              - Differentiate an accumulation function
+              - Account for a changing upper bound
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-06-05
+            order: 5
+            title: Accumulation graphs
+            standardCode: AB/BC 6.5
+            achievementStandard: Infer increasing intervals from the integrand and locate extrema of accumulated change.
+            topics:
+              - Infer increasing intervals from the integrand
+              - Locate extrema of accumulated change
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-06-06
+            order: 6
+            title: Integral properties
+            standardCode: AB/BC 6.6
+            achievementStandard: Reverse or split bounds and combine signed areas.
+            topics:
+              - Reverse or split bounds
+              - Combine signed areas
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-06-07
+            order: 7
+            title: Evaluating integrals
+            standardCode: AB/BC 6.7
+            achievementStandard: Find an antiderivative and compute its change between bounds.
+            topics:
+              - Find an antiderivative
+              - Compute its change between bounds
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-06-08
+            order: 8
+            title: Basic antiderivatives
+            standardCode: AB/BC 6.8
+            achievementStandard: Reverse familiar differentiation rules and include the integration constant.
+            topics:
+              - Reverse familiar differentiation rules
+              - Include the integration constant
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-06-09
+            order: 9
+            title: Substitution
+            standardCode: AB/BC 6.9
+            achievementStandard: Choose an inner expression and transform the differential and bounds.
+            topics:
+              - Choose an inner expression
+              - Transform the differential and bounds
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-06-10
+            order: 10
+            title: Algebra before integration
+            standardCode: AB/BC 6.10
+            achievementStandard: Divide polynomials and complete the square.
+            topics:
+              - Divide polynomials
+              - Complete the square
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-06-14
+            order: 11
+            title: Selecting a method
+            standardCode: AB/BC 6.14
+            achievementStandard: Inspect the integrand structure and check the result by differentiation.
+            topics:
+              - Inspect the integrand structure
+              - Check the result by differentiation
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+      - id: ap-calculus-ab-unit-7
+        title: Differential equations
+        order: 7
+        concepts:
+          - id: ap-calculus-ab-07-01
+            order: 1
+            title: Rate models
+            standardCode: AB/BC 7.1
+            achievementStandard: Identify state variables and translate a verbal rule into an equation.
+            topics:
+              - Identify state variables
+              - Translate a verbal rule into an equation
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-07-02
+            order: 2
+            title: Verifying solutions
+            standardCode: AB/BC 7.2
+            achievementStandard: Substitute a proposed function and test the initial condition.
+            topics:
+              - Substitute a proposed function
+              - Test the initial condition
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-07-03
+            order: 3
+            title: Slope fields
+            standardCode: AB/BC 7.3
+            achievementStandard: Calculate slopes at grid points and sketch short direction segments.
+            topics:
+              - Calculate slopes at grid points
+              - Sketch short direction segments
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-07-04
+            order: 4
+            title: Reading slope fields
+            standardCode: AB/BC 7.4
+            achievementStandard: Trace a particular solution and recognize equilibrium behavior.
+            topics:
+              - Trace a particular solution
+              - Recognize equilibrium behavior
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-07-06
+            order: 5
+            title: Separation of variables
+            standardCode: AB/BC 7.6
+            achievementStandard: Separate the differentials and integrate both sides.
+            topics:
+              - Separate the differentials
+              - Integrate both sides
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-07-07
+            order: 6
+            title: Initial value problems
+            standardCode: AB/BC 7.7
+            achievementStandard: Determine a constant from initial data and check the resulting solution.
+            topics:
+              - Determine a constant from initial data
+              - Check the resulting solution
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-07-08
+            order: 7
+            title: Exponential models
+            standardCode: AB/BC 7.8
+            achievementStandard: Solve proportional growth and decay and interpret doubling time or half-life.
+            topics:
+              - Solve proportional growth and decay
+              - Interpret doubling time or half-life
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+      - id: ap-calculus-ab-unit-8
+        title: Applications of integration
+        order: 8
+        concepts:
+          - id: ap-calculus-ab-08-01
+            order: 1
+            title: Mean value of a function
+            standardCode: AB/BC 8.1
+            achievementStandard: Accumulate over an interval and divide by interval length.
+            topics:
+              - Accumulate over an interval
+              - Divide by interval length
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-08-02
+            order: 2
+            title: Motion from rates
+            standardCode: AB/BC 8.2
+            achievementStandard: Recover displacement from velocity and integrate speed for total distance.
+            topics:
+              - Recover displacement from velocity
+              - Integrate speed for total distance
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-08-03
+            order: 3
+            title: Net change models
+            standardCode: AB/BC 8.3
+            achievementStandard: Subtract outflow from inflow and combine net change with a starting value.
+            topics:
+              - Subtract outflow from inflow
+              - Combine net change with a starting value
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-08-04
+            order: 4
+            title: Vertical slices
+            standardCode: AB/BC 8.4
+            achievementStandard: Find upper and lower curves and integrate their difference over x.
+            topics:
+              - Find upper and lower curves
+              - Integrate their difference over x
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-08-05
+            order: 5
+            title: Horizontal slices
+            standardCode: AB/BC 8.5
+            achievementStandard: Identify left and right boundaries and integrate widths over y.
+            topics:
+              - Identify left and right boundaries
+              - Integrate widths over y
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-08-06
+            order: 6
+            title: Multiple intersections
+            standardCode: AB/BC 8.6
+            achievementStandard: Locate switches in curve order and add areas across intervals.
+            topics:
+              - Locate switches in curve order
+              - Add areas across intervals
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-08-07
+            order: 7
+            title: Rectangular cross sections
+            standardCode: AB/BC 8.7
+            achievementStandard: Relate base width to side length and integrate square or rectangular areas.
+            topics:
+              - Relate base width to side length
+              - Integrate square or rectangular areas
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-08-08
+            order: 8
+            title: Other cross sections
+            standardCode: AB/BC 8.8
+            achievementStandard: Express triangular or semicircular areas and sum the cross sections by integration.
+            topics:
+              - Express triangular or semicircular areas
+              - Sum the cross sections by integration
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-08-09
+            order: 9
+            title: Disks about coordinate axes
+            standardCode: AB/BC 8.9
+            achievementStandard: Choose a radius perpendicular to the axis and set up a volume integral.
+            topics:
+              - Choose a radius perpendicular to the axis
+              - Set up a volume integral
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-08-10
+            order: 10
+            title: Disks about shifted axes
+            standardCode: AB/BC 8.10
+            achievementStandard: Measure distance to the new axis and adjust the radius expression.
+            topics:
+              - Measure distance to the new axis
+              - Adjust the radius expression
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-08-11
+            order: 11
+            title: Washers about coordinate axes
+            standardCode: AB/BC 8.11
+            achievementStandard: Identify inner and outer radii and integrate the difference of disk areas.
+            topics:
+              - Identify inner and outer radii
+              - Integrate the difference of disk areas
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []
+          - id: ap-calculus-ab-08-12
+            order: 12
+            title: Washers about shifted axes
+            standardCode: AB/BC 8.12
+            achievementStandard: Recalculate both distances and choose consistent bounds.
+            topics:
+              - Recalculate both distances
+              - Choose consistent bounds
+            scopeNotes:
+              - Shared by AB and BC
+            visualizationIdeas: []

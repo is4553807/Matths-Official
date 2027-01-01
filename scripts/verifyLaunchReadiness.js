@@ -4,7 +4,7 @@ const checks = [
   "architecture:verify",
   "anti-cheat:test",
   "gtm:verify",
-  "korean-only:verify",
+  "interface:verify",
   "auth-email-only:verify",
   "study-streak:verify",
   "oauth-mobile:verify",

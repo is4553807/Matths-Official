@@ -114,6 +114,7 @@
       <%- include("partials/dashboard-sidebar", {
   activePage: "main",
   profileName: displayName,
+  profileFallback: !learner.realName,
   profileSubtitle: `${gradeLabel} · Lv.${arenaActivityLevel.level}`,
   profileAvatarClass: "profile-avatar profile-avatar-image profile-avatar-with-level",
   profileImageSrc: arenaProfileAvatar.imageSrc,
@@ -127,7 +128,7 @@
       <div class="dashboard-content-shell">
         <header class="topbar" data-tutorial-target="dashboard-welcome">
           <button class="sidebar-open" id="sidebar-open" type="button" aria-label="학습 메뉴 열기" aria-controls="dashboard-sidebar" aria-expanded="false"><%- icon("menu") %></button>
-          <div class="topbar-title"><p id="today-label">오늘의 학습</p><h1><%= displayName %>님, 반갑습니다.</h1></div>
+          <div class="topbar-title"><p id="today-label">오늘의 학습</p><h1><span data-greeting translate="<%= learner.realName ? "no" : "yes" %>"><%= displayName %></span>님, 반갑습니다.</h1></div>
           <div class="topbar-actions">
             <div class="streak-pill" title="연속 학습일"><%- icon("flame") %><strong><%= Number(learner.currentStreak) || 0 %>일 연속</strong></div>
             <div class="notification-wrap">

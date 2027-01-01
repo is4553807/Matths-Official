@@ -1,0 +1,622 @@
+schemaVersion: 1
+curriculum:
+  id: ib-aa-sl
+  title: 'IB Mathematics: Analysis and Approaches SL'
+  source:
+    type: official-curriculum
+    title: 'IB Mathematics: Analysis and Approaches (first assessment 2021)'
+    url: >-
+      https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/dp-mathematics-analysis-and-approaches-guide-en.pdf
+grade:
+  id: ib-dp
+  title: IB Diploma Programme
+  recommendedGrades:
+    - 11
+    - 12
+coursePlacementPolicy:
+  type: school-defined
+  description: Recommended grades are illustrative. Schools determine the schedule.
+editorialPolicy:
+  achievementStandards: Original Matths learning targets aligned to the referenced syllabus sections.
+  topics: Matths study checkpoints for the curriculum outline.
+  visualizationIdeas: Reserved for lesson development.
+courses:
+  - id: ib-aa-sl
+    officialTitle: 'IB Mathematics: Analysis and Approaches SL'
+    category: ib-dp
+    categoryTitle: IB Diploma Programme
+    recommendedGrades:
+      - 11
+      - 12
+    prerequisites: []
+    defaultSemester: school-defined
+    developmentLocked: true
+    conceptCount: 51
+    units:
+      - id: ib-aa-sl-unit-1
+        title: Number and algebra
+        order: 1
+        concepts:
+          - id: ib-aa-sl-01-01
+            order: 1
+            title: Scientific notation
+            standardCode: SL 1.1
+            achievementStandard: Convert between decimals and powers of ten and compare orders of magnitude.
+            topics:
+              - Convert between decimals and powers of ten
+              - Compare orders of magnitude
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-01-02
+            order: 2
+            title: Arithmetic sequences
+            standardCode: SL 1.2
+            achievementStandard: Find a term from the common difference and sum a finite progression.
+            topics:
+              - Find a term from the common difference
+              - Sum a finite progression
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-01-03
+            order: 3
+            title: Geometric sequences
+            standardCode: SL 1.3
+            achievementStandard: Find a term from the common ratio and calculate a geometric sum.
+            topics:
+              - Find a term from the common ratio
+              - Calculate a geometric sum
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-01-04
+            order: 4
+            title: Compound growth
+            standardCode: SL 1.4
+            achievementStandard: Model compound interest and estimate depreciation and inflation.
+            topics:
+              - Model compound interest
+              - Estimate depreciation and inflation
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-01-05
+            order: 5
+            title: Powers and logarithms
+            standardCode: SL 1.5
+            achievementStandard: Simplify integer powers and recover an exponent using logarithms.
+            topics:
+              - Simplify integer powers
+              - Recover an exponent using logarithms
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-01-06
+            order: 6
+            title: Elementary proofs
+            standardCode: SL 1.6
+            achievementStandard: Build a deductive argument and use algebra to establish an identity.
+            topics:
+              - Build a deductive argument
+              - Use algebra to establish an identity
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-01-07
+            order: 7
+            title: Rational powers and log laws
+            standardCode: SL 1.7
+            achievementStandard: Rewrite radicals as powers and change the logarithm base.
+            topics:
+              - Rewrite radicals as powers
+              - Change the logarithm base
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-01-08
+            order: 8
+            title: Infinite geometric series
+            standardCode: SL 1.8
+            achievementStandard: Test convergence using the ratio and evaluate the limiting sum.
+            topics:
+              - Test convergence using the ratio
+              - Evaluate the limiting sum
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-01-09
+            order: 9
+            title: Binomial expansions
+            standardCode: SL 1.9
+            achievementStandard: Build coefficients using Pascal’s triangle and identify a given term.
+            topics:
+              - Build coefficients using Pascal’s triangle
+              - Identify a given term
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+      - id: ib-aa-sl-unit-2
+        title: Functions
+        order: 2
+        concepts:
+          - id: ib-aa-sl-02-01
+            order: 1
+            title: Straight lines
+            standardCode: SL 2.1
+            achievementStandard: Convert between line equations and compare parallel and perpendicular gradients.
+            topics:
+              - Convert between line equations
+              - Compare parallel and perpendicular gradients
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-02-02
+            order: 2
+            title: Functions and inverses
+            standardCode: SL 2.2
+            achievementStandard: Specify domain and range and reverse a mapping and interpret its inverse.
+            topics:
+              - Specify domain and range
+              - Reverse a mapping and interpret its inverse
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-02-03
+            order: 3
+            title: Graphing functions
+            standardCode: SL 2.3
+            achievementStandard: Sketch from an equation and choose a suitable viewing window.
+            topics:
+              - Sketch from an equation
+              - Choose a suitable viewing window
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-02-04
+            order: 4
+            title: Key features of graphs
+            standardCode: SL 2.4
+            achievementStandard: Locate intercepts and extrema and estimate intersections using technology.
+            topics:
+              - Locate intercepts and extrema
+              - Estimate intersections using technology
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-02-05
+            order: 5
+            title: Composite and inverse functions
+            standardCode: SL 2.5
+            achievementStandard: Calculate a composition in order and restrict the domain to invert a function.
+            topics:
+              - Calculate a composition in order
+              - Restrict the domain to invert a function
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-02-06
+            order: 6
+            title: Quadratic graphs
+            standardCode: SL 2.6
+            achievementStandard: Read roots from factorized form and complete the square to find the vertex.
+            topics:
+              - Read roots from factorized form
+              - Complete the square to find the vertex
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-02-07
+            order: 7
+            title: Quadratic equations and inequalities
+            standardCode: SL 2.7
+            achievementStandard: Use the discriminant to classify roots and identify solution intervals.
+            topics:
+              - Use the discriminant to classify roots
+              - Identify solution intervals
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-02-08
+            order: 8
+            title: Reciprocal and rational graphs
+            standardCode: SL 2.8
+            achievementStandard: Locate asymptotes and sketch a linear fractional function.
+            topics:
+              - Locate asymptotes
+              - Sketch a linear fractional function
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-02-09
+            order: 9
+            title: Exponential and logarithmic graphs
+            standardCode: SL 2.9
+            achievementStandard: Compare growth and decay and relate inverse curves by reflection.
+            topics:
+              - Compare growth and decay
+              - Relate inverse curves by reflection
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-02-10
+            order: 10
+            title: Solving equations
+            standardCode: SL 2.10
+            achievementStandard: Choose a graphical or algebraic method and check solutions against the domain.
+            topics:
+              - Choose a graphical or algebraic method
+              - Check solutions against the domain
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-02-11
+            order: 11
+            title: Transformations
+            standardCode: SL 2.11
+            achievementStandard: Translate and reflect a graph and combine horizontal and vertical stretches.
+            topics:
+              - Translate and reflect a graph
+              - Combine horizontal and vertical stretches
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+      - id: ib-aa-sl-unit-3
+        title: Geometry and trigonometry
+        order: 3
+        concepts:
+          - id: ib-aa-sl-03-01
+            order: 1
+            title: Spatial measurement
+            standardCode: SL 3.1
+            achievementStandard: Find distances and midpoints in space and calculate surface areas and volumes.
+            topics:
+              - Find distances and midpoints in space
+              - Calculate surface areas and volumes
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-03-02
+            order: 2
+            title: Solving triangles
+            standardCode: SL 3.2
+            achievementStandard: >-
+              Select a trigonometric ratio, sine rule or cosine rule and calculate the area from two
+              sides and an angle.
+            topics:
+              - Select a trigonometric ratio, sine rule or cosine rule
+              - Calculate the area from two sides and an angle
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-03-03
+            order: 3
+            title: Bearings and elevation
+            standardCode: SL 3.3
+            achievementStandard: Translate a bearing into a sketch and calculate a height or distance in context.
+            topics:
+              - Translate a bearing into a sketch
+              - Calculate a height or distance in context
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-03-04
+            order: 4
+            title: Radian measure
+            standardCode: SL 3.4
+            achievementStandard: Convert degrees and radians and determine arc length and sector area.
+            topics:
+              - Convert degrees and radians
+              - Determine arc length and sector area
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-03-05
+            order: 5
+            title: The unit circle
+            standardCode: SL 3.5
+            achievementStandard: Read exact sine and cosine values and determine signs in each quadrant.
+            topics:
+              - Read exact sine and cosine values
+              - Determine signs in each quadrant
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-03-06
+            order: 6
+            title: Trigonometric identities
+            standardCode: SL 3.6
+            achievementStandard: Use the Pythagorean identity and derive double-angle expressions.
+            topics:
+              - Use the Pythagorean identity
+              - Derive double-angle expressions
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-03-07
+            order: 7
+            title: Periodic functions
+            standardCode: SL 3.7
+            achievementStandard: Sketch sine, cosine and tangent and model amplitude, period and shifts.
+            topics:
+              - Sketch sine, cosine and tangent
+              - Model amplitude, period and shifts
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-03-08
+            order: 8
+            title: Trigonometric equations
+            standardCode: SL 3.8
+            achievementStandard: Find reference angles and list all solutions in a finite interval.
+            topics:
+              - Find reference angles
+              - List all solutions in a finite interval
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+      - id: ib-aa-sl-unit-4
+        title: Statistics and probability
+        order: 4
+        concepts:
+          - id: ib-aa-sl-04-01
+            order: 1
+            title: Sampling and bias
+            standardCode: SL 4.1
+            achievementStandard: Choose a representative sample and identify sources of bias and outliers.
+            topics:
+              - Choose a representative sample
+              - Identify sources of bias and outliers
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-04-02
+            order: 2
+            title: Representing data
+            standardCode: SL 4.2
+            achievementStandard: Construct histograms and box plots and read quantiles from cumulative frequency curves.
+            topics:
+              - Construct histograms and box plots
+              - Read quantiles from cumulative frequency curves
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-04-03
+            order: 3
+            title: Center and spread
+            standardCode: SL 4.3
+            achievementStandard: Compare means and medians and interpret variance, standard deviation and quartiles.
+            topics:
+              - Compare means and medians
+              - Interpret variance, standard deviation and quartiles
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-04-04
+            order: 4
+            title: Correlation and regression
+            standardCode: SL 4.4
+            achievementStandard: Interpret Pearson’s correlation coefficient and use a regression line for prediction.
+            topics:
+              - Interpret Pearson’s correlation coefficient
+              - Use a regression line for prediction
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-04-05
+            order: 5
+            title: Probability basics
+            standardCode: SL 4.5
+            achievementStandard: Build a sample space and link relative frequency to expected counts.
+            topics:
+              - Build a sample space
+              - Link relative frequency to expected counts
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-04-06
+            order: 6
+            title: Combined events
+            standardCode: SL 4.6
+            achievementStandard: Use tree and Venn diagrams and distinguish conditional probability from independence.
+            topics:
+              - Use tree and Venn diagrams
+              - Distinguish conditional probability from independence
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-04-07
+            order: 7
+            title: Discrete random variables
+            standardCode: SL 4.7
+            achievementStandard: Construct a probability distribution and compute an expected value.
+            topics:
+              - Construct a probability distribution
+              - Compute an expected value
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-04-08
+            order: 8
+            title: Binomial models
+            standardCode: SL 4.8
+            achievementStandard: Check assumptions for independent trials and calculate probabilities, mean and variance.
+            topics:
+              - Check assumptions for independent trials
+              - Calculate probabilities, mean and variance
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-04-09
+            order: 9
+            title: Normal models
+            standardCode: SL 4.9
+            achievementStandard: Find areas under a normal curve and determine a cutoff from a probability.
+            topics:
+              - Find areas under a normal curve
+              - Determine a cutoff from a probability
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-04-10
+            order: 10
+            title: Reverse regression
+            standardCode: SL 4.10
+            achievementStandard: Fit x on y and choose the appropriate line for a prediction.
+            topics:
+              - Fit x on y
+              - Choose the appropriate line for a prediction
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-04-11
+            order: 11
+            title: Conditional probability
+            standardCode: SL 4.11
+            achievementStandard: Apply the multiplication rule and verify independence algebraically.
+            topics:
+              - Apply the multiplication rule
+              - Verify independence algebraically
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-04-12
+            order: 12
+            title: Standard normal calculations
+            standardCode: SL 4.12
+            achievementStandard: Convert observations to z-scores and recover unknown distribution parameters.
+            topics:
+              - Convert observations to z-scores
+              - Recover unknown distribution parameters
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+      - id: ib-aa-sl-unit-5
+        title: Calculus
+        order: 5
+        concepts:
+          - id: ib-aa-sl-05-01
+            order: 1
+            title: Limits and slopes
+            standardCode: SL 5.1
+            achievementStandard: Estimate a limiting value and connect secant slopes to the derivative.
+            topics:
+              - Estimate a limiting value
+              - Connect secant slopes to the derivative
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-05-02
+            order: 2
+            title: Increasing and decreasing functions
+            standardCode: SL 5.2
+            achievementStandard: Read the sign of the derivative and identify intervals of increase and decrease.
+            topics:
+              - Read the sign of the derivative
+              - Identify intervals of increase and decrease
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-05-03
+            order: 3
+            title: Differentiating powers
+            standardCode: SL 5.3
+            achievementStandard: Apply the power rule to integer exponents and differentiate a sum of terms.
+            topics:
+              - Apply the power rule to integer exponents
+              - Differentiate a sum of terms
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-05-04
+            order: 4
+            title: Tangents and normals
+            standardCode: SL 5.4
+            achievementStandard: Calculate the slope at a point and write equations for both lines.
+            topics:
+              - Calculate the slope at a point
+              - Write equations for both lines
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-05-05
+            order: 5
+            title: Antiderivatives and area
+            standardCode: SL 5.5
+            achievementStandard: Reverse the power rule and use a definite integral to measure area.
+            topics:
+              - Reverse the power rule
+              - Use a definite integral to measure area
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-05-06
+            order: 6
+            title: Rules of differentiation
+            standardCode: SL 5.6
+            achievementStandard: >-
+              Differentiate exponential, logarithmic and trigonometric functions and combine chain,
+              product and quotient rules.
+            topics:
+              - Differentiate exponential, logarithmic and trigonometric functions
+              - Combine chain, product and quotient rules
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-05-07
+            order: 7
+            title: Second derivatives
+            standardCode: SL 5.7
+            achievementStandard: Compare a graph with its first two derivatives and interpret changing slopes.
+            topics:
+              - Compare a graph with its first two derivatives
+              - Interpret changing slopes
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-05-08
+            order: 8
+            title: Extrema and optimization
+            standardCode: SL 5.8
+            achievementStandard: Classify stationary points and inflections and optimize a quantity on a domain.
+            topics:
+              - Classify stationary points and inflections
+              - Optimize a quantity on a domain
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-05-09
+            order: 9
+            title: Motion on a line
+            standardCode: SL 5.9
+            achievementStandard: >-
+              Relate position, velocity and acceleration and distinguish displacement from distance
+              traveled.
+            topics:
+              - Relate position, velocity and acceleration
+              - Distinguish displacement from distance traveled
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-05-10
+            order: 10
+            title: Integration techniques
+            standardCode: SL 5.10
+            achievementStandard: Recognize standard antiderivatives and use a linear substitution and an initial condition.
+            topics:
+              - Recognize standard antiderivatives
+              - Use a linear substitution and an initial condition
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-aa-sl-05-11
+            order: 11
+            title: Definite integrals
+            standardCode: SL 5.11
+            achievementStandard: Evaluate bounds analytically and calculate area between graphs.
+            topics:
+              - Evaluate bounds analytically
+              - Calculate area between graphs
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []

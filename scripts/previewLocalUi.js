@@ -53,6 +53,7 @@ const previewProducts = [
 ].map((product) => ({ ...product, refundPolicy: getRefundDisclosure(product) }));
 
 app.set("view engine", "ejs");
+app.engine("ejs", require("../services/interfaceLanguage").renderPreview);
 app.set("views", path.join(root, "views"));
 app.use(express.json({ limit: "256kb" }));
 app.use(express.static(path.join(root, "public")));

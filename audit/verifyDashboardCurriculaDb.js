@@ -8,6 +8,15 @@ const express = require("express");
 const session = require("express-session");
 const mongoose = require("mongoose");
 const ejs = require("ejs");
+// Keep the artificial unlocked course out of the real app and concurrent checks.
+// The catalog service resolves the directory once, at import time.
+assert.equal(process.env.ALLOW_TEST_DATA_MUTATION, "1");
+assert.equal(process.env.NODE_ENV, "development");
+const syncFs = require("node:fs");
+const auditCatalog = syncFs.mkdtempSync(path.join(require("node:os").tmpdir(), "matths-curricula-"));
+process.once("exit", () => syncFs.rmSync(auditCatalog, { recursive: true, force: true }));
+syncFs.cpSync(path.resolve(__dirname, "../curriculum_folder"), auditCatalog, { recursive: true });
+process.env.MATTHS_AUDIT_CURRICULUM_DIR = auditCatalog;
 const models = require("../models/matthsModel");
 const { User, ConceptProgress, ConceptLesson, Problem, ProblemAttempt, QuickPracticeAttempt,
   AssessmentAttempt, PrivateMockExamAttempt, LearningEvent, DailyPlan, UserNotification } = models;
@@ -24,7 +33,7 @@ const sharedKey = { courseId: "common-math-1", unitId: "polynomials", conceptId:
 const ibId = "ib-aa-hl";
 const ibTitle = "IB 전용 과정";
 const ibConcept = "IB 전용 개념";
-const fixturePath = path.join(root, "curriculum_folder", `ib-aa-hl-audit-${crypto.randomUUID()}.yaml`);
+const fixturePath = path.join(auditCatalog, `ib-aa-hl-audit-${crypto.randomUUID()}.yaml`);
 
 function conceptFrom(data) {
   return data.courses.find((course) => course.id === sharedKey.courseId)
@@ -68,7 +77,7 @@ async function seed(users, now) {
     ]);
     await DailyPlan.collection.insertOne({ userId: user._id, dateKey: getKoreanDateKey(now),
       tasks: [{ _id: new mongoose.Types.ObjectId(), title: "한국 전용 계획", href: "/learn/korean-only", status: "pending" }] });
-    await UserNotification.collection.insertOne({ userId: user._id, kind: "account", title: "공통 계정 알림", message: "계정 안내", readAt: null });
+    await UserNotification.collection.insertOne({ userId: user._id, kind: "account", title: "공통 계정 알림", message: "계정 안내", createdAt: now, readAt: null });
   }
 }
 
@@ -99,17 +108,18 @@ async function verifyServices(users, now) {
       if (index === 1) {
         assert.equal(data.currentLearning.courseTitle, ibTitle);
         assert.equal(data.currentLearning.conceptTitle, ibConcept);
-        assert.equal(data.curriculumCourses.length, 1);
-        assert.ok(data.curriculumCourses.every((course) => course.title === ibTitle));
+        assert.equal(data.curriculumCourses.length, 2);
+        assert.deepEqual(data.curriculumCourses.map(course => course.id), [sharedKey.courseId, ibId]);
       }
     } else {
       assert.equal(data.curriculum.contentStatus, "preparing");
       assert.equal(data.currentLearning, null);
-      assert.deepEqual(data.curriculumCourses, []);
+      assert.deepEqual(data.curriculumCourses.map(course => course.id), [user.curriculumId]);
       assert.deepEqual(data.weakConcepts, []);
       assert.deepEqual(data.recentWrongAnswers, []);
       assert.equal(data.totalConcepts, 0);
-      assert.deepEqual(learningData.courses, []);
+      assert.equal(learningData.courses.length, 1);
+      assert.equal(learningData.continueConcept, null);
     }
     assert.equal(data.todayPlan.tasks.length, index === 0 ? 1 : 0);
   }
@@ -145,7 +155,9 @@ async function verifyServices(users, now) {
 
 async function verifyHttp(users) {
   const app = express();
+  app.locals.publicContactEmail = require("../contactEmail").PUBLIC_CONTACT_EMAIL;
   app.set("views", path.join(root, "views")); app.set("view engine", "ejs");
+  app.engine("ejs", require("../services/interfaceLanguage").renderPreview);
   app.use(express.json());
   app.use(express.urlencoded({ extended: true }));
   app.use(express.static(path.join(root, "public")));
@@ -163,12 +175,33 @@ async function verifyHttp(users) {
     catch (error) { next(error); }
   });
   if (process.env.DASHBOARD_CURRICULUM_PREVIEW === "1") {
-    app.get("/__fixture/accounts", (_req, res) => res.type("html").send(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>커리큘럼 UI 검증 계정</title></head><body><h1>격리된 커리큘럼 UI 검증</h1>${users.map((user) => `<form method="post" action="/__fixture/session/${user._id}"><input type="hidden" name="preview" value="1"><button>${user.curriculumId}</button></form>`).join("")}<a href="/student/register">회원가입 화면</a></body></html>`));
+    app.get("/__fixture/accounts", (_req, res) => res.type("html").send(`<!doctype html>
+      <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+      <title>Matths · 교육과정 미리보기</title>
+      <style>
+        body { max-width: 600px; margin: 8vh auto; padding: 0 22px; font: 16px/1.5 system-ui; color: #161530; background: #f5f6ff }
+        nav { display:flex; flex-wrap:wrap; gap: 20px } a { color:#5935d3 }
+        button { width:100%; text-align:left; font:inherit; font-weight:600; padding:14px 18px; margin:5px 0; border-radius:14px;
+          color:inherit; background:white; border:1px solid #dcdcef; cursor:pointer; display:flex; justify-content:space-between }
+        button:hover, button:focus-visible { border-color:#774df5; color:#5935d3 }
+      </style></head><body><nav><a href="/?lang=en">English home</a><a href="/?lang=ko">한국어 홈</a>
+      <a href="/curriculum">교육과정</a><a href="/student/register">회원가입 화면</a></nav>
+      <h1>학생 화면 미리보기</h1><p>과정을 선택하면 해당 테스트 계정으로 로그인합니다. 실제 계정과 학습 기록에는 영향을 주지 않습니다.</p>
+      ${users.map((user) => `<form method="post" action="/__fixture/session/${user._id}">
+        <input type="hidden" name="preview" value="1"><button>${user.curriculumId}<span aria-hidden="true">→</span></button></form>`).join("")}
+      </body></html>`));
   }
   app.use("/api/v1", require("../routes/api-routes"));
   app.use("/", require("../routes/matths-routes"));
+  if (process.env.DASHBOARD_CURRICULUM_PREVIEW === "1") {
+    app.use("/", require("../routes/parent-routes"));
+    app.use("/", require("../routes/academy-routes"));
+    app.use("/", require("../routes/goat-arena-routes"));
+    app.use("/", require("../routes/exchange-routes"));
+  }
   app.use((error, _req, res, _next) => res.status(error.status || 500).json({ code: error.code, message: error.message }));
-  const listener = await new Promise((resolve) => { const server = app.listen(0, "127.0.0.1", () => resolve(server)); });
+  const port = process.env.DASHBOARD_CURRICULUM_PREVIEW === "1" ? Number(process.env.MATTHS_PREVIEW_PORT || 0) : 0;
+  const listener = await new Promise((resolve) => { const server = app.listen(port, "127.0.0.1", () => resolve(server)); });
   const origin = `http://127.0.0.1:${listener.address().port}`;
   if (process.env.DASHBOARD_CURRICULUM_PREVIEW === "1") {
     for (const key of ["APP_BASE_URL", "PUBLIC_BASE_URL", "ACADEMY_BASE_URL", "ADMIN_BASE_URL", "PARENTS_BASE_URL"]) {
@@ -176,6 +209,15 @@ async function verifyHttp(users) {
     }
   }
   try {
+    for (const query of ["", "?lang=en", "?program=ib-aa-hl", "?program=ap-calculus-bc&lang=en"]) {
+      const response = await fetch(origin + "/curriculum" + query);
+      assert.equal(response.status, 200);
+      const text = await response.text();
+      assert.match(text, /interface-language\.js/);
+      assert.match(text, /공통수학1/);
+      assert.equal((text.match(/class="concept-row"/g) || []).length, 220);
+      assert.doesNotMatch(text, /catalog-picker|course-outline|curriculum\?program=|AP Calculus|IB Mathematics/);
+    }
     for (const user of [users[0], users[1], users.at(-1)]) {
       const authorization = `Bearer ${createAccessToken(user)}`;
       const call = (url) => fetch(`${origin}/api/v1${url}`, { headers: { authorization } });
@@ -215,7 +257,8 @@ async function verifyHttp(users) {
           assert.doesNotMatch(html, /href="\/(?:quick-practice|assessments|wrong-notes|private-mock-exams|war-of-masters|store)"/);
         }
         if (user.curriculumId === "ap-calculus-bc") {
-          assert.match(html, /콘텐츠 준비 중/);
+          assert.match(html, /선택한 커리큘럼의 학습 콘텐츠는 준비 중입니다/);
+          assert.doesNotMatch(html, /course-outline|BC 10\.15|href="\/learn\/ap-calculus-bc/);
           assert.doesNotMatch(html, /학습 기록을 불러오지 못했습니다|교육과정 데이터를 불러오지 못했습니다/);
         }
         if (user.curriculumId === ibId && page !== "/main") assert.ok(html.includes(ibTitle));
@@ -244,7 +287,7 @@ async function main() {
     for (const id of CURRICULUM_IDS) {
       const catalog = loadCurriculum(id);
       assert.equal(catalog.curriculum.id, id);
-      assert.equal(catalog.courses.length, id === "kr-2022" ? 13 : 0);
+      assert.equal(catalog.courses.length, id === "kr-2022" ? 13 : 1);
     }
     const document = { schemaVersion: 1, curriculum: { id: ibId, title: ibTitle }, courses: [{
       id: sharedKey.courseId, officialTitle: ibTitle, units: [{ id: sharedKey.unitId, title: "IB 전용 단원", concepts: [{
@@ -257,7 +300,7 @@ async function main() {
     assert.equal(loadCurriculum("kr-2022").courses.length, 13);
     assert.equal(loadCurriculum(ibId).courses[0].officialTitle, ibTitle);
     assert.equal(loadCurriculum("kr-2022").curriculum.id, "kr-2022");
-    assert.equal(loadCurriculum("ap-calculus-bc").courses.length, 0);
+    assert.equal(loadCurriculum("ap-calculus-bc").courses.length, 1);
     process.env.NODE_ENV = originalEnvironment;
     await mongoose.connect(process.env.DB, { autoIndex: false });
     const users = await User.create(CURRICULUM_IDS.map((curriculumId, index) => ({
@@ -277,7 +320,6 @@ async function main() {
   } finally {
     process.env.NODE_ENV = originalEnvironment;
     await mongoose.disconnect();
-    await fs.rm(fixturePath, { force: true });
     clearCurriculumCache();
   }
 }

@@ -1,3 +1,4 @@
+const { withLanguageControls } = require("./services/interfaceLanguage");
 const express = require('express');
 const server = express();
 const { PUBLIC_CONTACT_EMAIL } = require("./contactEmail");
@@ -117,7 +118,7 @@ server.engine("ejs", (filePath, options, callback) => {
         );
         return callback(
             null,
-            versionStaticAssetReferences(consentManagedHtml)
+            versionStaticAssetReferences(withLanguageControls(filePath, consentManagedHtml))
         );
     });
 });

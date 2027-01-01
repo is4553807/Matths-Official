@@ -69,8 +69,15 @@ document.addEventListener(
     progress.style.strokeDasharray =
       String(circumference);
 
-    function setMath(element, value) {
+    const mathSources = new Map();
+    document.addEventListener("matths:languagechange", () => {
+      mathSources.forEach((source, element) => setMath(element, source));
+    });
+
+    function setMath(element, source) {
       if (!element) return;
+      mathSources.set(element, source);
+      const value = window.matthsDrillText?.(source || "") ?? source;
       if (window.MatthsMath) {
         window.MatthsMath.setText(element, value);
       } else {
