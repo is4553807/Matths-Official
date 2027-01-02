@@ -10,6 +10,7 @@ const { withLanguageControls } = require("../services/interfaceLanguage");
 const { CURRICULUM_OPTIONS } = require("../constants/curricula");
 const { loadCurriculum, buildLearningViewModel } = require("../services/curriculumService");
 const ejs = require("ejs");
+const yaml = require("js-yaml");
 
 const example = '<html lang="ko"><head></head><body></body></html>';
 assert.equal(withLanguageControls("admin-users.ejs", example), example);
@@ -80,19 +81,44 @@ function expectedCodes(id, unit) {
   return result;
 }
 
+const scopeByLevel = {
+  SL: "Standard and Higher Levels",
+  AHL: "Higher Level extension",
+  "AB/BC": "Shared by AB and BC",
+  BC: "BC only",
+};
+
 const allIds = new Set();
 const outlines = {};
 for (const [id, expected] of Object.entries(counts)) {
+  // Check the source as well as the normalized model. The loader fills in
+  // missing orders and recalculates counts, which can hide errors in YAML.
+  const source = yaml.load(read("curriculum_folder", id + ".yaml"));
+  assert.equal(source.schemaVersion, 1, id);
+  assert.equal(source.curriculum.id, id);
+  assert.deepEqual(source.courses.map(course => course.id), [id]);
+  const [raw] = source.courses;
+  assert.equal(raw.officialTitle, source.curriculum.title);
+  assert.equal(raw.category, id.startsWith("ib-") ? "ib-dp" : "ap");
+  assert.equal(raw.developmentLocked, true, id);
+  assert.equal(raw.conceptCount, expected.reduce((sum, value) => sum + value, 0), id);
   const data = loadCurriculum(id);
   assert.equal(data.curriculum.id, id);
   assert.equal(data.curriculum.contentStatus, "preparing");
   assert.deepEqual(data.courses.map(course => course.id), [id]);
   const [course] = data.courses;
   assert.equal(course.developmentLocked, true);
+  assert.equal(course.officialTitle, raw.officialTitle);
+  assert.equal(course.category, raw.category);
+  assert.equal(course.units.length, raw.units.length);
   assert.deepEqual(course.units.map(unit => unit.concepts.length), expected);
   const codes = new Map();
   for (const [i, unit] of course.units.entries()) {
+    assert.equal(raw.units[i].order, i + 1, unit.id);
     assert.equal(unit.order, i + 1);
+    assert.ok(unit.title.trim(), unit.id);
+    assert.equal(unit.title, raw.units[i].title);
+    assert.deepEqual(unit.concepts, raw.units[i].concepts, unit.id);
     assert.equal(unit.id, id + "-unit-" + unit.order);
     assert.deepEqual(unit.concepts.map(c => c.standardCode), expectedCodes(id, unit.order), unit.id);
     for (const [j, concept] of unit.concepts.entries()) {
@@ -102,8 +128,12 @@ for (const [id, expected] of Object.entries(counts)) {
       const suffix = concept.standardCode.split(" ")[1].split(".").map(n => n.padStart(2, "0")).join("-");
       assert.equal(concept.id, id + "-" + suffix);
       assert.ok(concept.title.trim() && concept.achievementStandard.trim());
+      const level = concept.standardCode.split(" ")[0];
+      assert.deepEqual(concept.scopeNotes, [scopeByLevel[level]], concept.id);
+      assert.ok(Array.isArray(concept.visualizationIdeas), concept.id);
+      assert.ok(Array.isArray(concept.topics), concept.id);
       assert.equal(concept.topics.length, 2);
-      assert.equal(new Set(concept.topics).size, 2);
+      assert.equal(new Set(concept.topics.map(t => t.trim().toLowerCase())).size, 2, concept.id);
       assert.ok(concept.topics.every(label => label.trim()));
       assert.ok(!codes.has(concept.standardCode));
       codes.set(concept.standardCode, [concept.title, concept.achievementStandard, ...concept.topics]);
