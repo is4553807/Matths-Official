@@ -15,7 +15,14 @@ This README describes the current working tree as of 2026-10-12 KST.
 - Apple native commerce and server notifications
 - SMTP email delivery
 
-The user interface is Korean. English engineering documentation is available in `docs/logic_en`.
+The web interface defaults to Korean. The header’s 한국어 / English control
+switches the interface in place and stores only the display preference in a
+first-party `matths_language` cookie for one year. It does not change the
+account curriculum, school or learning history. The English UI dictionary
+(`public/i18n/en.json`) is loaded on demand. Use normalized Korean text as
+keys and mark user-authored text with `translate="no"`. Unmapped strings
+stay in Korean. Admin pages, payment handoffs and authored lesson content
+are outside the English UI scope. Engineering docs are in `docs/logic_en`.
 
 ## Local setup
 
@@ -120,9 +127,19 @@ instead of mixing catalogs. The catalog metadata includes `label` and
 `contentStatus` (`ready` or `preparing`). Production catalog caches refresh on
 restart; development caches check source signatures on subsequent reads.
 
-Currently only the Korean curriculum has authored catalog files. IB/AP accounts
-receive an empty matching catalog and a preparation message, without Korean
-course previews, generic Korean coaching, or broken-data retry messages. Shared
+The public curriculum page always renders the existing Korean catalog.
+Switching interface language keeps the same course order, concepts and links.
+The six IB/AP YAML files are locked curriculum skeletons only. They follow the
+same course → unit → concept → topic hierarchy and use the registration IDs.
+They add no tabs, new pages, lessons or dashboard previews. Accounts with an
+unreleased curriculum retain the original preparation notice.
+
+The outlines use original English learning goals aligned to the
+[IB AA](https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/dp-mathematics-analysis-and-approaches-guide-en.pdf)
+and [IB AI](https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/dp-mathematics-applications-and-interpretation-guide-en.pdf)
+first-assessment 2021 guides and the [College Board AP framework](https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-bc-course-at-a-glance.pdf).
+Each HL course includes its SL core and AHL extensions. AB preserves gaps in
+the official numbering where BC-only topics are omitted. Shared
 account notices and academy attendance remain visible. Korean-only practice,
 assessment, wrong-note, weekly-mock, Arena, and textbook navigation is hidden for
 international accounts. Direct question/assessment submission and these product
@@ -134,6 +151,7 @@ accounts until their corresponding tour is available.
 Run the isolated mixed-curriculum DB/HTTP and rendered-page checks with:
 
 ```bash
+npm run interface:verify
 npm run dashboard-curricula:verify
 ```
 

@@ -10,7 +10,7 @@
     "start": "node server.js",
     "gtm:verify": "node scripts/verifyGoogleTagManagerIntegration.js",
     "custom-weekly-mock:verify": "node scripts/verifyCustomWeeklyMockDelivery.js",
-    "korean-only:verify": "node scripts/verifyKoreanOnlyInterface.js",
+    "interface:verify": "node scripts/verifyBilingualInterface.js",
     "overseas-institutions:verify": "node scripts/verifyOverseasInstitutions.js",
     "auth-email-only:verify": "node scripts/verifyEmailOnlyLogin.js",
     "role-web-login:verify": "node scripts/verifyRoleWebLogin.js",

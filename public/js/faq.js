@@ -27,16 +27,25 @@
       });
     }
 
-    function filterItems() {
-      const query = normalized(input.value);
-      let visibleCount = 0;
-
+    // Retain the previous language's search terms so switching languages
+    // doesn't hide an open answer that matched the user's original query.
+    const searchIndex = new Map(items.map(item => [item, new Set([normalized(item.dataset.search)])]));
+    function indexLanguage() {
       items.forEach((item) => {
         const question = item.querySelector("summary strong")?.textContent || "";
         const answer = item.querySelector(".faq-answer")?.textContent || "";
-        const searchText = `${item.dataset.search || ""} ${question} ${answer}`.toLocaleLowerCase("ko-KR");
+        searchIndex.get(item).add(normalized(question + " " + answer));
+      });
+    }
+
+    function filterItems() {
+      const terms = normalized(input.value).split(" ");
+      let visibleCount = 0;
+
+      items.forEach((item) => {
+        const searchText = Array.from(searchIndex.get(item)).join(" ");
         const matchesCategory = activeCategory === "all" || item.dataset.category === activeCategory;
-        const matchesQuery = !query || query.split(" ").every((term) => searchText.includes(term));
+        const matchesQuery = terms.every((term) => searchText.includes(term));
         const isVisible = matchesCategory && matchesQuery;
         item.hidden = !isVisible;
         if (isVisible) visibleCount += 1;
@@ -45,7 +54,7 @@
 
       count.textContent = `${visibleCount}개의 질문`;
       empty.hidden = visibleCount !== 0;
-      clearButton.hidden = query.length === 0;
+      clearButton.hidden = !input.value.trim();
     }
 
     function resetAll() {
@@ -57,6 +66,11 @@
 
     form.addEventListener("submit", (event) => event.preventDefault());
     input.addEventListener("input", filterItems);
+    indexLanguage();
+    document.addEventListener("matths:languagechange", () => {
+      indexLanguage();
+      filterItems();
+    });
     clearButton.addEventListener("click", resetAll);
     resetButton.addEventListener("click", resetAll);
 

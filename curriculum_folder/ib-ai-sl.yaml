@@ -1,0 +1,490 @@
+schemaVersion: 1
+curriculum:
+  id: ib-ai-sl
+  title: 'IB Mathematics: Applications and Interpretation SL'
+  source:
+    type: official-curriculum
+    title: 'IB Mathematics: Applications and Interpretation (first assessment 2021)'
+    url: >-
+      https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/dp-mathematics-applications-and-interpretation-guide-en.pdf
+grade:
+  id: ib-dp
+  title: IB Diploma Programme
+  recommendedGrades:
+    - 11
+    - 12
+coursePlacementPolicy:
+  type: school-defined
+  description: Recommended grades are illustrative. Schools determine the schedule.
+editorialPolicy:
+  achievementStandards: Original Matths learning targets aligned to the referenced syllabus sections.
+  topics: Matths study checkpoints for the curriculum outline.
+  visualizationIdeas: Reserved for lesson development.
+courses:
+  - id: ib-ai-sl
+    officialTitle: 'IB Mathematics: Applications and Interpretation SL'
+    category: ib-dp
+    categoryTitle: IB Diploma Programme
+    recommendedGrades:
+      - 11
+      - 12
+    prerequisites: []
+    defaultSemester: school-defined
+    developmentLocked: true
+    conceptCount: 39
+    units:
+      - id: ib-ai-sl-unit-1
+        title: Number and algebra
+        order: 1
+        concepts:
+          - id: ib-ai-sl-01-01
+            order: 1
+            title: Scientific notation
+            standardCode: SL 1.1
+            achievementStandard: Convert between ordinary and scientific notation to compare the sizes of numbers.
+            topics:
+              - Write numbers in scientific notation
+              - Compare orders of magnitude
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-01-02
+            order: 2
+            title: Arithmetic sequences and series
+            standardCode: SL 1.2
+            achievementStandard: Use the first term and common difference to find a term or a partial sum.
+            topics:
+              - Find a term using the first term and common difference
+              - Sum a finite arithmetic series
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-01-03
+            order: 3
+            title: Geometric sequences and series
+            standardCode: SL 1.3
+            achievementStandard: Use the first term and common ratio to find a term or a partial sum.
+            topics:
+              - Find a term using the first term and common ratio
+              - Sum a finite geometric series
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-01-04
+            order: 4
+            title: Compound growth
+            standardCode: SL 1.4
+            achievementStandard: Model compound interest and estimate depreciation and inflation.
+            topics:
+              - Model compound interest
+              - Estimate depreciation and inflation
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-01-05
+            order: 5
+            title: Powers and logarithms
+            standardCode: SL 1.5
+            achievementStandard: Simplify integer powers and recover an exponent using logarithms.
+            topics:
+              - Simplify integer powers
+              - Recover an exponent using logarithms
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-01-06
+            order: 6
+            title: Accuracy and error
+            standardCode: SL 1.6
+            achievementStandard: Round to a stated precision and bound the percentage error.
+            topics:
+              - Round to a stated precision
+              - Bound the percentage error
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-01-07
+            order: 7
+            title: Loans and annuities
+            standardCode: SL 1.7
+            achievementStandard: Calculate periodic payments and track outstanding principal using technology.
+            topics:
+              - Calculate periodic payments
+              - Track outstanding principal using technology
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-01-08
+            order: 8
+            title: Numerical equation solving
+            standardCode: SL 1.8
+            achievementStandard: Solve simultaneous equations using technology and find real polynomial roots.
+            topics:
+              - Solve simultaneous equations using technology
+              - Find real polynomial roots
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+      - id: ib-ai-sl-unit-2
+        title: Functions
+        order: 2
+        concepts:
+          - id: ib-ai-sl-02-01
+            order: 1
+            title: Equations of straight lines
+            standardCode: SL 2.1
+            achievementStandard: >-
+              Write a line in different forms and use slopes to identify parallel and perpendicular
+              lines.
+            topics:
+              - Rewrite an equation in different forms
+              - Compare slopes of parallel and perpendicular lines
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-02-02
+            order: 2
+            title: Functions and inverses
+            standardCode: SL 2.2
+            achievementStandard: Identify the domain and range of a function and explain how they switch for its inverse.
+            topics:
+              - Identify the domain and range
+              - Interpret an inverse function
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-02-03
+            order: 3
+            title: Graphing functions
+            standardCode: SL 2.3
+            achievementStandard: Sketch from an equation and choose a suitable viewing window.
+            topics:
+              - Sketch from an equation
+              - Choose a suitable viewing window
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-02-04
+            order: 4
+            title: Key features of graphs
+            standardCode: SL 2.4
+            achievementStandard: Locate intercepts and extrema and estimate intersections using technology.
+            topics:
+              - Locate intercepts and extrema
+              - Estimate intersections using technology
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-02-05
+            order: 5
+            title: Families of models
+            standardCode: SL 2.5
+            achievementStandard: >-
+              Fit linear, quadratic, power and exponential curves and represent periodic behavior with a
+              sinusoid.
+            topics:
+              - Fit linear, quadratic, power and exponential curves
+              - Represent periodic behavior with a sinusoid
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-02-06
+            order: 6
+            title: The modeling cycle
+            standardCode: SL 2.6
+            achievementStandard: Build a model, compare its predictions with the data and revise it as needed.
+            topics:
+              - Define variables and state assumptions
+              - Check predictions against observations
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+      - id: ib-ai-sl-unit-3
+        title: Geometry and trigonometry
+        order: 3
+        concepts:
+          - id: ib-ai-sl-03-01
+            order: 1
+            title: Spatial measurement
+            standardCode: SL 3.1
+            achievementStandard: Find distances and midpoints in space and calculate surface areas and volumes.
+            topics:
+              - Find distances and midpoints in space
+              - Calculate surface areas and volumes
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-03-02
+            order: 2
+            title: Solving triangles
+            standardCode: SL 3.2
+            achievementStandard: >-
+              Select a trigonometric ratio, sine rule or cosine rule and calculate the area from two
+              sides and an angle.
+            topics:
+              - Select a trigonometric ratio, sine rule or cosine rule
+              - Calculate the area from two sides and an angle
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-03-03
+            order: 3
+            title: Bearings and elevation
+            standardCode: SL 3.3
+            achievementStandard: Translate a bearing into a sketch and calculate a height or distance in context.
+            topics:
+              - Translate a bearing into a sketch
+              - Calculate a height or distance in context
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-03-04
+            order: 4
+            title: Arc length and sector area
+            standardCode: SL 3.4
+            achievementStandard: Use the radius and central angle in degrees to calculate arc length and sector area.
+            topics:
+              - Use a central angle in degrees to find arc length
+              - Calculate the area of a sector
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-03-05
+            order: 5
+            title: Perpendicular bisectors
+            standardCode: SL 3.5
+            achievementStandard: Find a midpoint and perpendicular gradient and construct a locus of equal distances.
+            topics:
+              - Find a midpoint and perpendicular gradient
+              - Construct a locus of equal distances
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-03-06
+            order: 6
+            title: Voronoi diagrams
+            standardCode: SL 3.6
+            achievementStandard: Partition a region by nearest site and decide where to locate a new facility.
+            topics:
+              - Partition a region by nearest site
+              - Decide where to locate a new facility
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+      - id: ib-ai-sl-unit-4
+        title: Statistics and probability
+        order: 4
+        concepts:
+          - id: ib-ai-sl-04-01
+            order: 1
+            title: Sampling and bias
+            standardCode: SL 4.1
+            achievementStandard: Choose a representative sample and identify sources of bias and outliers.
+            topics:
+              - Choose a representative sample
+              - Identify sources of bias and outliers
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-04-02
+            order: 2
+            title: Representing data
+            standardCode: SL 4.2
+            achievementStandard: Construct histograms and box plots and read quantiles from cumulative frequency curves.
+            topics:
+              - Construct histograms and box plots
+              - Read quantiles from cumulative frequency curves
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-04-03
+            order: 3
+            title: Center and spread
+            standardCode: SL 4.3
+            achievementStandard: Compare means and medians and interpret variance, standard deviation and quartiles.
+            topics:
+              - Compare means and medians
+              - Interpret variance, standard deviation and quartiles
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-04-04
+            order: 4
+            title: Correlation and regression
+            standardCode: SL 4.4
+            achievementStandard: Interpret Pearson’s correlation coefficient and use a regression line for prediction.
+            topics:
+              - Interpret Pearson’s correlation coefficient
+              - Use a regression line for prediction
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-04-05
+            order: 5
+            title: Probability basics
+            standardCode: SL 4.5
+            achievementStandard: Build a sample space and link relative frequency to expected counts.
+            topics:
+              - Build a sample space
+              - Link relative frequency to expected counts
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-04-06
+            order: 6
+            title: Combined events
+            standardCode: SL 4.6
+            achievementStandard: Use tree and Venn diagrams and distinguish conditional probability from independence.
+            topics:
+              - Use tree and Venn diagrams
+              - Distinguish conditional probability from independence
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-04-07
+            order: 7
+            title: Discrete random variables
+            standardCode: SL 4.7
+            achievementStandard: Construct a probability distribution and compute an expected value.
+            topics:
+              - Construct a probability distribution
+              - Compute an expected value
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-04-08
+            order: 8
+            title: Binomial models
+            standardCode: SL 4.8
+            achievementStandard: Check assumptions for independent trials and calculate probabilities, mean and variance.
+            topics:
+              - Check assumptions for independent trials
+              - Calculate probabilities, mean and variance
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-04-09
+            order: 9
+            title: Normal models
+            standardCode: SL 4.9
+            achievementStandard: Find areas under a normal curve and determine a cutoff from a probability.
+            topics:
+              - Find areas under a normal curve
+              - Determine a cutoff from a probability
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-04-10
+            order: 10
+            title: Rank correlation
+            standardCode: SL 4.10
+            achievementStandard: Rank paired observations and compare Spearman’s and Pearson’s coefficients.
+            topics:
+              - Rank paired observations
+              - Compare Spearman’s and Pearson’s coefficients
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-04-11
+            order: 11
+            title: Hypothesis testing
+            standardCode: SL 4.11
+            achievementStandard: Set up chi-square tests of fit and independence and compare means with a t-test.
+            topics:
+              - Set up chi-square tests of fit and independence
+              - Compare means with a t-test
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+      - id: ib-ai-sl-unit-5
+        title: Calculus
+        order: 5
+        concepts:
+          - id: ib-ai-sl-05-01
+            order: 1
+            title: Limits and slopes
+            standardCode: SL 5.1
+            achievementStandard: Estimate a limiting value and connect secant slopes to the derivative.
+            topics:
+              - Estimate a limiting value
+              - Connect secant slopes to the derivative
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-05-02
+            order: 2
+            title: Increasing and decreasing functions
+            standardCode: SL 5.2
+            achievementStandard: Read the sign of the derivative and identify intervals of increase and decrease.
+            topics:
+              - Read the sign of the derivative
+              - Identify intervals of increase and decrease
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-05-03
+            order: 3
+            title: Differentiating powers
+            standardCode: SL 5.3
+            achievementStandard: Apply the power rule to integer exponents and differentiate a sum of terms.
+            topics:
+              - Apply the power rule to integer exponents
+              - Differentiate a sum of terms
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-05-04
+            order: 4
+            title: Tangents and normals
+            standardCode: SL 5.4
+            achievementStandard: Calculate the slope at a point and write equations for both lines.
+            topics:
+              - Calculate the slope at a point
+              - Write equations for both lines
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-05-05
+            order: 5
+            title: Antiderivatives and area
+            standardCode: SL 5.5
+            achievementStandard: Reverse the power rule and use a definite integral to measure area.
+            topics:
+              - Reverse the power rule
+              - Use a definite integral to measure area
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-05-06
+            order: 6
+            title: Stationary points
+            standardCode: SL 5.6
+            achievementStandard: Find where the derivative vanishes and recognize local maxima and minima.
+            topics:
+              - Find where the derivative vanishes
+              - Recognize local maxima and minima
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-05-07
+            order: 7
+            title: Applied optimization
+            standardCode: SL 5.7
+            achievementStandard: Form an objective function and compare feasible endpoints and turning points.
+            topics:
+              - Form an objective function
+              - Compare feasible endpoints and turning points
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []
+          - id: ib-ai-sl-05-08
+            order: 8
+            title: Trapezoidal approximation
+            standardCode: SL 5.8
+            achievementStandard: Partition an interval and approximate a definite integral from tabulated data.
+            topics:
+              - Partition an interval
+              - Approximate a definite integral from tabulated data
+            scopeNotes:
+              - Standard and Higher Levels
+            visualizationIdeas: []

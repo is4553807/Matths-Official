@@ -94,7 +94,7 @@
   }) %>
 
   <div class="sidebar-spacer"></div>
-  <div class="sidebar-profile" data-tutorial-target="dashboard-profile">
+  <div class="sidebar-profile" <%= typeof profileFallback !== "undefined" && profileFallback ? "data-profile-fallback" : "" %> data-tutorial-target="dashboard-profile">
     <a
       class="<%= sidebarProfileAvatarClass %>"
       href="/profile"
@@ -113,7 +113,7 @@
       <% } %>
     </a>
     <div class="profile-copy">
-      <strong><%= sidebarProfileName %></strong>
+      <strong translate="<%= typeof profileFallback !== "undefined" && profileFallback ? "yes" : "no" %>"><%= sidebarProfileName %></strong>
       <small><%= sidebarProfileSubtitle %></small>
     </div>
     <% if (sidebarShowLogout) { %>

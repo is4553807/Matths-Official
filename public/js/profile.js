@@ -432,7 +432,9 @@
       }
 
       const confirmed = window.confirm(
-        "탈퇴하면 개인정보와 로그인 정보는 즉시 제거되며 계정을 복구할 수 없습니다. 계속할까요?"
+        document.documentElement.lang === "en"
+          ? "This immediately deletes your personal information and sign-in details. You cannot recover your account. Continue?"
+          : "탈퇴하면 개인정보와 로그인 정보는 즉시 제거되며 계정을 복구할 수 없습니다. 계속할까요?"
       );
 
       if (!confirmed) {
