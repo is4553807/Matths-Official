@@ -62,6 +62,24 @@ const counts = {
   "ap-calculus-ab": [16, 10, 6, 7, 12, 11, 7, 12],
   "ap-calculus-bc": [16, 10, 6, 7, 12, 14, 9, 13, 9, 15],
 };
+// Keep College Board topic numbers in AB even when a BC-only topic is skipped.
+const bcOnly = new Set(["6.11", "6.12", "6.13", "7.5", "7.9", "8.13"]);
+function expectedCodes(id, unit) {
+  if (id.startsWith("ib-")) {
+    const slCount = counts[id.replace(/-hl$/, "-sl")][unit - 1];
+    return Array.from({ length: counts[id][unit - 1] }, (_, i) =>
+      (i < slCount ? "SL " : "AHL ") + unit + "." + (i + 1)
+    );
+  }
+  const result = [];
+  for (let n = 1; n <= counts["ap-calculus-bc"][unit - 1]; n++) {
+    const key = unit + "." + n;
+    const extension = unit > 8 || bcOnly.has(key);
+    if (!extension || id === "ap-calculus-bc") result.push((extension ? "BC " : "AB/BC ") + key);
+  }
+  return result;
+}
+
 const allIds = new Set();
 const outlines = {};
 for (const [id, expected] of Object.entries(counts)) {
@@ -75,15 +93,20 @@ for (const [id, expected] of Object.entries(counts)) {
   const codes = new Map();
   for (const [i, unit] of course.units.entries()) {
     assert.equal(unit.order, i + 1);
+    assert.equal(unit.id, id + "-unit-" + unit.order);
+    assert.deepEqual(unit.concepts.map(c => c.standardCode), expectedCodes(id, unit.order), unit.id);
     for (const [j, concept] of unit.concepts.entries()) {
       assert.equal(concept.order, j + 1);
       assert.ok(concept.id.startsWith(id + "-") && !allIds.has(concept.id));
       allIds.add(concept.id);
-      assert.ok(concept.title && concept.achievementStandard);
+      const suffix = concept.standardCode.split(" ")[1].split(".").map(n => n.padStart(2, "0")).join("-");
+      assert.equal(concept.id, id + "-" + suffix);
+      assert.ok(concept.title.trim() && concept.achievementStandard.trim());
+      assert.equal(concept.topics.length, 2);
       assert.equal(new Set(concept.topics).size, 2);
       assert.ok(concept.topics.every(label => label.trim()));
       assert.ok(!codes.has(concept.standardCode));
-      codes.set(concept.standardCode, [concept.title, ...concept.topics]);
+      codes.set(concept.standardCode, [concept.title, concept.achievementStandard, ...concept.topics]);
     }
   }
   outlines[id] = codes;
@@ -128,11 +151,6 @@ for (const [core, extended, prefix] of [
     assert.deepEqual(outlines[extended].get(code), goals, code);
   }
 }
-for (const code of ["6.11", "6.12", "6.13", "7.5", "7.9", "8.13", "9.1", "10.15"]) {
-  assert.ok(outlines["ap-calculus-bc"].has("BC " + code));
-  assert.ok(!outlines["ap-calculus-ab"].has("AB/BC " + code));
-}
-
 const viewFiles = fs
   .readdirSync(path.join(root, "views"), { withFileTypes: true })
   .filter((entry) => entry.isFile() && entry.name.endsWith(".ejs"))

@@ -41,32 +41,32 @@ courses:
             order: 1
             title: Scientific notation
             standardCode: SL 1.1
-            achievementStandard: Convert between decimals and powers of ten and compare orders of magnitude.
+            achievementStandard: Convert between ordinary and scientific notation to compare the sizes of numbers.
             topics:
-              - Convert between decimals and powers of ten
+              - Write numbers in scientific notation
               - Compare orders of magnitude
             scopeNotes:
               - Standard and Higher Levels
             visualizationIdeas: []
           - id: ib-aa-sl-01-02
             order: 2
-            title: Arithmetic sequences
+            title: Arithmetic sequences and series
             standardCode: SL 1.2
-            achievementStandard: Find a term from the common difference and sum a finite progression.
+            achievementStandard: Use the first term and common difference to find a term or a partial sum.
             topics:
-              - Find a term from the common difference
-              - Sum a finite progression
+              - Find a term using the first term and common difference
+              - Sum a finite arithmetic series
             scopeNotes:
               - Standard and Higher Levels
             visualizationIdeas: []
           - id: ib-aa-sl-01-03
             order: 3
-            title: Geometric sequences
+            title: Geometric sequences and series
             standardCode: SL 1.3
-            achievementStandard: Find a term from the common ratio and calculate a geometric sum.
+            achievementStandard: Use the first term and common ratio to find a term or a partial sum.
             topics:
-              - Find a term from the common ratio
-              - Calculate a geometric sum
+              - Find a term using the first term and common ratio
+              - Sum a finite geometric series
             scopeNotes:
               - Standard and Higher Levels
             visualizationIdeas: []
@@ -105,12 +105,12 @@ courses:
             visualizationIdeas: []
           - id: ib-aa-sl-01-07
             order: 7
-            title: Rational powers and log laws
+            title: Rational exponents and logarithms
             standardCode: SL 1.7
-            achievementStandard: Rewrite radicals as powers and change the logarithm base.
+            achievementStandard: Simplify rational powers and use logarithm laws to rewrite expressions.
             topics:
-              - Rewrite radicals as powers
-              - Change the logarithm base
+              - Write radicals as rational powers
+              - Apply the change-of-base formula
             scopeNotes:
               - Standard and Higher Levels
             visualizationIdeas: []
@@ -142,12 +142,14 @@ courses:
         concepts:
           - id: ib-aa-sl-02-01
             order: 1
-            title: Straight lines
+            title: Equations of straight lines
             standardCode: SL 2.1
-            achievementStandard: Convert between line equations and compare parallel and perpendicular gradients.
+            achievementStandard: >-
+              Write a line in different forms and use slopes to identify parallel and perpendicular
+              lines.
             topics:
-              - Convert between line equations
-              - Compare parallel and perpendicular gradients
+              - Rewrite an equation in different forms
+              - Compare slopes of parallel and perpendicular lines
             scopeNotes:
               - Standard and Higher Levels
             visualizationIdeas: []
@@ -155,10 +157,10 @@ courses:
             order: 2
             title: Functions and inverses
             standardCode: SL 2.2
-            achievementStandard: Specify domain and range and reverse a mapping and interpret its inverse.
+            achievementStandard: Identify the domain and range of a function and explain how they switch for its inverse.
             topics:
-              - Specify domain and range
-              - Reverse a mapping and interpret its inverse
+              - Identify the domain and range
+              - Interpret an inverse function
             scopeNotes:
               - Standard and Higher Levels
             visualizationIdeas: []
@@ -460,12 +462,12 @@ courses:
             visualizationIdeas: []
           - id: ib-aa-sl-04-10
             order: 10
-            title: Reverse regression
+            title: Regression of x on y
             standardCode: SL 4.10
-            achievementStandard: Fit x on y and choose the appropriate line for a prediction.
+            achievementStandard: Choose the appropriate regression line to predict one variable from the other.
             topics:
-              - Fit x on y
-              - Choose the appropriate line for a prediction
+              - Fit a line to predict x from y
+              - Select the regression line for the variable being predicted
             scopeNotes:
               - Standard and Higher Levels
             visualizationIdeas: []
@@ -613,10 +615,10 @@ courses:
             order: 11
             title: Definite integrals
             standardCode: SL 5.11
-            achievementStandard: Evaluate bounds analytically and calculate area between graphs.
+            achievementStandard: Evaluate definite integrals analytically and use them to find the area between curves.
             topics:
-              - Evaluate bounds analytically
-              - Calculate area between graphs
+              - Evaluate a definite integral using an antiderivative
+              - Find the area between two curves
             scopeNotes:
               - Standard and Higher Levels
             visualizationIdeas: []

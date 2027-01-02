@@ -41,32 +41,32 @@ courses:
             order: 1
             title: Scientific notation
             standardCode: SL 1.1
-            achievementStandard: Convert between decimals and powers of ten and compare orders of magnitude.
+            achievementStandard: Convert between ordinary and scientific notation to compare the sizes of numbers.
             topics:
-              - Convert between decimals and powers of ten
+              - Write numbers in scientific notation
               - Compare orders of magnitude
             scopeNotes:
               - Standard and Higher Levels
             visualizationIdeas: []
           - id: ib-aa-hl-01-02
             order: 2
-            title: Arithmetic sequences
+            title: Arithmetic sequences and series
             standardCode: SL 1.2
-            achievementStandard: Find a term from the common difference and sum a finite progression.
+            achievementStandard: Use the first term and common difference to find a term or a partial sum.
             topics:
-              - Find a term from the common difference
-              - Sum a finite progression
+              - Find a term using the first term and common difference
+              - Sum a finite arithmetic series
             scopeNotes:
               - Standard and Higher Levels
             visualizationIdeas: []
           - id: ib-aa-hl-01-03
             order: 3
-            title: Geometric sequences
+            title: Geometric sequences and series
             standardCode: SL 1.3
-            achievementStandard: Find a term from the common ratio and calculate a geometric sum.
+            achievementStandard: Use the first term and common ratio to find a term or a partial sum.
             topics:
-              - Find a term from the common ratio
-              - Calculate a geometric sum
+              - Find a term using the first term and common ratio
+              - Sum a finite geometric series
             scopeNotes:
               - Standard and Higher Levels
             visualizationIdeas: []
@@ -105,12 +105,12 @@ courses:
             visualizationIdeas: []
           - id: ib-aa-hl-01-07
             order: 7
-            title: Rational powers and log laws
+            title: Rational exponents and logarithms
             standardCode: SL 1.7
-            achievementStandard: Rewrite radicals as powers and change the logarithm base.
+            achievementStandard: Simplify rational powers and use logarithm laws to rewrite expressions.
             topics:
-              - Rewrite radicals as powers
-              - Change the logarithm base
+              - Write radicals as rational powers
+              - Apply the change-of-base formula
             scopeNotes:
               - Standard and Higher Levels
             visualizationIdeas: []
@@ -193,25 +193,25 @@ courses:
             visualizationIdeas: []
           - id: ib-aa-hl-01-15
             order: 15
-            title: Proof strategies
+            title: Proof and disproof
             standardCode: AHL 1.15
-            achievementStandard: Prove a statement by induction and construct a contradiction or counterexample.
+            achievementStandard: Use induction or contradiction to prove a claim, or give a counterexample to disprove it.
             topics:
-              - Prove a statement by induction
-              - Construct a contradiction or counterexample
+              - Prove a statement by induction or contradiction
+              - Disprove a claim with a counterexample
             scopeNotes:
               - Higher Level extension
             visualizationIdeas: []
           - id: ib-aa-hl-01-16
             order: 16
-            title: Linear systems
+            title: Systems of linear equations
             standardCode: AHL 1.16
             achievementStandard: >-
-              Eliminate variables in three equations and classify unique, inconsistent and dependent
-              systems.
+              Use elimination to decide whether a linear system has one solution, no solution or
+              infinitely many solutions.
             topics:
-              - Eliminate variables in three equations
-              - Classify unique, inconsistent and dependent systems
+              - Eliminate variables in a system of three equations
+              - Determine the number of solutions
             scopeNotes:
               - Higher Level extension
             visualizationIdeas: []
@@ -221,12 +221,14 @@ courses:
         concepts:
           - id: ib-aa-hl-02-01
             order: 1
-            title: Straight lines
+            title: Equations of straight lines
             standardCode: SL 2.1
-            achievementStandard: Convert between line equations and compare parallel and perpendicular gradients.
+            achievementStandard: >-
+              Write a line in different forms and use slopes to identify parallel and perpendicular
+              lines.
             topics:
-              - Convert between line equations
-              - Compare parallel and perpendicular gradients
+              - Rewrite an equation in different forms
+              - Compare slopes of parallel and perpendicular lines
             scopeNotes:
               - Standard and Higher Levels
             visualizationIdeas: []
@@ -234,10 +236,10 @@ courses:
             order: 2
             title: Functions and inverses
             standardCode: SL 2.2
-            achievementStandard: Specify domain and range and reverse a mapping and interpret its inverse.
+            achievementStandard: Identify the domain and range of a function and explain how they switch for its inverse.
             topics:
-              - Specify domain and range
-              - Reverse a mapping and interpret its inverse
+              - Identify the domain and range
+              - Interpret an inverse function
             scopeNotes:
               - Standard and Higher Levels
             visualizationIdeas: []
@@ -364,12 +366,12 @@ courses:
             visualizationIdeas: []
           - id: ib-aa-hl-02-14
             order: 14
-            title: Symmetry and inverse mappings
+            title: Even and odd functions and inverses
             standardCode: AHL 2.14
-            achievementStandard: Test parity and construct an inverse on a restricted domain.
+            achievementStandard: Use symmetry to classify a function and find its inverse on a suitable domain.
             topics:
-              - Test parity
-              - Construct an inverse on a restricted domain
+              - Test for even or odd symmetry
+              - Restrict the domain to define an inverse
             scopeNotes:
               - Higher Level extension
             visualizationIdeas: []
@@ -704,12 +706,12 @@ courses:
             visualizationIdeas: []
           - id: ib-aa-hl-04-10
             order: 10
-            title: Reverse regression
+            title: Regression of x on y
             standardCode: SL 4.10
-            achievementStandard: Fit x on y and choose the appropriate line for a prediction.
+            achievementStandard: Choose the appropriate regression line to predict one variable from the other.
             topics:
-              - Fit x on y
-              - Choose the appropriate line for a prediction
+              - Fit a line to predict x from y
+              - Select the regression line for the variable being predicted
             scopeNotes:
               - Standard and Higher Levels
             visualizationIdeas: []
@@ -879,10 +881,10 @@ courses:
             order: 11
             title: Definite integrals
             standardCode: SL 5.11
-            achievementStandard: Evaluate bounds analytically and calculate area between graphs.
+            achievementStandard: Evaluate definite integrals analytically and use them to find the area between curves.
             topics:
-              - Evaluate bounds analytically
-              - Calculate area between graphs
+              - Evaluate a definite integral using an antiderivative
+              - Find the area between two curves
             scopeNotes:
               - Standard and Higher Levels
             visualizationIdeas: []
@@ -910,12 +912,12 @@ courses:
             visualizationIdeas: []
           - id: ib-aa-hl-05-14
             order: 14
-            title: Implicit and related rates
+            title: Implicit differentiation and related rates
             standardCode: AHL 5.14
-            achievementStandard: Differentiate an implicit relation and connect changing quantities through time.
+            achievementStandard: Use implicit differentiation to relate quantities that change over time.
             topics:
               - Differentiate an implicit relation
-              - Connect changing quantities through time
+              - Relate rates of change over time
             scopeNotes:
               - Higher Level extension
             visualizationIdeas: []

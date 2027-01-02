@@ -38,12 +38,14 @@ courses:
         concepts:
           - id: ap-calculus-bc-01-01
             order: 1
-            title: Instantaneous change
+            title: Instantaneous rates of change
             standardCode: AB/BC 1.1
-            achievementStandard: Compare average rates and shrink the interval around an instant.
+            achievementStandard: >-
+              Estimate an instantaneous rate of change using average rates over shorter and shorter
+              intervals.
             topics:
-              - Compare average rates
-              - Shrink the interval around an instant
+              - Calculate an average rate of change
+              - Explore progressively shorter time intervals
             scopeNotes:
               - Shared by AB and BC
             visualizationIdeas: []
@@ -93,12 +95,12 @@ courses:
             visualizationIdeas: []
           - id: ap-calculus-bc-01-06
             order: 6
-            title: Rewriting expressions
+            title: Evaluating limits algebraically
             standardCode: AB/BC 1.6
-            achievementStandard: Factor and cancel common terms and rationalize a radical expression.
+            achievementStandard: Simplify expressions by factoring or rationalizing before evaluating a limit.
             topics:
-              - Factor and cancel common terms
-              - Rationalize a radical expression
+              - Factor and cancel common factors
+              - Rationalize using a conjugate
             scopeNotes:
               - Shared by AB and BC
             visualizationIdeas: []
@@ -170,12 +172,12 @@ courses:
             visualizationIdeas: []
           - id: ap-calculus-bc-01-13
             order: 13
-            title: Filling a hole
+            title: Removing discontinuities
             standardCode: AB/BC 1.13
-            achievementStandard: Find the missing value and match parameters at a piecewise boundary.
+            achievementStandard: Determine whether redefining a function at a point can make it continuous there.
             topics:
-              - Find the missing value
-              - Match parameters at a piecewise boundary
+              - Find the limiting value at a hole
+              - Match one-sided limits at a boundary
             scopeNotes:
               - Shared by AB and BC
             visualizationIdeas: []
@@ -299,10 +301,10 @@ courses:
             order: 8
             title: Product rule
             standardCode: AB/BC 2.8
-            achievementStandard: Differentiate two factors and evaluate using tabulated data.
+            achievementStandard: Apply the product rule using formulas or values from a table.
             topics:
-              - Differentiate two factors
-              - Evaluate using tabulated data
+              - Differentiate a product of functions
+              - Evaluate the derivative using tabulated data
             scopeNotes:
               - Shared by AB and BC
             visualizationIdeas: []
@@ -347,12 +349,12 @@ courses:
             visualizationIdeas: []
           - id: ap-calculus-bc-03-02
             order: 2
-            title: Implicit curves
+            title: Implicit differentiation
             standardCode: AB/BC 3.2
-            achievementStandard: Differentiate both sides with respect to x and solve for the unknown slope.
+            achievementStandard: Apply the chain rule to terms involving y and solve for dy/dx.
             topics:
               - Differentiate both sides with respect to x
-              - Solve for the unknown slope
+              - Solve for the derivative of y
             scopeNotes:
               - Shared by AB and BC
             visualizationIdeas: []
@@ -369,12 +371,14 @@ courses:
             visualizationIdeas: []
           - id: ap-calculus-bc-03-04
             order: 4
-            title: Inverse trigonometry
+            title: Derivatives of inverse trigonometric functions
             standardCode: AB/BC 3.4
-            achievementStandard: Differentiate inverse circular functions and check domains in compositions.
+            achievementStandard: >-
+              Use the chain rule to differentiate composite functions involving inverse trigonometric
+              functions.
             topics:
-              - Differentiate inverse circular functions
-              - Check domains in compositions
+              - Differentiate inverse trigonometric functions
+              - Check the domain of the derivative
             scopeNotes:
               - Shared by AB and BC
             visualizationIdeas: []
@@ -461,12 +465,14 @@ courses:
             visualizationIdeas: []
           - id: ap-calculus-bc-04-06
             order: 6
-            title: Local linearity
+            title: Local linearity and linearization
             standardCode: AB/BC 4.6
-            achievementStandard: Construct a tangent approximation and use curvature to predict error direction.
+            achievementStandard: >-
+              Use a tangent line to estimate a value and concavity to decide whether the estimate is high
+              or low.
             topics:
-              - Construct a tangent approximation
-              - Use curvature to predict error direction
+              - Approximate a function with its tangent line
+              - Use concavity to predict an overestimate or underestimate
             scopeNotes:
               - Shared by AB and BC
             visualizationIdeas: []
@@ -474,10 +480,10 @@ courses:
             order: 7
             title: L’Hôpital’s rule
             standardCode: AB/BC 4.7
-            achievementStandard: Verify a suitable indeterminate quotient and compare derivatives to evaluate the limit.
+            achievementStandard: Check when L’Hôpital’s rule applies and use it to evaluate an indeterminate limit.
             topics:
-              - Verify a suitable indeterminate quotient
-              - Compare derivatives to evaluate the limit
+              - Check the indeterminate form and the conditions of the rule
+              - Evaluate the limit of the quotient of the derivatives
             scopeNotes:
               - Shared by AB and BC
             visualizationIdeas: []
@@ -555,10 +561,12 @@ courses:
             order: 7
             title: Second derivative test
             standardCode: AB/BC 5.7
-            achievementStandard: Evaluate curvature at a stationary point and recognize an inconclusive result.
+            achievementStandard: >-
+              Use the second derivative test to classify a stationary point or explain why the test is
+              inconclusive.
             topics:
-              - Evaluate curvature at a stationary point
-              - Recognize an inconclusive result
+              - Check the sign of the second derivative at a stationary point
+              - Recognize when the test is inconclusive
             scopeNotes:
               - Shared by AB and BC
             visualizationIdeas: []
@@ -566,10 +574,10 @@ courses:
             order: 8
             title: Sketching curves
             standardCode: AB/BC 5.8
-            achievementStandard: Combine monotonicity and curvature and mark extrema and inflections.
+            achievementStandard: Sketch a function using the signs of its first and second derivatives.
             topics:
-              - Combine monotonicity and curvature
-              - Mark extrema and inflections
+              - Identify intervals of increase, decrease and concavity
+              - Mark extrema and points of inflection
             scopeNotes:
               - Shared by AB and BC
             visualizationIdeas: []
@@ -656,12 +664,14 @@ courses:
             visualizationIdeas: []
           - id: ap-calculus-bc-06-04
             order: 4
-            title: Variable bounds
+            title: The fundamental theorem of calculus and accumulation
             standardCode: AB/BC 6.4
-            achievementStandard: Differentiate an accumulation function and account for a changing upper bound.
+            achievementStandard: >-
+              Use the fundamental theorem of calculus to differentiate an integral with a variable upper
+              limit.
             topics:
               - Differentiate an accumulation function
-              - Account for a changing upper bound
+              - Apply the chain rule to a variable upper limit
             scopeNotes:
               - Shared by AB and BC
             visualizationIdeas: []
@@ -689,12 +699,12 @@ courses:
             visualizationIdeas: []
           - id: ap-calculus-bc-06-07
             order: 7
-            title: Evaluating integrals
+            title: Evaluating definite integrals
             standardCode: AB/BC 6.7
-            achievementStandard: Find an antiderivative and compute its change between bounds.
+            achievementStandard: Use the fundamental theorem of calculus to evaluate a definite integral.
             topics:
               - Find an antiderivative
-              - Compute its change between bounds
+              - Evaluate it at both limits of integration
             scopeNotes:
               - Shared by AB and BC
             visualizationIdeas: []
@@ -766,12 +776,12 @@ courses:
             visualizationIdeas: []
           - id: ap-calculus-bc-06-14
             order: 14
-            title: Selecting a method
+            title: Choosing an integration technique
             standardCode: AB/BC 6.14
-            achievementStandard: Inspect the integrand structure and check the result by differentiation.
+            achievementStandard: Choose an appropriate integration technique and check the result by differentiation.
             topics:
-              - Inspect the integrand structure
-              - Check the result by differentiation
+              - Identify useful features of the integrand
+              - Verify an antiderivative by differentiation
             scopeNotes:
               - Shared by AB and BC
             visualizationIdeas: []
@@ -884,12 +894,12 @@ courses:
         concepts:
           - id: ap-calculus-bc-08-01
             order: 1
-            title: Mean value of a function
+            title: Average value of a function
             standardCode: AB/BC 8.1
-            achievementStandard: Accumulate over an interval and divide by interval length.
+            achievementStandard: Calculate the average value of a continuous function on a closed interval.
             topics:
-              - Accumulate over an interval
-              - Divide by interval length
+              - Integrate the function over an interval
+              - Divide by the length of the interval
             scopeNotes:
               - Shared by AB and BC
             visualizationIdeas: []
@@ -961,12 +971,12 @@ courses:
             visualizationIdeas: []
           - id: ap-calculus-bc-08-08
             order: 8
-            title: Other cross sections
+            title: Triangular and semicircular cross sections
             standardCode: AB/BC 8.8
-            achievementStandard: Express triangular or semicircular areas and sum the cross sections by integration.
+            achievementStandard: Find the volume of a solid with triangular or semicircular cross sections.
             topics:
-              - Express triangular or semicircular areas
-              - Sum the cross sections by integration
+              - Express the cross-sectional area as a function
+              - Integrate the area to find the volume
             scopeNotes:
               - Shared by AB and BC
             visualizationIdeas: []
@@ -1016,12 +1026,12 @@ courses:
             visualizationIdeas: []
           - id: ap-calculus-bc-08-13
             order: 13
-            title: Length of a graph
+            title: Arc length of a smooth curve
             standardCode: BC 8.13
-            achievementStandard: Approximate a curve with line segments and integrate the arc length element.
+            achievementStandard: Find the length of a smooth curve by integrating its arc length element.
             topics:
               - Approximate a curve with line segments
-              - Integrate the arc length element
+              - Set up and evaluate an arc length integral
             scopeNotes:
               - BC only
             visualizationIdeas: []
@@ -1191,12 +1201,12 @@ courses:
             visualizationIdeas: []
           - id: ap-calculus-bc-10-06
             order: 6
-            title: Comparison methods
+            title: Direct and limit comparison tests
             standardCode: BC 10.6
-            achievementStandard: Bound terms directly and compare limits of term ratios.
+            achievementStandard: Use direct comparison or limit comparison to determine whether a positive series converges.
             topics:
-              - Bound terms directly
-              - Compare limits of term ratios
+              - Compare terms with a known positive series
+              - Evaluate the limit of a ratio of corresponding terms
             scopeNotes:
               - BC only
             visualizationIdeas: []
@@ -1215,10 +1225,10 @@ courses:
             order: 8
             title: Ratio test
             standardCode: BC 10.8
-            achievementStandard: Compute the limiting absolute ratio and interpret the boundary case.
+            achievementStandard: Apply the ratio test and explain why a limit of one gives no conclusion.
             topics:
-              - Compute the limiting absolute ratio
-              - Interpret the boundary case
+              - Find the limit of the absolute ratio of consecutive terms
+              - Recognize when the test is inconclusive
             scopeNotes:
               - BC only
             visualizationIdeas: []

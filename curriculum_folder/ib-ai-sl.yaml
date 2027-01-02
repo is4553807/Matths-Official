@@ -41,32 +41,32 @@ courses:
             order: 1
             title: Scientific notation
             standardCode: SL 1.1
-            achievementStandard: Convert between decimals and powers of ten and compare orders of magnitude.
+            achievementStandard: Convert between ordinary and scientific notation to compare the sizes of numbers.
             topics:
-              - Convert between decimals and powers of ten
+              - Write numbers in scientific notation
               - Compare orders of magnitude
             scopeNotes:
               - Standard and Higher Levels
             visualizationIdeas: []
           - id: ib-ai-sl-01-02
             order: 2
-            title: Arithmetic sequences
+            title: Arithmetic sequences and series
             standardCode: SL 1.2
-            achievementStandard: Find a term from the common difference and sum a finite progression.
+            achievementStandard: Use the first term and common difference to find a term or a partial sum.
             topics:
-              - Find a term from the common difference
-              - Sum a finite progression
+              - Find a term using the first term and common difference
+              - Sum a finite arithmetic series
             scopeNotes:
               - Standard and Higher Levels
             visualizationIdeas: []
           - id: ib-ai-sl-01-03
             order: 3
-            title: Geometric sequences
+            title: Geometric sequences and series
             standardCode: SL 1.3
-            achievementStandard: Find a term from the common ratio and calculate a geometric sum.
+            achievementStandard: Use the first term and common ratio to find a term or a partial sum.
             topics:
-              - Find a term from the common ratio
-              - Calculate a geometric sum
+              - Find a term using the first term and common ratio
+              - Sum a finite geometric series
             scopeNotes:
               - Standard and Higher Levels
             visualizationIdeas: []
@@ -131,12 +131,14 @@ courses:
         concepts:
           - id: ib-ai-sl-02-01
             order: 1
-            title: Straight lines
+            title: Equations of straight lines
             standardCode: SL 2.1
-            achievementStandard: Convert between line equations and compare parallel and perpendicular gradients.
+            achievementStandard: >-
+              Write a line in different forms and use slopes to identify parallel and perpendicular
+              lines.
             topics:
-              - Convert between line equations
-              - Compare parallel and perpendicular gradients
+              - Rewrite an equation in different forms
+              - Compare slopes of parallel and perpendicular lines
             scopeNotes:
               - Standard and Higher Levels
             visualizationIdeas: []
@@ -144,10 +146,10 @@ courses:
             order: 2
             title: Functions and inverses
             standardCode: SL 2.2
-            achievementStandard: Specify domain and range and reverse a mapping and interpret its inverse.
+            achievementStandard: Identify the domain and range of a function and explain how they switch for its inverse.
             topics:
-              - Specify domain and range
-              - Reverse a mapping and interpret its inverse
+              - Identify the domain and range
+              - Interpret an inverse function
             scopeNotes:
               - Standard and Higher Levels
             visualizationIdeas: []
@@ -190,10 +192,10 @@ courses:
             order: 6
             title: The modeling cycle
             standardCode: SL 2.6
-            achievementStandard: Define variables and assumptions and check a model and revise predictions.
+            achievementStandard: Build a model, compare its predictions with the data and revise it as needed.
             topics:
-              - Define variables and assumptions
-              - Check a model and revise predictions
+              - Define variables and state assumptions
+              - Check predictions against observations
             scopeNotes:
               - Standard and Higher Levels
             visualizationIdeas: []
@@ -238,12 +240,12 @@ courses:
             visualizationIdeas: []
           - id: ib-ai-sl-03-04
             order: 4
-            title: Circles and sectors
+            title: Arc length and sector area
             standardCode: SL 3.4
-            achievementStandard: Calculate arc length in degrees and find a sector area.
+            achievementStandard: Use the radius and central angle in degrees to calculate arc length and sector area.
             topics:
-              - Calculate arc length in degrees
-              - Find a sector area
+              - Use a central angle in degrees to find arc length
+              - Calculate the area of a sector
             scopeNotes:
               - Standard and Higher Levels
             visualizationIdeas: []
